@@ -1,0 +1,118 @@
+"""Small transactional persistence layer, shared by SQLite local mode and PostgreSQL."""
+
+from datetime import datetime, timezone
+from sqlalchemy import (
+    create_engine,
+    ForeignKey,
+    String,
+    JSON,
+    Boolean,
+    Float,
+    Integer,
+    BigInteger,
+    Text,
+    event,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+from sqlalchemy.pool import StaticPool
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Run(Base):
+    __tablename__ = "runs"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    model: Mapped[str] = mapped_column(String(30))
+    mode: Mapped[str] = mapped_column(String(30), default="historical_replay")
+    state: Mapped[str] = mapped_column(String(20), default="queued")
+    created: Mapped[str] = mapped_column(String(40), default=now)
+    processed: Mapped[int] = mapped_column(Integer, default=0)
+    alerts: Mapped[int] = mapped_column(Integer, default=0)
+    max_rows: Mapped[int] = mapped_column(Integer)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    timings: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class Observation(Base):
+    __tablename__ = "observations"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("runs.id"), index=True)
+    ordinal: Mapped[int] = mapped_column(Integer)
+    arrival_ms: Mapped[int] = mapped_column(BigInteger)
+    source: Mapped[str] = mapped_column(String(45))
+    destination: Mapped[str] = mapped_column(String(45))
+    port: Mapped[int] = mapped_column(Integer)
+    protocol: Mapped[int] = mapped_column(Integer)
+    score: Mapped[float] = mapped_column(Float)
+    alert: Mapped[bool] = mapped_column(Boolean, index=True)
+    model: Mapped[str] = mapped_column(String(30))
+
+
+class Feedback(Base):
+    __tablename__ = "feedback"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    observation_id: Mapped[int] = mapped_column(
+        ForeignKey("observations.id"), unique=True
+    )
+    label: Mapped[int] = mapped_column(Integer)
+    reviewer: Mapped[str] = mapped_column(String(100))
+    evidence: Mapped[str] = mapped_column(Text)
+    created: Mapped[str] = mapped_column(String(40), default=now)
+
+
+class Audit(Base):
+    __tablename__ = "audit"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    kind: Mapped[str] = mapped_column(String(60))
+    created: Mapped[str] = mapped_column(String(40), default=now)
+    detail: Mapped[dict] = mapped_column(JSON)
+
+
+class SearchJob(Base):
+    __tablename__ = "search_jobs"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    state: Mapped[str] = mapped_column(String(24), default="queued")
+    created: Mapped[str] = mapped_column(String(40), default=now)
+    request: Mapped[dict] = mapped_column(JSON)
+    completed_candidates: Mapped[int] = mapped_column(Integer, default=0)
+    result: Mapped[dict] = mapped_column(JSON, default=dict)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class SearchCandidate(Base):
+    __tablename__ = "search_candidates"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    job_id: Mapped[str] = mapped_column(ForeignKey("search_jobs.id"), index=True)
+    ordinal: Mapped[int] = mapped_column(Integer)
+    configuration: Mapped[dict] = mapped_column(JSON)
+    evidence: Mapped[dict] = mapped_column(JSON)
+
+
+def connect(url):
+    kwargs = {}
+    if url.startswith("sqlite"):
+        kwargs["connect_args"] = {"check_same_thread": False}
+        if ":memory:" in url:
+            kwargs["poolclass"] = StaticPool
+    engine = create_engine(url, **kwargs)
+    if url.startswith("sqlite"):
+
+        @event.listens_for(engine, "connect")
+        def enable_foreign_keys(connection, _):
+            connection.execute("PRAGMA foreign_keys=ON")
+            connection.execute("PRAGMA busy_timeout=5000")
+            if ":memory:" not in url:
+                connection.execute("PRAGMA journal_mode=WAL")
+
+    Base.metadata.create_all(engine)
+    return engine, sessionmaker(engine, expire_on_commit=False)
+
+
+def asdict(obj):
+    return {c.name: getattr(obj, c.name) for c in obj.__table__.columns}

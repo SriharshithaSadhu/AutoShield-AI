@@ -1,0 +1,20 @@
+{
+  "source": "https://raw.githubusercontent.com/Tanish970/AutoAI-IDS/main/AutoAI-IDS.py",
+  "sha256": "f4de5477004215bc45134710dd77bee161ce38ec183f381817f6c844ace387b7",
+  "lines": 502,
+  "definitions": [
+    "frequency_in_top_k"
+  ],
+  "chronology_note": "Code inspected statically only; no training or execution. Full protocol equivalence not established.",
+  "license_note": "GitHub reports no license; root contains no LICENSE file. No source copied.",
+  "split_calls": [
+    {
+      "line": 154,
+      "function": "train_test_split",
+      "keywords": {
+        "test_size": "0.2",
+        "random_state": "42"
+      }
+    }
+  ]
+}

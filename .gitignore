@@ -9,3 +9,11 @@ data/
 outputs/
 build/
 dist/
+node_modules/
+.pytest_cache/
+playwright-report/
+test-results/
+platform_state/
+*.db
+*.tsbuildinfo
+!.env.example

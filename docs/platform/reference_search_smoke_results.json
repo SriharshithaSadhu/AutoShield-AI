@@ -1,0 +1,157 @@
+{
+  "checked_at": "2026-12-01T19:20:25.006066+05:30",
+  "wall_s": 19.7582081999999,
+  "source": "Previously explored NF-ToN-IoT-v3 chronological development caches; protected UNSW excluded",
+  "methodology": "Two fixed configurations; no search tuning based on later diagnostics; maximum benign calibration threshold. No optimizer-superiority, independent-validation or novelty claim.",
+  "job": {
+    "id": "c29a1e75-2ea5-41ac-9c09-6c3217f11347",
+    "state": "completed",
+    "created": "2026-12-01T13:50:06.138700+00:00",
+    "request": {
+      "candidate_budget": 2,
+      "fit_rows": 5000,
+      "validation_rows": 2000,
+      "seed": 42
+    },
+    "completed_candidates": 2,
+    "result": {
+      "selected_ordinal": 1,
+      "selection_pareto_ordinals": [
+        0,
+        1
+      ],
+      "selection_rule": "Highest standardized partial AUC, then smaller model, then ordinal.",
+      "train_rows": 5000,
+      "selection_rows": 2000,
+      "calibration_rows": 5000,
+      "partition_row_ranges": {
+        "fit": [
+          9720,
+          13758793
+        ],
+        "selection": [
+          13763581,
+          16058632
+        ],
+        "calibration": [
+          16060047,
+          18360000
+        ],
+        "development_diagnostic": [
+          18360409,
+          27520206
+        ]
+      },
+      "calibration_threshold": 0.9794893684038143,
+      "calibration_method": "Maximum benign score; decision score > threshold",
+      "conditional_iid_zero_error_fpr_bound": 0.0005989670023148763,
+      "statistical_guarantee": "NOT CERTIFIED: dependent/shifted sample assumptions unverified",
+      "diagnostic": {
+        "rows": 2000,
+        "benign": 824,
+        "attacks": 1176,
+        "fp": 0,
+        "tp": 10,
+        "fpr": 0.0,
+        "recall": 0.008503401360544218,
+        "precision": 1.0,
+        "f1": 0.016863406408094434,
+        "worst_supported_10block_fpr": 0.0,
+        "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+        "family_recall": {
+          "Backdoor": {
+            "rows": 41,
+            "recall": 0.0
+          },
+          "ddos": {
+            "rows": 191,
+            "recall": 0.0
+          },
+          "mitm": {
+            "rows": 1,
+            "recall": 0.0
+          },
+          "password": {
+            "rows": 316,
+            "recall": 0.0
+          },
+          "xss": {
+            "rows": 627,
+            "recall": 0.01594896331738437
+          }
+        }
+      },
+      "deployment_state": "NO QUALIFIED CANDIDATE",
+      "rejection_reasons": [
+        "Chronological development diagnostics are not independent network validation.",
+        "Deployment runtime and memory qualification not completed.",
+        "Calibration independence/stationarity assumptions are not established.",
+        "Development recall fails original 50% floor or lacks attack support."
+      ],
+      "wall_s": 4.906784700000117,
+      "source_manifest_sha256": "13f0d1fc33c1e07b8ba0b3f3261b43808b05f7fedf6033a75dd8425a16d58178",
+      "environment": {
+        "numpy": "1.26.4",
+        "lightgbm": "4.5.0",
+        "scikit-learn": "1.3.2",
+        "joblib": "1.4.2"
+      },
+      "source_cache_sha256": {
+        "train": "fddca52faa68a05d4d986eb784086c78bf0b7d4976765b5d847c952bf56bd1c4",
+        "tune": "1340880b25919be3a3fd106032bd71ddd1920d508f543cecdaa7719bc9730081",
+        "calibration": "0990577683f6c2c1e5cfa077c7d8a440614fd235d09c2112c6ea5e19632b9e35",
+        "evaluation": "e676996c5e9847ae632a7ea4b59fc4e6d164bf349484ee5bc3324f25c8f57bbe"
+      },
+      "scope": "Existing NF-ToN-IoT-v3 development caches only; evaluation cache was explored historically. No protected UNSW rows, new algorithm claim, independent validation or automatic deployment."
+    },
+    "error": null
+  },
+  "candidates": [
+    {
+      "id": 1,
+      "job_id": "c29a1e75-2ea5-41ac-9c09-6c3217f11347",
+      "ordinal": 0,
+      "configuration": {
+        "n_estimators": 32,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "learning_rate": 0.1
+      },
+      "evidence": {
+        "selection_standardized_partial_auc": 0.7235517350050215,
+        "partial_auc_max_fpr": 0.001,
+        "model_bytes": 59622,
+        "fit_s": 0.14004449999993085,
+        "artifact_filename": "c29a1e75-2ea5-41ac-9c09-6c3217f11347_0.joblib",
+        "artifact_sha256": "3fa1d9510d72f69184f2024cf35944a2971c834bffa351b9d61c3786dc53a072",
+        "artifact_status": "persisted_unqualified_research_model",
+        "stage": "selection",
+        "deployment_eligible": false,
+        "scope": "Chronological development selection only; standardized partial AUC is not recall at a deployed threshold."
+      }
+    },
+    {
+      "id": 2,
+      "job_id": "c29a1e75-2ea5-41ac-9c09-6c3217f11347",
+      "ordinal": 1,
+      "configuration": {
+        "n_estimators": 64,
+        "num_leaves": 31,
+        "max_depth": 7,
+        "learning_rate": 0.05
+      },
+      "evidence": {
+        "selection_standardized_partial_auc": 0.7247533261084802,
+        "partial_auc_max_fpr": 0.001,
+        "model_bytes": 221734,
+        "fit_s": 0.4875448000000233,
+        "artifact_filename": "c29a1e75-2ea5-41ac-9c09-6c3217f11347_1.joblib",
+        "artifact_sha256": "64f11c785deba71d6736fbf53633fd31401fef93c6d9653878d311349ea14d8e",
+        "artifact_status": "persisted_unqualified_research_model",
+        "stage": "selection",
+        "deployment_eligible": false,
+        "scope": "Chronological development selection only; standardized partial AUC is not recall at a deployed threshold."
+      }
+    }
+  ]
+}

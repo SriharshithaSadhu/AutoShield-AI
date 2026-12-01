@@ -1,0 +1,108 @@
+{
+  "checked_at": "2026-12-01T19:19:11.702441+05:30",
+  "rows_per_run": 10000,
+  "repeats": 3,
+  "source": "Previously explored NF-ToN-IoT-v3 chronological prefix; labels ignored",
+  "summary": {
+    "rowwise": {
+      "wall_ms": 4131.186300000081,
+      "inference_batch_p95_ms": 24.738680000086774,
+      "persistence_batch_p95_ms": 216.68586000000684
+    },
+    "bulk": {
+      "wall_ms": 1936.4156000001458,
+      "inference_batch_p95_ms": 13.81499999997686,
+      "persistence_batch_p95_ms": 45.46443000003818
+    }
+  },
+  "records": [
+    {
+      "repeat": 0,
+      "mode": "rowwise",
+      "rows": 10000,
+      "alarms": 4,
+      "timings": {
+        "wall_ms": 1328.0095000000074,
+        "inference_batch_p95_ms": 4.678760000138026,
+        "persistence_batch_p95_ms": 92.40914999991219,
+        "batches": 27,
+        "persistence_mode": "rowwise",
+        "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+      }
+    },
+    {
+      "repeat": 0,
+      "mode": "bulk",
+      "rows": 10000,
+      "alarms": 4,
+      "timings": {
+        "wall_ms": 1356.7522999999255,
+        "inference_batch_p95_ms": 11.295199999972283,
+        "persistence_batch_p95_ms": 29.50896000006651,
+        "batches": 27,
+        "persistence_mode": "bulk",
+        "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+      }
+    },
+    {
+      "repeat": 1,
+      "mode": "bulk",
+      "rows": 10000,
+      "alarms": 4,
+      "timings": {
+        "wall_ms": 1974.275900000066,
+        "inference_batch_p95_ms": 15.811290000033296,
+        "persistence_batch_p95_ms": 58.39083999999275,
+        "batches": 27,
+        "persistence_mode": "bulk",
+        "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+      }
+    },
+    {
+      "repeat": 1,
+      "mode": "rowwise",
+      "rows": 10000,
+      "alarms": 4,
+      "timings": {
+        "wall_ms": 4131.186300000081,
+        "inference_batch_p95_ms": 24.738680000086774,
+        "persistence_batch_p95_ms": 216.68586000000684,
+        "batches": 27,
+        "persistence_mode": "rowwise",
+        "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+      }
+    },
+    {
+      "repeat": 2,
+      "mode": "rowwise",
+      "rows": 10000,
+      "alarms": 4,
+      "timings": {
+        "wall_ms": 4403.229300000021,
+        "inference_batch_p95_ms": 31.410419999883743,
+        "persistence_batch_p95_ms": 243.18030999995693,
+        "batches": 27,
+        "persistence_mode": "rowwise",
+        "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+      }
+    },
+    {
+      "repeat": 2,
+      "mode": "bulk",
+      "rows": 10000,
+      "alarms": 4,
+      "timings": {
+        "wall_ms": 1936.4156000001458,
+        "inference_batch_p95_ms": 13.81499999997686,
+        "persistence_batch_p95_ms": 45.46443000003818,
+        "batches": 27,
+        "persistence_mode": "bulk",
+        "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+      }
+    }
+  ],
+  "prediction_sha256": "23d831c76a9685a2f4089e057e46ede04a36ffcbe4e4d6cd00c8e6467b6e9428",
+  "predictions_identical": true,
+  "scope": "Same frozen flow model and source prefix, fresh SQLite WAL databases, alternating mode order, single benchmark process. The runner generates no dashboard requests; host background load is not isolated. Not live end-to-end latency, a Pi benchmark, or an accuracy comparison.",
+  "interpretation": "Three repeated runs per mode; descriptive timing comparison only. Inference-time variation and host load are not controlled guarantees."
+}

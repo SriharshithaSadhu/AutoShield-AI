@@ -1,0 +1,725 @@
+{
+  "checked_at": "2026-11-30T19:03:11.440959+05:30",
+  "source": "Crossref DOI registry; metadata only, not a full-text or code-license audit",
+  "references": [
+    {
+      "id": "P01",
+      "doi": "10.1109/TMLCN.2025.3631379",
+      "status": "unresolved",
+      "error_type": "HTTPError"
+    },
+    {
+      "id": "P02",
+      "doi": "10.1109/access.2025.3639362",
+      "title": [
+        "AutoAI-IDS: A Meta-Learning-Based Approach for Automating Model Selection Process for Network Intrusion Detection Tasks"
+      ],
+      "authors": [
+        {
+          "given": "Tanish",
+          "family": "Guntur",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Computer Science Department, Purdue University in Indianapolis, Indianapolis, IN, USA"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Kevin P.",
+          "family": "Grimes",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Electrical and Computer Engineering Department, Purdue University in Indianapolis, Indianapolis, IN, USA"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Naren",
+          "family": "Velnambi",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Computer Science Department, Purdue University, West Lafayette, IN, USA"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-9968-8439",
+          "authenticated-orcid": false,
+          "given": "Walaa",
+          "family": "Alayed",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "4Department of Information Technology, College of Computer and Information Sciences, Princess Nourah bint Abdulrahman University, P.O. Box 84428, Riyadh, Saudi Arabia"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-9554-9260",
+          "authenticated-orcid": false,
+          "given": "Mustafa",
+          "family": "Abdallah",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Computer and Information Technology Department, Purdue University in Indianapolis, Indianapolis, IN, USA"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2025
+          ]
+        ]
+      },
+      "published_online": null,
+      "published_print": {
+        "date-parts": [
+          [
+            2025
+          ]
+        ]
+      },
+      "url": "https://doi.org/10.1109/access.2025.3639362",
+      "status": "metadata_resolved"
+    },
+    {
+      "id": "P03",
+      "doi": "10.3390/fi18080383",
+      "title": [
+        "AutoML for Network-Based Intrusion Detection: Evaluation Practice, Dataset Quality, and Deployment Constraints"
+      ],
+      "authors": [
+        {
+          "given": "Abdulla Amin",
+          "family": "Aburomman",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Cybersecurity and Cloud Computing, Faculty of Information Technology, Applied Science Private University, Amman 11937, Jordan"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Mamun Bin Ibne",
+          "family": "Reaz",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Electrical and Electronic Engineering, Faculty of Engineering and Technology, Islamic University of Technology, Boardbazar, Gazipur 1704, Bangladesh"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            7,
+            23
+          ]
+        ]
+      },
+      "published_online": {
+        "date-parts": [
+          [
+            2026,
+            7,
+            23
+          ]
+        ]
+      },
+      "published_print": null,
+      "url": "https://doi.org/10.3390/fi18080383",
+      "status": "metadata_resolved"
+    },
+    {
+      "id": "P04",
+      "doi": "10.3390/fi18040194",
+      "status": "unresolved",
+      "error_type": "HTTPError"
+    },
+    {
+      "id": "P05",
+      "doi": "10.1016/j.iot.2026.102044",
+      "title": [
+        "Cross-domain generalization strategies for IoT cyberattack detection using flow-based features"
+      ],
+      "authors": [
+        {
+          "ORCID": "https://orcid.org/0009-0002-3224-7131",
+          "authenticated-orcid": false,
+          "given": "Branly Alberto",
+          "family": "Mart\u00ednez Gonz\u00e1lez",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0009-0003-2118-3977",
+          "authenticated-orcid": false,
+          "given": "Alejandro D\u00edez",
+          "family": "Bermejo",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0009-0006-6071-3426",
+          "authenticated-orcid": false,
+          "given": "Malena",
+          "family": "P\u00e9rez Sevilla",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-1153-0616",
+          "authenticated-orcid": false,
+          "given": "Jaime Andr\u00e9s",
+          "family": "Rinc\u00f3n Arango",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-2662-798X",
+          "authenticated-orcid": false,
+          "given": "Daniel",
+          "family": "Urda",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            9
+          ]
+        ]
+      },
+      "published_online": null,
+      "published_print": {
+        "date-parts": [
+          [
+            2026,
+            9
+          ]
+        ]
+      },
+      "url": "https://doi.org/10.1016/j.iot.2026.102044",
+      "status": "metadata_resolved"
+    },
+    {
+      "id": "P06",
+      "doi": "10.3390/electronics15173812",
+      "status": "unresolved",
+      "error_type": "HTTPError"
+    },
+    {
+      "id": "P07",
+      "doi": "10.3390/math14234321",
+      "title": [
+        "Certified Operating Points for Deep Network Intrusion Detectors: Finite-Sample False-Alarm Control and Precision Guarantees Under Base-Rate Uncertainty"
+      ],
+      "authors": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-3473-5959",
+          "authenticated-orcid": false,
+          "given": "Muteb",
+          "family": "Alshammari",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Information Technology, Faculty of Computing and Information Technology, Northern Border University, Arar 91431, Saudi Arabia"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            24
+          ]
+        ]
+      },
+      "published_online": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            24
+          ]
+        ]
+      },
+      "published_print": null,
+      "url": "https://doi.org/10.3390/math14234321",
+      "status": "metadata_resolved"
+    },
+    {
+      "id": "P08",
+      "doi": "10.3389/frai.2026.1928858",
+      "title": [
+        "The dashboard says \u201cperfect:\u201d a systematic audit of label-free model monitoring and test-time adaptation under temporal distribution shift in network intrusion detection"
+      ],
+      "authors": [
+        {
+          "given": "Wali",
+          "family": "Ahmed",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Computer Science, University of Bridgeport",
+              "place": [
+                "Bridgeport, CT, United States"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Md Azizul",
+          "family": "Rahaman",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Graduate School of Technology (GST), Touro University",
+              "place": [
+                "New York, NY, United States"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Pappu",
+          "family": "Roy",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Graduate School of Technology (GST), Touro University",
+              "place": [
+                "New York, NY, United States"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Parves",
+          "family": "Alam",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Graduate School of Technology (GST), Touro University",
+              "place": [
+                "New York, NY, United States"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            8
+          ]
+        ]
+      },
+      "published_online": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            8
+          ]
+        ]
+      },
+      "published_print": null,
+      "url": "https://doi.org/10.3389/frai.2026.1928858",
+      "status": "metadata_resolved"
+    },
+    {
+      "id": "P09",
+      "doi": "10.1016/j.eswa.2026.133614",
+      "status": "unresolved",
+      "error_type": "HTTPError"
+    },
+    {
+      "id": "P10",
+      "doi": "10.3390/app162110447",
+      "title": [
+        "From Model Proliferation to Deployment Intelligence: A Risk-Traceable System-Aware Model Selection Framework"
+      ],
+      "authors": [
+        {
+          "given": "Vishakha",
+          "family": "Singh",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Electrical and Computer Engineering, Faculty of Engineering, Thammasat School of Engineering, Thammasat University, Pathum Thani 12120, Thailand"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            },
+            {
+              "role": "conceptualization",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "investigation",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "methodology",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "software",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "validation",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "formal-analysis",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "visualization",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "data-curation",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "writing-original-draft",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "writing-review-editing",
+              "vocabulary": "credit"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0009-0002-0871-465X",
+          "authenticated-orcid": false,
+          "given": "Phisan",
+          "family": "Kaewprapha",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Electrical and Computer Engineering, Faculty of Engineering, Thammasat School of Engineering, Thammasat University, Pathum Thani 12120, Thailand"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            },
+            {
+              "role": "conceptualization",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "resources",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "supervision",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "project-administration",
+              "vocabulary": "credit"
+            },
+            {
+              "role": "writing-review-editing",
+              "vocabulary": "credit"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            22
+          ]
+        ]
+      },
+      "published_online": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            22
+          ]
+        ]
+      },
+      "published_print": null,
+      "url": "https://doi.org/10.3390/app162110447",
+      "status": "metadata_resolved"
+    },
+    {
+      "id": "P11",
+      "doi": "10.1016/j.comnet.2021.108618",
+      "title": [
+        "Toward feasible machine learning model updates in network-based intrusion detection"
+      ],
+      "authors": [
+        {
+          "given": "Pedro",
+          "family": "Horchulhack",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-5050-6363",
+          "authenticated-orcid": false,
+          "given": "Eduardo K.",
+          "family": "Viegas",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-2341-2177",
+          "authenticated-orcid": false,
+          "given": "Altair O.",
+          "family": "Santin",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            1
+          ]
+        ]
+      },
+      "published_online": null,
+      "published_print": {
+        "date-parts": [
+          [
+            2022,
+            1
+          ]
+        ]
+      },
+      "url": "https://doi.org/10.1016/j.comnet.2021.108618",
+      "status": "metadata_resolved"
+    },
+    {
+      "id": "P12",
+      "doi": "10.1016/j.cose.2023.103451",
+      "title": [
+        "Model update for intrusion detection: Analyzing the performance of delayed labeling and active learning strategies"
+      ],
+      "authors": [
+        {
+          "suffix": "Jr.",
+          "given": "Gilberto",
+          "family": "Ol\u00edmpio",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Lasaro",
+          "family": "Camargos",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-8176-8040",
+          "authenticated-orcid": false,
+          "given": "Rodrigo Sanches",
+          "family": "Miani",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Elaine Ribeiro",
+          "family": "Faria",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            11
+          ]
+        ]
+      },
+      "published_online": null,
+      "published_print": {
+        "date-parts": [
+          [
+            2023,
+            11
+          ]
+        ]
+      },
+      "url": "https://doi.org/10.1016/j.cose.2023.103451",
+      "status": "metadata_resolved"
+    }
+  ]
+}

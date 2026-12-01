@@ -1,0 +1,32 @@
+services:
+  database:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: autoshield
+      POSTGRES_USER: autoshield
+      POSTGRES_PASSWORD: ${AUTOSHIELD_DB_PASSWORD:?Set AUTOSHIELD_DB_PASSWORD}
+    volumes:
+      - platform_database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U autoshield -d autoshield"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  platform:
+    build: .
+    environment:
+      AUTOSHIELD_API_TOKEN: ${AUTOSHIELD_API_TOKEN:?Set AUTOSHIELD_API_TOKEN}
+      AUTOSHIELD_DATABASE_URL: postgresql+psycopg://autoshield:${AUTOSHIELD_DB_PASSWORD}@database:5432/autoshield
+      AUTOSHIELD_REPLAY_CSV: /telemetry/replay.csv
+      AUTOSHIELD_SEARCH_DATA: /telemetry/detection_foundation
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ${AUTOSHIELD_REPLAY_DIRECTORY:?Set a licensed replay directory}:/telemetry:ro
+      - platform_artifacts:/app/platform_state
+    depends_on:
+      database:
+        condition: service_healthy
+volumes:
+  platform_database:
+  platform_artifacts:

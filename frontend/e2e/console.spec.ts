@@ -1,0 +1,133 @@
+import { test, expect } from "@playwright/test";
+test("authenticated console shows evidence, executes real replay and records rejection", async ({
+  page,
+}) => {
+  const token = process.env.AUTOSHIELD_E2E_TOKEN;
+  if (!token)
+    throw new Error("Set AUTOSHIELD_E2E_TOKEN for the local running server");
+  await page.goto("/");
+  await page.getByLabel("Local operator access token").fill(token);
+  await page.getByRole("button", { name: "Open console", exact: true }).click();
+  await expect(
+    page.getByText("No qualified live detector", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Start historical replay", exact: true }),
+  ).toBeEnabled();
+  await page.getByLabel("Maximum flows").fill("10000");
+  const submitted = page.waitForResponse(
+    (r) => r.url().endsWith("/api/replays") && r.request().method() === "POST",
+  );
+  await page
+    .getByRole("button", { name: "Start historical replay", exact: true })
+    .click();
+  const run = await (await submitted).json();
+  await expect(
+    page.getByText("Replay submitted.", { exact: false }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("row").filter({ hasText: run.id.slice(0, 8) }),
+  ).toContainText("completed", { timeout: 20000 });
+  await page
+    .getByRole("button", { name: "Network replay", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Completed-flow observations",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Investigate", exact: true }).first(),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Alerts & review", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Investigate", exact: true }).first(),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Investigate", exact: true })
+    .first()
+    .click();
+  await expect(
+    page.getByLabel("Evidence / source of verification"),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Model registry", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "flow14", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Check promotion eligibility", exact: true })
+    .first()
+    .click();
+  await expect(page.getByRole("status")).toContainText("Promotion blocked");
+  await page.getByRole("button", { name: "Audit trail", exact: true }).click();
+  await expect(
+    page.getByText("promotion rejected", { exact: true }).first(),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Research evidence", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Literature evidence registry",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /SCALA-NIDS/ })).toBeVisible();
+  await page.getByRole("button", { name: "Overview", exact: true }).click();
+  await page.screenshot({
+    path: "test-results/console-overview.png",
+    fullPage: true,
+  });
+});
+
+test("bounded reference search exposes results without deployment approval", async ({
+  page,
+}) => {
+  const token = process.env.AUTOSHIELD_E2E_TOKEN;
+  if (!token) throw new Error("Set the local operator token");
+  await page.goto("/");
+  await page.getByLabel("Local operator access token").fill(token);
+  await page.getByRole("button", { name: "Open console", exact: true }).click();
+  await page
+    .getByRole("button", { name: "AutoML laboratory", exact: true })
+    .click();
+  const run = page.getByRole("button", {
+    name: "Run bounded reference job",
+    exact: true,
+  });
+  await expect(run).toBeEnabled();
+  await run.click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Candidate evidence · completed",
+      exact: true,
+    }),
+  ).toBeVisible({ timeout: 20000 });
+  await expect(
+    page.getByRole("heading", {
+      name: "Later development diagnostic",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "NOT CERTIFIED: dependent/shifted sample assumptions unverified",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText("No automatic deployment or constraint relaxation.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "test-results/reference-search.png",
+    fullPage: true,
+  });
+});

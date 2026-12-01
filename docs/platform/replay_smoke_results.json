@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-11-30T19:07:41.517691+05:30",
+  "hardware": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "mode": "historical_replay",
+  "source": "NF-ToN-IoT-v3 previously explored chronological prefix; labels ignored",
+  "records": [
+    {
+      "model": "flow",
+      "rows": 10000,
+      "unverified_alarms": 4,
+      "request_to_completed_ms": 3019.211399834603,
+      "timings": {
+        "wall_ms": 2971.552399918437,
+        "inference_batch_p95_ms": 6.244260072708129,
+        "persistence_batch_p95_ms": 96.08762005809692,
+        "batches": 27,
+        "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+      }
+    },
+    {
+      "model": "hybrid",
+      "rows": 10000,
+      "unverified_alarms": 4,
+      "request_to_completed_ms": 2885.86280005984,
+      "timings": {
+        "wall_ms": 2826.741599943489,
+        "inference_batch_p95_ms": 56.270699924789355,
+        "persistence_batch_p95_ms": 115.73122008703646,
+        "batches": 27,
+        "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+      }
+    }
+  ],
+  "wall_s": 6.080795799847692,
+  "process_cpu_s": 5.015625,
+  "rss_bytes": 184467456,
+  "scope": "API/TestClient plus actual features/native inference/SQL persistence; excludes browser rendering, collector/exporter IO and traffic waiting. Not an accuracy, throughput-capacity, independent-validation or Raspberry Pi result.",
+  "websocket_verified": true,
+  "unqualified_promotion_blocked": true,
+  "live_quality_metrics_unavailable": true,
+  "model_manifest_sha256": "561828ca81190e1920b007c021642d5ec726bd17855decca600944b2bb9c2b8f"
+}

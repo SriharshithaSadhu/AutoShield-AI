@@ -1,5 +1,28 @@
 # AutoShield AI
 
+## Research operations application
+
+A local **React/TypeScript + FastAPI** console now connects historical CSV replay to the existing native detection runtime, SQL persistence, authenticated APIs, WebSocket updates, feedback and audit records. The model registry reads measured research evidence and explicitly blocks promotion of the two unqualified experimental detectors. It does not fabricate live accuracy or treat model alarms as verified attacks.
+
+[Run the application](docs/platform/QUICKSTART.md) · [Architecture and capability boundaries](docs/platform/ARCHITECTURE.md) · [Research/literature decision](docs/platform/RESEARCH_DECISION.md) · [Unified roadmap](docs/platform/ROADMAP.md)
+
+[Latest implementation and measured results](docs/platform/MILESTONE_2026-12-01.md)
+
+<details>
+<summary>See the working research console</summary>
+
+![AutoShield historical replay console](docs/platform/images/console-overview.png)
+
+The counters come from actual replayed observations. Historical detection metrics retain their development scope; there is no live sensor or fabricated live accuracy.
+
+![Bounded reference search with candidate evidence and rejection](docs/platform/images/reference-search.png)
+
+The candidate was rejected despite completing its search job: low false-alarm counts do not compensate for inadequate attack recall.
+
+</details>
+
+PostgreSQL/Docker configuration is prepared; local execution currently uses SQLite. A bounded two-configuration reference-job laboratory now persists configurations, trained research weights, calibration/diagnostic results and rejection reasons. Full optimizer-backed searches, live sensors and autonomous adaptation remain unfinished. The research results and graph descriptions below retain their original experimental scope.
+
 ### Resource-aware AutoML and causal network intrusion detection
 
 AutoShield AI is an implemented machine-learning research framework for detecting malicious network traffic while measuring the cost and reliability of the detector. It brings together multi-objective model selection, controlled training pipelines, chronological adaptation experiments and bounded-memory behavioral inference.
