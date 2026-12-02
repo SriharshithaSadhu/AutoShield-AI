@@ -13,8 +13,16 @@
       "threshold": 0.6647274409461992,
       "sha256": "7c90dd0b0f00da444744c0f9d8b15058b96b5590be3b671bdd550bdf601f45c1",
       "status": "Research model; not production-approved."
+    },
+    "cse_march1": {
+      "file": "cse_march1.joblib",
+      "method": "cse_core6",
+      "threshold": 0.7772601265032378,
+      "sha256": "4aaed3b4ee9c09137b519387aa1670e59144574eb55cc62a9d9bda017ebfcb19",
+      "status": "Reconstructed historical replay profile; not live-deployment approved.",
+      "profile": "corrected_cse_march1"
     }
   },
-  "source": "Frozen seed42 research models; source dataset NF-ToN-IoT-v3, development study.",
-  "schema": "See docs/data.md; models consume derived14 or38-dimensional features, not raw packet payload."
+  "source": "Frozen NF research models and a deterministic reconstruction of the corrected-CSE March 1 historical baseline.",
+  "schema": "NF derived features and corrected-CSE original six integer fields are incompatible contracts; see per-profile documentation."
 }

@@ -7,6 +7,7 @@ from autoshield.runtime import CompletedFlow, RAW_FIELDS
 from .store import Run, Observation, Audit
 from .catalog import load_runtime
 from sqlalchemy import insert
+from .profiles import nf_records, cse_records
 
 REQUIRED = {
     "FLOW_END_MILLISECONDS",
@@ -23,12 +24,20 @@ def replay(
     path: Path,
     runtime_factory=load_runtime,
     persistence_mode="bulk",
+    profile="nf",
+    profile_sha256=None,
+    version_identity=None,
 ):
     started = time.perf_counter()
     batch_times = []
     transaction_times = []
     batch = []
     ordinal = 0
+    import psutil
+
+    process = psutil.Process()
+    peak_rss = process.memory_info().rss
+    cpu_start = time.process_time()
     try:
         with session_factory.begin() as s:
             run = s.get(Run, run_id)
@@ -48,7 +57,7 @@ def replay(
         runtime = runtime_factory(model)
 
         def flush():
-            nonlocal batch, ordinal
+            nonlocal batch, ordinal, peak_rss
             if not batch:
                 return
             inference_start = time.perf_counter()
@@ -85,34 +94,42 @@ def replay(
                 run.processed = ordinal
                 run.alerts += int(result["alerts"].sum())
             transaction_times.append((time.perf_counter() - persistence_start) * 1000)
+            peak_rss = max(peak_rss, process.memory_info().rss)
             batch = []
 
-        with path.open(newline="", encoding="utf-8-sig") as source:
-            reader = csv.DictReader(source)
-            missing = REQUIRED - set(reader.fieldnames or [])
-            if missing:
-                raise ValueError(
-                    "Missing required flow fields: " + ", ".join(sorted(missing))
-                )
-            for i, row in enumerate(reader):
-                if i >= limit:
-                    break
-                record = CompletedFlow(
-                    int(row["FLOW_END_MILLISECONDS"]),
-                    int(ipaddress.IPv4Address(row["IPV4_SRC_ADDR"])),
-                    int(ipaddress.IPv4Address(row["IPV4_DST_ADDR"])),
-                    int(row["L4_DST_PORT"]),
-                    tuple(float(row[k]) for k in RAW_FIELDS),
-                )
+        if profile not in ["nf", "corrected_cse_march1"]:
+            raise ValueError("Unknown replay profile")
+        from itertools import islice
+
+        reader = (
+            nf_records(path) if profile == "nf" else cse_records(path, profile_sha256)
+        )
+        try:
+            for record, source_name, destination_name in islice(reader, limit):
                 if batch and record.arrival_ms - batch[0][0].arrival_ms >= 1000:
                     flush()
-                batch.append((record, row["IPV4_SRC_ADDR"], row["IPV4_DST_ADDR"]))
+                batch.append((record, source_name, destination_name))
                 if len(batch) >= 1000:
                     flush()
             flush()
+        finally:
+            reader.close()
         with session_factory.begin() as s:
             run = s.get(Run, run_id)
             run.state = "completed"
+            from .evidence import environment_id
+
+            info = process.memory_info()
+            os_peak = getattr(info, "peak_wset", None)
+            if os_peak is None:
+                try:
+                    import resource, sys
+
+                    os_peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (
+                        1 if sys.platform == "darwin" else 1024
+                    )
+                except ImportError:
+                    pass
             run.timings = dict(
                 wall_ms=(time.perf_counter() - started) * 1000,
                 inference_batch_p95_ms=(
@@ -125,6 +142,12 @@ def replay(
                 ),
                 batches=len(batch_times),
                 persistence_mode=persistence_mode,
+                telemetry_profile=profile,
+                version_identity=version_identity,
+                sampled_peak_rss_bytes=peak_rss,
+                os_process_peak_rss_bytes=os_peak,
+                environment_id=environment_id(),
+                process_cpu_s=time.process_time() - cpu_start,
                 scope="Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee.",
             )
             s.add(

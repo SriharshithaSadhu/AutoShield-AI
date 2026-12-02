@@ -18,3 +18,6 @@ test = ["pytest>=8,<9", "httpx>=0.27,<0.29"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

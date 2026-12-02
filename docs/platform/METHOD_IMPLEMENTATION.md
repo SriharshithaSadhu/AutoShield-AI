@@ -1,0 +1,13 @@
+# Integrated methods and provenance
+
+This matrix describes implementation scope, not a claim that entire cited systems were reproduced. The [literature registry](literature_registry.json) retains source verification and license limitations.
+
+| Foundation | Exact integrated component | Implementation | Differences / validation / limits |
+|---|---|---|---|
+| Yang & Shami MOO-AutoML IDS, DOI 10.1109/TMLCN.2025.3631379; author repository linked in registry P01 | Existing feature, candidate and Pareto optimizer research retained | `src/autoshield/optimization.py`, `automl.py`, archived conducted experiments | App currently runs fixed reference candidates. Full MOPSO/random jobs are not integrated; no superiority claim. |
+| Corrected CSE-CIC-IDS2018 release and correction code linked in milestone | Exact original fixed core-six baseline reconstruction and completion-ordered historical replay | `tools/prepare_cse_profile.py`, `platform/profiles.py` | No original saved weights existed. One deterministic reconstruction; original chunk counts and application predictions reproduced. Same capture, poor minority-family detection; no independent result. |
+| Benign order-statistic/binomial tolerance calibration; closest operating-point references P06/P07 | Preserved original threshold and explicit sampling-assumption limitations | Original research threshold function extracted by AST in preparation tool; typed evidence in `platform/evidence.py` | No new theorem or copied claim of unconditional risk control. Temporal iid/exchangeability assumptions are not established. Live qualification remains blocked. |
+| Our prior causal behavioral observation experiments | Bounded host history, strict completed-flow ordering and native flow/hybrid scoring | `runtime.py`, `observation.py`, `features.py`, platform NF adapter | No same-time peer lookahead. Idealized flow-end arrival, no live sensor equivalence. NF FPR failures remain visible. |
+| General model registry/versioning engineering practice | Content-addressed artifacts, expected-revision compare-and-swap, explicit approval, pinned per-job inference and rollback | `platform/lifecycle.py`, `store.py`, `api.py`, `evidence_sources.py` | Independently written application engineering, not an original IDS algorithm. Contract, tampering and persistence tests use clearly labeled engineering fixtures. |
+
+Server-owned reference training results are evidence inputs only. A completed training job or a passing software test does not confer detection qualification. Additional papers in the registry are context or planned comparisons, not integrated implementations.

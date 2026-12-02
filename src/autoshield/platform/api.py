@@ -28,12 +28,19 @@ from .store import (
 from .catalog import ROOT, catalog
 from .replay import replay
 from .search import run_search
+from typing import Literal
+from .lifecycle import Registry, LifecycleError, Conflict
+from .evidence_sources import bundled, search_candidates
+from .evidence import PROFILES
 
 
 class ReplayRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    model: str = Field(pattern="^(flow|hybrid)$", default="flow")
-    max_rows: int = Field(default=2000, ge=1, le=10000)
+    model: str = Field(pattern="^(flow|hybrid|cse_march1|active)$", default="flow")
+    deployment_profile: Literal["desktop_historical_replay"] = (
+        "desktop_historical_replay"
+    )
+    max_rows: int = Field(default=2000, ge=1, le=3000000)
 
 
 class ReviewRequest(BaseModel):
@@ -42,6 +49,17 @@ class ReviewRequest(BaseModel):
     label: int = Field(ge=0, le=1)
     reviewer: str = Field(min_length=1, max_length=100)
     evidence: str = Field(min_length=10, max_length=2000)
+
+
+class ApprovalRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    approved: Literal[True]
+    expected_revision: int = Field(ge=0)
+    reason: str = Field(min_length=10, max_length=2000)
+
+
+class PromotionRequest(ApprovalRequest):
+    version_id: str = Field(min_length=1, max_length=100)
 
 
 class SearchRequest(BaseModel):
@@ -59,6 +77,8 @@ def create_app(
     runtime_factory=None,
     search_directory=None,
     artifact_directory=None,
+    cse_directory=None,
+    max_replay_rows=10000,
 ):
     secret = token or os.getenv("AUTOSHIELD_API_TOKEN", "")
     if len(secret) < 16:
@@ -74,6 +94,14 @@ def create_app(
     lock = threading.Lock()
     configured = replay_path or os.getenv("AUTOSHIELD_REPLAY_CSV")
     path = Path(configured).resolve() if configured else None
+    cse_source = cse_directory or os.getenv("AUTOSHIELD_CSE_REPLAY_DIRECTORY")
+    cse_path = Path(cse_source).resolve() if cse_source else None
+    if not isinstance(max_replay_rows, int) or not 1 <= max_replay_rows <= 3000000:
+        raise ValueError("Invalid server replay budget")
+
+    def cse_available():
+        return bool(cse_path and (cse_path / "manifest.json").is_file())
+
     search_source = search_directory or os.getenv("AUTOSHIELD_SEARCH_DATA")
     search_path = Path(search_source).resolve() if search_source else None
     artifact_path = Path(
@@ -82,6 +110,23 @@ def create_app(
             "AUTOSHIELD_ARTIFACT_DIRECTORY", str(ROOT / "platform_state/candidates")
         )
     ).resolve()
+
+    registry = Registry(S, artifact_path.parent / "registry")
+
+    def refresh_registry():
+        registered, errors = [], []
+        for builder in [lambda: bundled(), lambda: search_candidates(S, artifact_path)]:
+            try:
+                candidates = builder()
+            except (ValueError, OSError, KeyError) as exc:
+                errors.append(str(exc))
+                continue
+            for evidence, blob in candidates:
+                try:
+                    registered.append(registry.register(evidence, blob))
+                except (ValueError, OSError) as exc:
+                    errors.append(str(exc))
+        return {"registered": registered, "errors": errors}
 
     def search_available():
         return bool(
@@ -119,12 +164,14 @@ def create_app(
             ):
                 job.state = "interrupted"
                 s.add(Audit(kind="search_interrupted", detail={"job_id": job.id}))
+        refresh_registry()
         yield
         engine.dispose()
 
     app = FastAPI(title="AutoShield AI", version="0.2.0", lifespan=lifespan)
     app.state.sessions = S
     app.state.artifacts = artifact_path
+    app.state.registry = registry
     auth = HTTPBearer(auto_error=False)
 
     def authorized(value: HTTPAuthorizationCredentials | None = Depends(auth)):
@@ -152,6 +199,7 @@ def create_app(
                 live_accuracy=None,
                 live_recall=None,
                 live_fpr=None,
+                active_deployments=registry.active(),
                 warning="Research-only replay. Model alarms are unverified. No qualified live detector.",
                 resources={
                     "rss_bytes": process.memory_info().rss,
@@ -178,6 +226,47 @@ def create_app(
     def models():
         return catalog()
 
+    @app.get("/api/registry", dependencies=[Depends(authorized)])
+    def versions():
+        return dict(
+            versions=registry.versions(),
+            active=registry.active(),
+            history=registry.history(),
+            profiles={k: v.model_dump() for k, v in PROFILES.items()},
+        )
+
+    @app.post("/api/registry/refresh", dependencies=[Depends(authorized)])
+    def refresh():
+        return refresh_registry()
+
+    def switch(profile, body, rollback=False):
+        try:
+            return registry.switch(
+                profile,
+                getattr(body, "version_id", None),
+                body.expected_revision,
+                body.approved,
+                body.reason,
+                rollback=rollback,
+            )
+        except LifecycleError as exc:
+            with S.begin() as s:
+                s.add(
+                    Audit(
+                        kind="deployment_rejected",
+                        detail={"profile": profile, "reason": str(exc)},
+                    )
+                )
+            raise HTTPException(409, str(exc))
+
+    @app.post("/api/deployments/{profile}/promote", dependencies=[Depends(authorized)])
+    def deploy(profile: str, body: PromotionRequest):
+        return switch(profile, body)
+
+    @app.post("/api/deployments/{profile}/rollback", dependencies=[Depends(authorized)])
+    def rollback(profile: str, body: ApprovalRequest):
+        return switch(profile, body, True)
+
     @app.post("/api/models/{model}/promote", dependencies=[Depends(authorized)])
     def promote(model: str):
         candidate = next((x for x in catalog() if x["id"] == model), None)
@@ -202,6 +291,9 @@ def create_app(
     def capabilities():
         return {
             "historical_replay": bool(path and path.is_file()),
+            "corrected_cse_replay": cse_available(),
+            "model_registry": True,
+            "controlled_promotion": "Explicit approval; affects new historical replay jobs only. No live sensor.",
             "live_sensor": False,
             "autonomous_adaptation": False,
             "automl_jobs": search_available(),
@@ -215,7 +307,24 @@ def create_app(
 
     @app.post("/api/replays", status_code=202, dependencies=[Depends(authorized)])
     def start(body: ReplayRequest, tasks: BackgroundTasks):
-        if not path or not path.is_file():
+        snapshot = None
+        if body.model == "active":
+            try:
+                snapshot = registry.snapshot(body.deployment_profile)
+            except LifecycleError as exc:
+                raise HTTPException(409, str(exc))
+        model_id = snapshot.model_id if snapshot else body.model
+        if model_id not in {"flow", "hybrid", "cse_march1"}:
+            raise HTTPException(409, "Active model has no supported replay adapter")
+        is_cse = model_id == "cse_march1"
+        source = cse_path if is_cse else path
+        if body.max_rows > max_replay_rows:
+            raise HTTPException(
+                422, "Request exceeds the configured server replay budget."
+            )
+        if (is_cse and not cse_available()) or (
+            not is_cse and (not source or not source.is_file())
+        ):
             raise HTTPException(
                 409,
                 "Configure a licensed, approved chronological replay CSV on the server.",
@@ -227,7 +336,7 @@ def create_app(
         rid = str(uuid.uuid4())
         try:
             with S.begin() as s:
-                s.add(Run(id=rid, model=body.model, max_rows=body.max_rows))
+                s.add(Run(id=rid, model=model_id, max_rows=body.max_rows))
         except Exception:
             lock.release()
             raise
@@ -239,7 +348,43 @@ def create_app(
                     if runtime_factory is None
                     else {"runtime_factory": runtime_factory}
                 )
-                replay(rid, S, path, **kwargs)
+                if is_cse:
+                    spec = next(m for m in catalog() if m["id"] == "cse_march1")
+                    kwargs.update(
+                        profile="corrected_cse_march1",
+                        profile_sha256=(
+                            snapshot.artifact_sha256 if snapshot else spec["sha256"]
+                        ),
+                    )
+                if snapshot:
+
+                    def pinned_runtime(_):
+                        if is_cse:
+                            from .profiles import CseRuntime
+
+                            return CseRuntime(
+                                snapshot.estimator,
+                                snapshot.evidence.calibration["threshold"],
+                            )
+                        from autoshield.runtime import BehavioralRuntime
+
+                        return BehavioralRuntime(
+                            snapshot.estimator,
+                            snapshot.evidence.feature_schema.representation,
+                            snapshot.evidence.calibration["threshold"],
+                        )
+
+                    kwargs["runtime_factory"] = pinned_runtime
+                kwargs["version_identity"] = (
+                    {
+                        "version_id": snapshot.version_id,
+                        "sha256": snapshot.artifact_sha256,
+                        "profile": body.deployment_profile,
+                    }
+                    if snapshot
+                    else {"mode": "explicit_experimental_model"}
+                )
+                replay(rid, S, source, **kwargs)
             finally:
                 lock.release()
 
@@ -268,6 +413,7 @@ def create_app(
         def work():
             try:
                 run_search(jid, S, search_path, artifact_path)
+                refresh_registry()
             finally:
                 lock.release()
 

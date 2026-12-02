@@ -1,0 +1,79 @@
+{
+  "completed_at": "2026-12-01T20:21:27.688948+05:30",
+  "capture": "Thursday-01-03-2018.csv",
+  "capture_rows": 6551401,
+  "evaluation_rows": 2191401,
+  "train_end": 2180000,
+  "evaluation_start": 4360000,
+  "training_rows": 123117,
+  "calibration_benign": 2179904,
+  "threshold": 0.7772601265032378,
+  "threshold_evidence": {
+    "threshold": 0.7772601265032378,
+    "k": 2102,
+    "status": "supported_under_iid_assumptions",
+    "binomial_tail": 0.04795180586529767
+  },
+  "features": [
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packet",
+    "Total Bwd packets",
+    "Total Length of Fwd Packet",
+    "Total Length of Bwd Packet"
+  ],
+  "duration_unit": "microseconds",
+  "preprocessing": "No learned scaling or feature transformation; six original int64 exporter fields in recorded order.",
+  "model_file": "cse_march1.joblib",
+  "model_sha256": "4aaed3b4ee9c09137b519387aa1670e59144574eb55cc62a9d9bda017ebfcb19",
+  "source_sha256": "55b29d7b05cbe04192d31bdfe23e6c900c40d2497e26b21916e85c3cd64fc9e8",
+  "source_cache_sha256": "cd56627b3e4714497a9e8b5a5f0c05bdf5a4689c097462e43f75089ed2c85402",
+  "reconstruction": "One deterministic reconstruction because the historical runner did not persist a model. No original model-file identity claim.",
+  "historical_metrics": {
+    "fp": 2061,
+    "tp": 15347,
+    "benign": 2174780,
+    "attacks": 16621,
+    "fpr": 0.0009476820643927201,
+    "recall": 0.9233499789423019,
+    "worst_chunk_fpr": 0.0232,
+    "chunks_over_cap": 16
+  },
+  "original_runtime_max_score_error": 0.0,
+  "all_evaluation_chunks_match": true,
+  "families": {
+    "0": "BENIGN",
+    "1": "Infiltration - NMAP Portscan",
+    "2": "Infiltration - Communication Victim Attacker"
+  },
+  "evaluation_missing_metadata": 0,
+  "files": {
+    "chunk_offsets.npy": "617f1f02dd7bb92b083403ee93a8f1c2db3ef4fec6c41955e9e3e9f4a465f1d8",
+    "completion_ns.npy": "6cbcd80ac4e1b835b05b2a5334001bc71634141230947c0d020ebf5160399e95",
+    "evaluation_metadata.npy": "43494b70d65f175307a54dc09a70a7d6e7d0eb069ce2c0862aa3892749772663",
+    "features.npy": "2bf003c29e6a9dc0f3bf5cbcaa55645365b774197b57f7e7f5815b15b69f9a84",
+    "labels.npy": "2517d99af9d0738c77c10ef7df31841c17f56b5d096ee1dcf8c82eed70d73e36",
+    "reference_scores.npy": "f1c6e368ece37bd0ce6736978a809fb22c8beb2c751506b5faec50b86b542378",
+    "source_row.npy": "a162f694e23e70bd02c0dd3c92d719a95da86f999010f3d3f53253e2a4dd26ef",
+    "evaluation_family.npy": "934c4427c56d658d8f6de09ee233bb2100d725e66682eb9fa6f96a04d6430d49"
+  },
+  "source_code_sha256": {
+    "run_corrected_replay_frozen.py": "9f4588fbe9b843b75024bef881b5f66c20a4172607ae94204977843a940bf474",
+    "run_tolerance_threshold_audit.py": "2c4f2009d1b2eca4723d55dd41080e81c594345cdbbc7cf7190294ef86aed008"
+  },
+  "wall_s": 37.94369790000019,
+  "scope": "Same corrected capture, chronological train/calibration/evaluation thirds. Historical development only; pooled compliance is not a live guarantee; worst chunk FPR is 2.32%.",
+  "metadata_separation": "Family labels stored separately in evaluation_family.npy; inference metadata contains no labels.",
+  "source_archive_provenance": {
+    "url": "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/CSECICIDS2018_improved.zip",
+    "member": "Thursday-01-03-2018.csv",
+    "etag": "\"26d7d2191-5f86fb8b66b7b\"",
+    "offset": 7364775330,
+    "compressed_bytes": 1116100289,
+    "uncompressed_bytes": 3808397458,
+    "crc32": 3350688237,
+    "status": "complete_crc_verified",
+    "sha256": "55b29d7b05cbe04192d31bdfe23e6c900c40d2497e26b21916e85c3cd64fc9e8",
+    "bytes": 3808397458
+  }
+}

@@ -2,16 +2,18 @@
 
 ## Research operations application
 
-A local **React/TypeScript + FastAPI** console now connects historical CSV replay to the existing native detection runtime, SQL persistence, authenticated APIs, WebSocket updates, feedback and audit records. The model registry reads measured research evidence and explicitly blocks promotion of the two unqualified experimental detectors. It does not fabricate live accuracy or treat model alarms as verified attacks.
+A local **React/TypeScript + FastAPI** console connects historical replay to native detection, SQL persistence, authenticated APIs, WebSocket updates, feedback and audit records. A content-addressed model registry evaluates typed evidence, requires explicit approval for eligible profile changes, pins running jobs to their model version and supports transactional rollback. No detector is qualified for live deployment.
 
 [Run the application](docs/platform/QUICKSTART.md) · [Architecture and capability boundaries](docs/platform/ARCHITECTURE.md) · [Research/literature decision](docs/platform/RESEARCH_DECISION.md) · [Unified roadmap](docs/platform/ROADMAP.md)
 
-[Latest implementation and measured results](docs/platform/MILESTONE_2026-12-01.md)
+[Latest implementation and measured results](docs/platform/MILESTONE_2026-12-02.md)
+
+The integrated corrected-CSE March 1 profile reproduces **92.335% recall and 0.09477% pooled FPR** on **2,191,401 evaluation flows** from a 6,551,401-row capture. Every application score matched the deterministic historical reconstruction. This is same-capture historical evidence, not independent validation: worst-chunk FPR reached **2.32%**, and one attack family had only **1/35** detections. The NF rejection scenarios remain available. See the linked milestone for resource measurements, provenance and limitations.
 
 <details>
 <summary>See the working research console</summary>
 
-![AutoShield historical replay console](docs/platform/images/console-overview.png)
+![AutoShield historical replay console](docs/platform/images/cse-console-overview.png)
 
 The counters come from actual replayed observations. Historical detection metrics retain their development scope; there is no live sensor or fabricated live accuracy.
 

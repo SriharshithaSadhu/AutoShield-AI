@@ -94,6 +94,42 @@ class SearchCandidate(Base):
     evidence: Mapped[dict] = mapped_column(JSON)
 
 
+class RegistryVersion(Base):
+    __tablename__ = "registry_versions"
+    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    model_id: Mapped[str] = mapped_column(String(60))
+    artifact_sha256: Mapped[str] = mapped_column(String(64))
+    schema_sha256: Mapped[str] = mapped_column(String(64))
+    evidence: Mapped[dict] = mapped_column(JSON)
+    state: Mapped[str] = mapped_column(String(30), default="evaluation_pending")
+    created: Mapped[str] = mapped_column(String(40), default=now)
+
+
+class ActiveDeployment(Base):
+    __tablename__ = "active_deployments"
+    profile: Mapped[str] = mapped_column(String(80), primary_key=True)
+    version_id: Mapped[str] = mapped_column(ForeignKey("registry_versions.id"))
+    previous_id: Mapped[str | None] = mapped_column(
+        ForeignKey("registry_versions.id"), nullable=True
+    )
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+
+
+class DeploymentEvent(Base):
+    __tablename__ = "deployment_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    profile: Mapped[str] = mapped_column(String(80))
+    action: Mapped[str] = mapped_column(String(30))
+    version_id: Mapped[str] = mapped_column(String(100))
+    previous_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    revision: Mapped[int] = mapped_column(Integer)
+    actor: Mapped[str] = mapped_column(
+        String(100), default="authenticated_local_operator"
+    )
+    reason: Mapped[str] = mapped_column(Text)
+    created: Mapped[str] = mapped_column(String(40), default=now)
+
+
 def connect(url):
     kwargs = {}
     if url.startswith("sqlite"):

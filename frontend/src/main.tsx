@@ -24,6 +24,7 @@ import {
 import { CanvasRenderer } from "echarts/renderers";
 import { Button } from "./components/ui/button";
 import SearchLab from "./SearchLab";
+import RegistryPanel from "./RegistryPanel";
 import "./style.css";
 echarts.use([
   BarChart,
@@ -76,13 +77,15 @@ type Model = {
   metrics: {
     recall: number;
     fpr: number;
-    worst_supported_time_window_fpr: number;
+    worst_window_fpr: number;
   };
   model_bytes: number;
   deployment_eligible: boolean;
   rejection_reasons: string[];
   evidence_file: string;
   evidence_sha256: string;
+  evidence_scope: string;
+  window_label: string;
 };
 type Audit = {
   id: number;
@@ -109,7 +112,7 @@ const pages = [
   ["Capabilities", FlaskConical],
   ["Audit trail", ScrollText],
 ] as const;
-const pct = (x: number) => `${(x * 100).toFixed(2)}%`;
+const pct = (x: number) => `${(x * 100).toFixed(x > 0 && x < 0.01 ? 4 : 2)}%`;
 function EvidenceChart({ models }: { models: Model[] }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -475,11 +478,31 @@ function App() {
                   </div>
                   <span className="tag">9.16M FLOWS</span>
                 </div>
-                <EvidenceChart models={models} />
+                <EvidenceChart
+                  models={models.filter((m) => m.id !== "cse_march1")}
+                />
                 <p className="muted">
                   Both models exceed the 0.1% false-positive budget. Higher
                   recall does not confer deployment eligibility.
                 </p>
+                {models
+                  .filter((m) => m.id === "cse_march1")
+                  .map((m) => (
+                    <div className="eligibility" key={m.id}>
+                      <h3>Corrected CSE March 1 · historical replay</h3>
+                      <p>
+                        Recall <strong>{pct(m.metrics.recall)}</strong> · pooled
+                        FPR <strong>{pct(m.metrics.fpr)}</strong> · worst-chunk
+                        FPR <strong>{pct(m.metrics.worst_window_fpr)}</strong>
+                      </p>
+                      <p>{m.evidence_scope}</p>
+                      <p>
+                        Attack coverage is uneven: 15,346/16,586 NMAP attacks
+                        detected; 1/35 Communication Victim Attacker events
+                        detected. No live qualification.
+                      </p>
+                    </div>
+                  ))}
               </section>
               <section className="panel">
                 <h2>Controlled replay</h2>
@@ -495,6 +518,12 @@ function App() {
                   >
                     <option value="flow">Flow14 · frozen baseline</option>
                     <option value="hybrid">Hybrid38 · experimental</option>
+                    <option value="cse_march1">
+                      Corrected CSE March 1 · historical
+                    </option>
+                    <option value="active">
+                      Approved historical profile version
+                    </option>
                   </select>
                 </label>
                 <label>
@@ -509,7 +538,12 @@ function App() {
                 </label>
                 <Button
                   onClick={() => void replay()}
-                  disabled={busy || !cap.historical_replay}
+                  disabled={
+                    busy ||
+                    (model === "cse_march1"
+                      ? !cap.corrected_cse_replay
+                      : model !== "active" && !cap.historical_replay)
+                  }
                 >
                   <Play size={16} />
                   Start historical replay
@@ -701,6 +735,7 @@ function App() {
             </form>
           </section>
         )}
+        {page === "Model registry" && <RegistryPanel api={api} />}
         {page === "Model registry" &&
           models.map((m) => (
             <section className="panel" key={m.id}>
@@ -712,7 +747,7 @@ function App() {
                     {(m.model_bytes / 1024).toFixed(1)} KiB
                   </p>
                 </div>
-                <span className="alarm">NOT ELIGIBLE</span>
+                <span className="alarm">NOT LIVE QUALIFIED</span>
               </div>
               <div className="model-metrics">
                 <span>
@@ -722,12 +757,11 @@ function App() {
                   Pooled FPR <strong>{pct(m.metrics.fpr)}</strong>
                 </span>
                 <span>
-                  Worst supported 60s FPR{" "}
-                  <strong>
-                    {pct(m.metrics.worst_supported_time_window_fpr)}
-                  </strong>
+                  {m.window_label} FPR{" "}
+                  <strong>{pct(m.metrics.worst_window_fpr)}</strong>
                 </span>
               </div>
+              <p>{m.evidence_scope}</p>
               <ul>
                 {m.rejection_reasons.map((r) => (
                   <li key={r}>{r}</li>

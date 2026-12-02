@@ -1,6 +1,6 @@
 # Run the AutoShield AI research console
 
-This is a functional local prototype for **historical replay**, not a validated live IDS. Both bundled detectors are experimental and fail the configured deployment operating point. The application preserves that distinction.
+This is a functional local prototype for **historical replay**, not a validated live IDS. The NF detectors fail the configured operating point. The corrected-CSE detector has application-verified historical compliance on the measured desktop profile; it has no live qualification.
 
 ## Local development
 
@@ -17,6 +17,7 @@ Configure a **private** token of at least 16 characters in your shell, and a lic
 $env:AUTOSHIELD_API_TOKEN = 'REPLACE_WITH_YOUR_PRIVATE_RANDOM_VALUE'
 $env:AUTOSHIELD_REPLAY_CSV = 'D:\your-licensed-data\replay.csv'
 $env:AUTOSHIELD_SEARCH_DATA = 'D:\your-licensed-data\detection_foundation'
+$env:AUTOSHIELD_CSE_REPLAY_DIRECTORY = 'D:\your-licensed-data\application_march1'
 .venv\Scripts\python.exe -m uvicorn autoshield.platform.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log --log-level warning
 ```
 
@@ -65,7 +66,7 @@ The acceptance tests start a 10,000-row replay and a bounded reference search, a
 
 The AutoML laboratory runs two fixed LightGBM configurations on 5,000 fitting observations by default. Separate later selection data choose the candidate before benign calibration is loaded. The maximum calibration score defines the threshold; later diagnostic scores do not change selection or calibration. This conservative integration baseline is not a new optimizer, a comprehensive search or a validated deployment candidate.
 
-Jobs, configurations, source hashes, measured scores and rejection reasons persist in SQL; trained research weights persist under ignored `platform_state/candidates/`. No endpoint deploys or deserializes these new artifacts. Cancellation is cooperative; interrupted jobs are not silently resumed.
+Jobs, configurations, source hashes, measured scores and rejection reasons persist in SQL; trained research weights persist under ignored `platform_state/candidates/`. Server-owned candidates enter the versioned registry with their actual evidence. Missing evidence and failed detection constraints block promotion. Cancellation is cooperative; interrupted jobs are not silently resumed.
 
 ```powershell
 .venv\Scripts\python.exe tools/search_smoke.py --cache-directory 'D:\your-licensed-data\detection_foundation'

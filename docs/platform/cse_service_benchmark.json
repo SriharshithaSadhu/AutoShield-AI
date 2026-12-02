@@ -1,0 +1,16 @@
+{
+  "completed_at": "2026-12-02T12:55:25.404605+05:30",
+  "model_sha256": "4aaed3b4ee9c09137b519387aa1670e59144574eb55cc62a9d9bda017ebfcb19",
+  "environment_id": "40d59a1936f60cebc2c94e6743668fbaab2ce42aeba391347cba3081dd5d4250",
+  "hardware": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "warmup": 500,
+  "measured": 2500,
+  "service_ms": {
+    "p50": 0.0498,
+    "p95": 0.12951499999999994,
+    "p99": 0.3283169999999996
+  },
+  "source_sha256": "55b29d7b05cbe04192d31bdfe23e6c900c40d2497e26b21916e85c3cd64fc9e8",
+  "scope": "Fixed evenly spaced historical evaluation observations, completed records already in memory. Record construction, validation, native inference and threshold measured; no collector, exporter, SQL, network or browser IO. Desktop only; finite measured workload, no future latency guarantee."
+}

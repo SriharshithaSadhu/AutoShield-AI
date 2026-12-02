@@ -164,10 +164,50 @@ def test_labels_do_not_reach_inference(app, source):
 def test_registry_uses_saved_measurements(app):
     with TestClient(app) as c:
         m = c.get("/api/models", headers=HEADERS).json()
-        assert len(m) == 2
+        assert {x["id"] for x in m} == {"flow", "hybrid", "cse_march1"}
         assert all(
             not x["deployment_eligible"]
-            and x["evidence_file"] == "results/metrics.json"
+            and x["evidence_file"]
+            == (
+                "docs/platform/cse_profile_reconstruction.json"
+                if x["id"] == "cse_march1"
+                else "results/metrics.json"
+            )
             and x["rejection_reasons"]
             for x in m
+        )
+
+
+def test_registry_contract_approval_and_profile_rejection(app):
+    with TestClient(app) as c:
+        assert c.get("/api/registry").status_code == 401
+        data = c.get("/api/registry", headers=HEADERS).json()
+        assert len(data["versions"]) == 3 and not data["active"]
+        cse = next(v for v in data["versions"] if v["model_id"] == "cse_march1")
+        assert cse["assessments"]["desktop_live"]["eligible"] is False
+        body = {
+            "version_id": cse["id"],
+            "reason": "Contract test rejection only",
+            "expected_revision": 0,
+        }
+        assert (
+            c.post(
+                "/api/deployments/desktop_live/promote", headers=HEADERS, json=body
+            ).status_code
+            == 422
+        )
+        assert (
+            c.post(
+                "/api/deployments/desktop_live/promote",
+                headers=HEADERS,
+                json={**body, "approved": True},
+            ).status_code
+            == 409
+        )
+        assert not c.get("/api/registry", headers=HEADERS).json()["active"]
+        assert (
+            c.post(
+                "/api/replays", headers=HEADERS, json={"model": "active", "max_rows": 1}
+            ).status_code
+            == 409
         )

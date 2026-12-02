@@ -1,4 +1,66 @@
 import { test, expect } from "@playwright/test";
+test("CSE historical profile replays without labels and shows scoped qualification", async ({
+  page,
+}) => {
+  const token = process.env.AUTOSHIELD_E2E_TOKEN;
+  if (!token) throw new Error("Set the local operator token");
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await page.getByLabel("Local operator access token").fill(token);
+  await page.getByRole("button", { name: "Open console", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Corrected CSE March 1 · historical replay",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.getByLabel("Research model").selectOption("cse_march1");
+  await page.getByLabel("Maximum flows").fill("1000");
+  const submitted = page.waitForResponse(
+    (r) => r.url().endsWith("/api/replays") && r.request().method() === "POST",
+  );
+  await page
+    .getByRole("button", { name: "Start historical replay", exact: true })
+    .click();
+  const response = await submitted;
+  expect(response.status()).toBe(202);
+  const run = await response.json();
+  await expect(
+    page.getByRole("row").filter({ hasText: run.id.slice(0, 8) }),
+  ).toContainText("completed", { timeout: 20000 });
+  await page
+    .getByRole("button", { name: "Model registry", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Versioned model lifecycle",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "cse_march1 · qualified for profile",
+      exact: true,
+    }),
+  ).toBeVisible();
+  for (const button of await page
+    .getByRole("button", { name: "Approve eligible version" })
+    .all())
+    await expect(button).toBeDisabled();
+  await page.getByLabel("Qualification profile").selectOption("desktop_live");
+  await expect(
+    page.getByRole("heading", {
+      name: "cse_march1 · insufficient evidence",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "test-results/registry-evidence.png",
+    fullPage: true,
+  });
+  expect(errors).toEqual([]);
+});
 test("authenticated console shows evidence, executes real replay and records rejection", async ({
   page,
 }) => {

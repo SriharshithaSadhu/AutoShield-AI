@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T19:24:55.472096+05:30",
+  "checked_at": "2026-12-02T12:55:34.684107+05:30",
   "ledgers": [
     {
       "ledger": "results\\network_context_2026-11-21\\milestone_sha256.json",
@@ -18,5 +18,5 @@
       "unchanged_files": 291
     }
   ],
-  "scope": "Historical artifact identity checks only; entries can overlap. No protected observations were scored."
+  "scope": "Historical artifact identity checks only; entries can overlap. No observations loaded or scored."
 }

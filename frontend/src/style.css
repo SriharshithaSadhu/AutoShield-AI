@@ -1,4 +1,21 @@
 @import "tailwindcss";
+
+.approval-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.approval-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  flex: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
 :root {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   color: #e4ecf7;

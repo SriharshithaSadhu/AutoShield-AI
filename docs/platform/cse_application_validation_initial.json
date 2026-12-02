@@ -1,0 +1,62 @@
+{
+  "completed_at": "2026-12-01T20:30:50.073191+05:30",
+  "model_sha256": "4aaed3b4ee9c09137b519387aa1670e59144574eb55cc62a9d9bda017ebfcb19",
+  "historical_reconstruction_scope": "One deterministic reconstruction because the historical runner did not persist a model. No original model-file identity claim.",
+  "source_sha256": "55b29d7b05cbe04192d31bdfe23e6c900c40d2497e26b21916e85c3cd64fc9e8",
+  "capture_rows": 6551401,
+  "evaluation_start": 4360000,
+  "metrics": {
+    "rows": 2191401,
+    "benign": 2174780,
+    "attacks": 16621,
+    "fp": 2061,
+    "tp": 15347,
+    "recall": 0.9233499789423019,
+    "fpr": 0.0009476820643927201,
+    "precision": 0.8816061580882353,
+    "f1": 0.9019953569014664,
+    "worst_chunk_fpr": 0.0232,
+    "family": {
+      "Infiltration - Communication Victim Attacker": {
+        "attacks": 35,
+        "tp": 1,
+        "recall": 0.02857142857142857
+      },
+      "Infiltration - NMAP Portscan": {
+        "attacks": 16586,
+        "tp": 15346,
+        "recall": 0.9252381526588689
+      }
+    }
+  },
+  "prediction_equivalence": {
+    "rows": 2191401,
+    "maximum_score_error": 0.0,
+    "decisions_match": true,
+    "reference": "Reconstructed fixed historical sklearn predict_proba scorer; historical original per-chunk confusion counts reproduced."
+  },
+  "application_run": {
+    "id": "d25072c1-5797-4e5d-8823-7a2beaffc908",
+    "model": "cse_march1",
+    "mode": "historical_replay",
+    "state": "completed",
+    "created": "2026-12-01T14:58:03.973583+00:00",
+    "processed": 2191401,
+    "alerts": 17408,
+    "max_rows": 2191401,
+    "error": null,
+    "timings": {
+      "wall_ms": 158852.2936999998,
+      "inference_batch_p95_ms": 1.4025900004980938,
+      "persistence_batch_p95_ms": 11.800700000048892,
+      "batches": 15948,
+      "persistence_mode": "bulk",
+      "telemetry_profile": "corrected_cse_march1",
+      "sampled_peak_rss_bytes": 332349440,
+      "process_cpu_s": 92.703125,
+      "scope": "Desktop accelerated offline replay: extraction/native inference and SQL commit measured separately. Excludes collector IO and browser delivery. No live latency or one-second guarantee."
+    }
+  },
+  "wall_s": 166.34466209999937,
+  "scope": "New application-level measurement on the previously evaluated March 1 same-capture evaluation third. Not independent/live/Pi validation. Labels opened only after replay completion."
+}
