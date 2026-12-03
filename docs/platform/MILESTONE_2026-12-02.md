@@ -53,11 +53,14 @@ Actual optimizer-backed application jobs remain the next integration milestone. 
 
 Resource numbers and test outcomes are recorded in the linked machine-readable records; desktop service timing excludes collector/exporter, SQL, network and browser delivery and must not be described as end-to-end live alert latency.
 
-Latest integrated full replay: **117.16 seconds** of replay wall time, **334,422,016 bytes** peak process working set, **1.280 ms** p95 inference batch and **8.235 ms** p95 persistence batch. The final isolated service rerun measured **0.1295 ms** p95 across 2,500 observations after 500 warmups. Earlier complete runs ranged from about 159 to 258 seconds under different host load; these are engineering observations, not a controlled throughput comparison or a guaranteed deadline.
+The recorded uninterrupted integrated replay took **117.16 seconds** of replay wall time, with **334,422,016 bytes** peak process working set, **1.280 ms** p95 inference batch and **8.235 ms** p95 persistence batch. The isolated service rerun measured **0.1295 ms** p95 across 2,500 observations after 500 warmups. Earlier complete runs ranged from about 159 to 258 seconds under different host load; these are engineering observations, not a controlled throughput comparison or a guaranteed deadline.
+
+**December 3 follow-up:** the stronger verifier explicitly compared every persisted alarm against the reference score/threshold and saved the threshold/schema fingerprint. All 2,191,401 scores and decisions matched. That run spanned a long host/session interruption (about 111,839 seconds replay elapsed versus 160.25 process CPU seconds); its wall timing is flagged as unsuitable for active-throughput claims. The previous uninterrupted measurement is preserved separately, rather than silently replacing or hiding the interrupted record. Qualification now rejects application evidence bound to a different operating threshold or feature schema.
 
 The active portable Python suite passed **38 tests**. The first unrestricted pytest discovery also collected archived experiment scripts that require unpublished relative data paths, producing three setup errors. Default discovery now explicitly targets the maintained `tests/` suite, matching CI; the archived scripts are preserved rather than silently rewritten. Browser checks cover native NF replay, CSE replay/qualification and the reference search. Artifact mutation, schema/threshold identity, stale approvals, rollback/restart and approved replay snapshots are covered by contract tests. Fixture activation does not qualify a real detector.
 
 - [CSE provenance/reconstruction](cse_profile_reconstruction.json)
 - [Full application replay and resource measurements](cse_application_validation.json)
+- [Earlier uninterrupted application measurement](cse_application_validation_uninterrupted.json)
 - [Single-flow desktop service benchmark](cse_service_benchmark.json)
 - [Literature-to-implementation matrix](METHOD_IMPLEMENTATION.md)

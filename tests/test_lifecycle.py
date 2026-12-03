@@ -57,6 +57,8 @@ def fixture_evidence(blob=b"fixture-a"):
             "maximum_score_error": 0,
             "decisions_match": True,
             "model_sha256": sha,
+            "threshold": 0.5,
+            "schema_sha256": schema_for("cse_core6").fingerprint(),
         },
         deployment_environment=ENV,
     )
@@ -75,6 +77,9 @@ def registry(tmp_path):
 def test_evidence_states_and_environment():
     e = fixture_evidence()
     assert qualify(e, PROFILES[PROFILE], ENV)["eligible"]
+    mismatched = e.model_copy(deep=True)
+    mismatched.application_validation["threshold"] = 0.7
+    assert not qualify(mismatched, PROFILES[PROFILE], ENV)["eligible"]
     assert qualify(e, PROFILES["desktop_live"], ENV)["state"] == "insufficient_evidence"
     assert not qualify(e, PROFILES[PROFILE], "other-hardware")["eligible"]
     assert (
@@ -207,6 +212,7 @@ def test_api_fixture_approval_activates_only_pinned_replay(tmp_path):
         e = fixture_evidence().model_copy(
             update={"model_id": "flow", "feature_schema": schema_for("flow14")}
         )
+        e.application_validation["schema_sha256"] = e.feature_schema.fingerprint()
         r.register(e, b"fixture-a")
         response = client.post(
             "/api/deployments/" + PROFILE + "/promote",

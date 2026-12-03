@@ -205,6 +205,13 @@ def qualify(e: CandidateEvidence, p: Profile, target_environment: str):
         )
     if validation.get("model_sha256") != e.artifact_sha256:
         missing.append("Application validation is not linked to this artifact hash.")
+    if (
+        validation.get("threshold") != e.calibration.get("threshold")
+        or validation.get("schema_sha256") != e.feature_schema.fingerprint()
+    ):
+        missing.append(
+            "Application validation is not linked to this threshold and feature schema."
+        )
     if p.mode == "live":
         if not v or not v.independent:
             missing.append(

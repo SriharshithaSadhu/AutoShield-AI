@@ -7,6 +7,7 @@ from sqlalchemy import select
 from fastapi.testclient import TestClient
 from autoshield.platform.api import create_app
 from autoshield.platform.store import Observation
+from autoshield.platform.evidence_sources import schema_for
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -80,6 +81,9 @@ def main():
                     error = float(np.abs(score - reference[sl]).max())
                     maximum_error = max(maximum_error, error)
                     assert error == 0
+                    np.testing.assert_array_equal(
+                        alarm, reference[sl] > proof["threshold"]
+                    )
                     b += int((yy == 0).sum())
                     attacks += int((yy == 1).sum())
                     fp += int(alarm[yy == 0].sum())
@@ -135,6 +139,8 @@ def main():
                 family=families,
             )
             assert metrics["worst_chunk_fpr"] == expected["worst_chunk_fpr"]
+            timing = run["timings"]
+            prolonged = timing["wall_ms"] / 1000 > 600 + 100 * timing["process_cpu_s"]
             out = dict(
                 completed_at=datetime.datetime.now().astimezone().isoformat(),
                 model_sha256=proof["model_sha256"],
@@ -147,10 +153,20 @@ def main():
                     rows=seen,
                     maximum_score_error=maximum_error,
                     decisions_match=True,
+                    threshold=proof["threshold"],
+                    schema_sha256=schema_for("cse_core6").fingerprint(),
                     reference="Reconstructed fixed historical sklearn predict_proba scorer; historical original per-chunk confusion counts reproduced.",
                 ),
                 application_run=run,
                 wall_s=time.perf_counter() - wall,
+                timing_qualification={
+                    "usable_for_active_throughput": not prolonged,
+                    "reason": (
+                        "Prolonged elapsed/process-CPU disparity: investigate host/session interruption; prediction equivalence is unaffected."
+                        if prolonged
+                        else "Measured offline elapsed time only; host load is not controlled and no live deadline is guaranteed."
+                    ),
+                },
                 scope="New application-level measurement on the previously evaluated March 1 same-capture evaluation third. Not independent/live/Pi validation. Labels opened only after replay completion.",
             )
             (ROOT / "docs/platform/cse_application_validation.json").write_text(

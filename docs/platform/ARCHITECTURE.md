@@ -44,7 +44,7 @@ The reused modules are [runtime](../../src/autoshield/runtime.py), [observer](..
 
 ## Security and operational boundary
 
-Loopback binding by default; a private operator bearer token is required for data and state-changing endpoints. WebSocket authenticates its first message rather than placing credentials in URLs. No arbitrary server path, model-upload deserialization or user-supplied model artifact is accepted. Only bundled models with matching hashes can load. Raw telemetry is not redistributed.
+Loopback binding by default; a private operator bearer token is required for data and state-changing endpoints. WebSocket authenticates its first message rather than placing credentials in URLs. No arbitrary server path, model-upload deserialization or user-supplied model artifact is accepted. Only bundled or server-owned search artifacts with verified hashes and compatible schemas enter the registry. Raw telemetry is not redistributed.
 
 The prototype has one replay worker and one operator privilege level. It is not a hardened multi-tenant service. In-memory jobs are not durable workers, search cancellation is cooperative and replay cancellation is absent. Database schema migration tooling is not yet installed, audit rows are application records rather than tamper-proof evidence, and retention/backups need operational design. Do not expose it publicly without the remaining authentication, authorization, TLS and operational work.
 

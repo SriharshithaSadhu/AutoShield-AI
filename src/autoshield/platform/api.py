@@ -126,6 +126,9 @@ def create_app(
                     registered.append(registry.register(evidence, blob))
                 except (ValueError, OSError) as exc:
                     errors.append(str(exc))
+        if errors:
+            with S.begin() as s:
+                s.add(Audit(kind="registry_refresh_failed", detail={"errors": errors}))
         return {"registered": registered, "errors": errors}
 
     def search_available():
