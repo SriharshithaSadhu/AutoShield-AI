@@ -1,0 +1,33 @@
+{
+  "completed_at": "2026-12-03T20:26:03.185463+05:30",
+  "agent": {
+    "sensor_id": "df4cd639-f50d-4140-bb95-c6ce2f682b90",
+    "adapter": "connection_table_v1",
+    "accepted_events": 34,
+    "collecting": false,
+    "polls": 21,
+    "observed_events": 34,
+    "current_sockets": 34,
+    "collection_errors": 0,
+    "state_evictions": 0,
+    "last_error": null,
+    "rss_bytes": 36843520,
+    "process_cpu_s": 0.40625,
+    "packet_drops": null,
+    "poll_p95_ms": 11.482900008559227,
+    "model_version": null,
+    "mode": "telemetry_only",
+    "queue_dropped": 0,
+    "delivery_errors": 0,
+    "remaining_events": 0,
+    "http_roundtrip_p95_ms": 61.64409998746123,
+    "wall_s": 10.37655280000763,
+    "scope": "Actual OS socket-table polling and authenticated HTTP ingestion. Not packet capture, complete flow observation, IDS accuracy, collection-to-alert latency or Pi evidence."
+  },
+  "observations_checked": 34,
+  "independent_loopback_connection_verified": true,
+  "matching_established_observations": 1,
+  "local_poll_start_to_server_receipt_p95_ms": 580.19405,
+  "latency_scope": "Same-host wall-clock poll-start to server receipt, includes collection, queue and HTTP. Not packet-arrival or alert latency.",
+  "scope": "Real OS socket-table observation and authenticated HTTP/SQL path on an authorized controlled loopback connection. No security attack or detector efficacy evaluated. No protected data accessed."
+}

@@ -15,7 +15,7 @@ from typing import Any, Callable
 
 import numpy as np
 
-from .evaluation import pareto_front
+from .evaluation import pareto_front, normalized_constraint_violation_vector
 
 
 @dataclass(frozen=True)
@@ -62,6 +62,9 @@ def _objective_values(
     )
     if not feasibility_first or record["feasibility"]["feasible"]:
         return quality_costs
+    explicit = normalized_constraint_violation_vector(record)
+    if explicit is not None:
+        return tuple(-v for v in explicit) + quality_costs
     limits = record["feasibility"]["constraints"]
     violations = (
         max(0.0, float(limits["min_weighted_f1"]) - float(metrics["weighted_f1"]))
@@ -162,6 +165,7 @@ def run_pareto_mopso(
     output_path: str | Path | None = None,
     feasibility_first: bool = True,
     resume_from: str | Path | None = None,
+    on_proposal: Callable[[dict[str, Any], bool], None] | None = None,
 ) -> dict[str, Any]:
     """Search a bounded configuration space and log every unique evaluation.
 
@@ -243,6 +247,8 @@ def run_pareto_mopso(
     def evaluate_position(position: np.ndarray) -> dict[str, Any] | None:
         config = decode(position)
         key = json.dumps(config, sort_keys=True, separators=(",", ":"))
+        if on_proposal is not None:
+            on_proposal(config, key in evaluated)
         if key not in evaluated:
             started = perf_counter()
             try:

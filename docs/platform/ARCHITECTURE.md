@@ -2,6 +2,21 @@
 
 ## Current vertical slice
 
+The application now has distinct live-telemetry, historical-replay and research paths. Live socket metadata never passes through the replay detector or becomes a training label.
+
+```text
+Local/remote authorized host socket observer (psutil, payload-free)
+  -> bounded telemetry agent queue, retry and per-sensor authentication
+  -> central bounded HTTP ingestion -> separate sensor_events + heartbeat state
+  -> live sensor dashboard; exporter incompatibility blocks ML inference
+
+Approved chronological NF development caches
+  -> original MOPSO / uniform random / fixed reference bank
+  -> train-only top-k + family/HPO -> persisted objectives/artifacts/Pareto
+  -> locked winner -> separate calibration -> development diagnostic
+  -> typed registry evidence; no automatic model activation
+```
+
 ```text
 Server-approved chronological CSV (licensed historical development data)
   -> bounded completed-flow parser (up to 1,000 records / 1s evidence-time span)
@@ -19,17 +34,17 @@ The reused modules are [runtime](../../src/autoshield/runtime.py), [observer](..
 
 | Module | Existing evidence / classification | Product integration |
 |---|---|---|
-| A Data/sensor | Completed-flow parsing and ordering validated by engineering tests; exporter compatibility is source-specific | Approved CSV prefix integrated; live NetFlow, PCAP extraction and Zeek adapters missing |
+| A Data/sensor | Completed-flow parsing and bounded socket-table observation tested | Actual loopback agent/HTTP path; live flow/packet exporter equivalence still missing |
 | B Observability | Empirical ambiguity and data audit reusable as diagnostics; future infeasibility guarantee unsupported | Historical audit documentation; no automatic search stop |
-| C AutoML | Grouped evaluation, MOPSO and random-search experiments implemented; no optimizer superiority | Bounded two-configuration reference jobs integrated and tested; original optimizers not yet exposed as app jobs |
+| C AutoML | Existing feasibility-first MOPSO dynamics/archive reused, uniform random matched by unique evaluations | Train-only ranking, two model families/HPO, hard selection constraints, Pareto evidence and bounded job lifecycle integrated; no superiority claim |
 | D Deployment optimization | Resource/Pareto helpers reusable; empirical feasibility varies by protocol | Fixed original constraints and explicit rejection reasons visible; no qualified champion |
 | E Detection | NF flow/hybrid models fail deployment constraints; corrected CSE reconstruction reproduces historical results | Separate NF and CSE telemetry adapters; all 2,191,401 CSE evaluation predictions verified through application; no live qualification |
 | F Reliability | Calibration and operating-point studies exist; sampling assumptions matter | Historical measurements linked; live quality unknown, certification missing |
 | G Health/drift | Distribution/error monitors exist in experimental runners | Event connectivity and backend resources exposed; degradation diagnosis not integrated |
-| H Feedback | Reviewer allocation implemented but unreliable advantage | One review per observation, explicit reviewer/evidence provenance; no claimed active-learning policy |
+| H Feedback | Reviewer allocation implemented but unreliable advantage | One review per replay observation, explicit provenance; live socket events are not automatically labeled or used for training |
 | I Adaptation | Many negative experiments preserved | Explicit profile-scoped approval, atomic activation and rollback implemented; autonomous retraining/switching missing |
 | J Audit | Research ledgers and artifact hashes reusable | Persistent replay/review/rejection events integrated; model prediction explanations not fabricated |
-| K Runtime | Causal bounded memory/native batch scoring tested; desktop benchmark exists | Single-process replay worker integrated; Pi device measurements unavailable |
+| K Runtime | Causal bounded memory/native scoring and minimal socket agent tested on desktop | Standalone psutil-only zipapp and hardware preflight prepared; Pi device measurements unavailable |
 | L Application | Previously missing | React console, FastAPI, SQL persistence and authenticated WebSocket integrated |
 
 ## States and failure behavior
@@ -39,7 +54,8 @@ The reused modules are [runtime](../../src/autoshield/runtime.py), [observer](..
 - Health: no live sensor; no verified current population accuracy/recall/FPR. Reviewed events are selected observations, not an unbiased quality estimate.
 - Feedback: observation must exist; repeated review returns 409. Reviewer/evidence are operator assertions, not automatically authenticated external ground truth. Full multi-user roles and adjudication remain future work.
 - Storage: SQLite WAL and batch inserts are tested for local development. SQLAlchemy PostgreSQL configuration is prepared; Docker/PostgreSQL execution is not validated on this machine because Docker is unavailable.
-- Reference search: queued/running jobs can complete, fail or be cooperatively cancelled between stages; unfinished jobs become interrupted after restart. At most two fixed configurations use the configured NF development caches. Selection is locked before separate calibration/diagnostic access. Cached evaluation.npz is previously explored NF development data, not protected UNSW evaluation.
+- Search: queued/running jobs can complete, fail, stop as `limited` or be cooperatively cancelled between stages; unfinished jobs become interrupted after restart. MOPSO/random jobs use 2–16 unique evaluations; the reference bank remains two fixed configurations. Selection is locked before separate calibration/diagnostic access. Cached evaluation.npz is previously explored NF development data, not protected UNSW evaluation. No resumable application worker is claimed merely because the research optimizer can save a checkpoint.
+- Sensors: enrolled identities report collecting/stopped heartbeats; stale heartbeats become disconnected after 15 seconds, disabled credentials cannot ingest. Events are socket state changes, not model alarms. A fixed 50,000-event global retention limit, per-batch/body limits and bounded agent queues protect the prototype from unbounded event/state accumulation; full operational hardening remains pending.
 - New candidate weights stay under ignored platform_state/candidates/, with SHA256 identities in SQL. Server-owned candidates register into a checksum-addressed archive. No browser-uploaded weights are accepted. Missing evidence blocks eligibility; the failed reference winner cannot be activated. Failed/cancelled jobs may leave partial research artifacts; retention/cleanup remains operational work.
 
 ## Security and operational boundary

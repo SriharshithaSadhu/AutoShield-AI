@@ -1,6 +1,7 @@
 """Local authenticated integration API. Experimental predictions are never deployments."""
 
 import os, secrets, uuid, asyncio, threading
+from datetime import datetime, timezone
 from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import (
@@ -24,10 +25,13 @@ from .store import (
     SearchJob,
     SearchCandidate,
     asdict,
+    Sensor,
 )
 from .catalog import ROOT, catalog
 from .replay import replay
 from .search import run_search
+from .moo_search import run_moo_search
+from .search_contract import SearchRequest, specification
 from typing import Literal
 from .lifecycle import Registry, LifecycleError, Conflict
 from .evidence_sources import bundled, search_candidates
@@ -60,14 +64,6 @@ class ApprovalRequest(BaseModel):
 
 class PromotionRequest(ApprovalRequest):
     version_id: str = Field(min_length=1, max_length=100)
-
-
-class SearchRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    candidate_budget: int = Field(default=2, ge=1, le=2)
-    fit_rows: int = Field(default=5000, ge=500, le=10000)
-    validation_rows: int = Field(default=2000, ge=500, le=5000)
-    seed: int = Field(default=42, ge=0, le=2147483640)
 
 
 def create_app(
@@ -183,6 +179,10 @@ def create_app(
         ):
             raise HTTPException(401, "Authentication required")
 
+    from .sensor_api import install_sensor_api
+
+    install_sensor_api(app, S, authorized)
+
     def overview():
         with S() as s:
             flows = s.scalar(select(func.count()).select_from(Observation))
@@ -192,13 +192,29 @@ def create_app(
                 .where(Observation.alert.is_(True))
             )
             reviewed = s.scalar(select(func.count()).select_from(Feedback))
+            sensor_rows = list(s.scalars(select(Sensor)))
+            live_collectors = sum(
+                bool(
+                    x.enabled
+                    and x.last_heartbeat
+                    and 0
+                    <= (
+                        datetime.now(timezone.utc)
+                        - datetime.fromisoformat(x.last_heartbeat)
+                    ).total_seconds()
+                    < 15
+                    and x.health.get("collecting")
+                )
+                for x in sensor_rows
+            )
             return dict(
                 mode="historical_replay",
                 flows=flows,
                 alerts=alarms,
                 reviewed=reviewed,
                 deployment_state="NO QUALIFIED CANDIDATE",
-                sensor_state="NOT CONNECTED",
+                sensor_state="TELEMETRY ONLY" if live_collectors else "NOT CONNECTED",
+                collecting_sensors=live_collectors,
                 live_accuracy=None,
                 live_recall=None,
                 live_fpr=None,
@@ -297,10 +313,15 @@ def create_app(
             "corrected_cse_replay": cse_available(),
             "model_registry": True,
             "controlled_promotion": "Explicit approval; affects new historical replay jobs only. No live sensor.",
-            "live_sensor": False,
+            "live_sensor": True,
+            "live_model_inference": False,
+            "live_packet_capture": False,
+            "live_telemetry_ingestion": True,
+            "sensor_adapter": "connection_table_v1: socket metadata only; no compatible live model",
+            "modes": ["live_telemetry_only", "historical_replay", "research"],
             "autonomous_adaptation": False,
             "automl_jobs": search_available(),
-            "automl_algorithm": "fixed_reference_bank_only",
+            "automl_algorithm": ["mopso", "random", "fixed_reference_bank"],
             "feedback": True,
             "persistent_events": True,
             "streaming_api": True,
@@ -415,13 +436,20 @@ def create_app(
 
         def work():
             try:
-                run_search(jid, S, search_path, artifact_path)
+                if body.algorithm == "fixed_reference_bank":
+                    run_search(jid, S, search_path, artifact_path)
+                else:
+                    run_moo_search(jid, S, search_path, artifact_path)
                 refresh_registry()
             finally:
                 lock.release()
 
         tasks.add_task(work)
-        return {"id": jid, "state": "queued", "algorithm": "fixed_reference_bank"}
+        return {"id": jid, "state": "queued", "algorithm": body.algorithm}
+
+    @app.get("/api/search-space", dependencies=[Depends(authorized)])
+    def search_space():
+        return specification()
 
     @app.get("/api/searches", dependencies=[Depends(authorized)])
     def searches():

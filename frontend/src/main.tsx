@@ -25,6 +25,7 @@ import { CanvasRenderer } from "echarts/renderers";
 import { Button } from "./components/ui/button";
 import SearchLab from "./SearchLab";
 import RegistryPanel from "./RegistryPanel";
+import LiveSensors from "./LiveSensors";
 import "./style.css";
 echarts.use([
   BarChart,
@@ -105,6 +106,7 @@ type Literature = {
 const pages = [
   ["Overview", Activity],
   ["Network replay", Radio],
+  ["Live sensors", Radio],
   ["Alerts & review", ClipboardCheck],
   ["Model registry", Layers],
   ["AutoML laboratory", FlaskConical],
@@ -213,7 +215,14 @@ function App() {
           ? d.detail
           : Array.isArray(d.detail?.reasons)
             ? d.detail.reasons.join(" ")
-            : "Request could not be completed.",
+            : Array.isArray(d.detail)
+              ? d.detail
+                  .map(
+                    (e: { loc?: string[]; msg?: string }) =>
+                      `${e.loc?.join(".") ?? "Input"}: ${e.msg ?? "invalid"}`,
+                  )
+                  .join("; ")
+              : "Request could not be completed.",
       );
     return d;
   }
@@ -374,7 +383,13 @@ function App() {
           ))}
         </nav>
         <div className="sidebar-foot">
-          <span className="mode-pill">HISTORICAL REPLAY</span>
+          <span className="mode-pill">
+            {page === "Live sensors"
+              ? "LIVE TELEMETRY"
+              : page === "AutoML laboratory"
+                ? "RESEARCH"
+                : "HISTORICAL REPLAY"}
+          </span>
           <p>
             Experimental detectors
             <br />
@@ -416,8 +431,9 @@ function App() {
           <div>
             <strong>No qualified live detector</strong>
             <p>
-              Historical replay · research predictions · no verified real-time
-              accuracy, recall or FPR.
+              {page === "Live sensors"
+                ? "Live socket metadata only · no compatible qualified inference or verified live accuracy."
+                : "Historical replay / research predictions · no verified real-time accuracy, recall or FPR."}
             </p>
           </div>
         </div>
@@ -786,7 +802,7 @@ function App() {
                   }
                 }}
               >
-                Check promotion eligibility
+                Check live eligibility
               </Button>
             </section>
           ))}
@@ -831,6 +847,7 @@ function App() {
         {page === "AutoML laboratory" && (
           <SearchLab request={api} available={cap.automl_jobs === true} />
         )}
+        {page === "Live sensors" && <LiveSensors request={api} />}
         {page === "Capabilities" && (
           <section className="panel">
             <h2>Backend capability status</h2>

@@ -245,14 +245,17 @@ def search_candidates(sessions, directory):
                 schema_verified=True,
                 training={
                     "dataset": "NF-ToN-IoT-v3",
-                    "rows": j.request.get("fit_rows"),
+                    "rows": j.result.get("train_rows"),
+                    "requested_rows": j.request.get("fit_rows"),
                     "cache_hashes": j.result.get("source_cache_sha256", {}),
                     "partition_ranges": j.result.get("partition_row_ranges", {}),
                 },
                 selection=ev,
                 calibration={
-                    "threshold": j.result.get("calibration_threshold"),
-                    "method": j.result.get("calibration_method"),
+                    "threshold": (
+                        j.result.get("calibration_threshold") if diag else None
+                    ),
+                    "method": j.result.get("calibration_method") if diag else None,
                     "status": "winner only" if diag else "pending",
                 },
                 evaluation=evaluation,

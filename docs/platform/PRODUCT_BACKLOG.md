@@ -1,0 +1,18 @@
+# Prioritized product improvements
+
+Estimates below are planning sizes, not completion promises. Existing historical evidence and protected evaluation boundaries remain fixed.
+
+| Priority | Problem and next improvement | Dependencies / cost | Acceptance gate |
+|---|---|---|---|
+| Essential | Host socket snapshots cannot supply IDS flow features: validate one packet/flow exporter | Authorized lab, installed capture tool and reference packets; several engineering sessions | Exact causal field, byte, direction, timeout and loss comparison; incompatibilities rejected |
+| Essential | Remote deployment needs trusted TLS and managed identities | Central certificate/reverse proxy, operator configuration; 1–2 sessions | Remote plaintext refused, certificate validation and revocation tested; no public exposure before review |
+| Essential | Current model detection fails independent deployment evidence | Verified exporter, frozen evaluation protocol and legitimate independent traffic; research-dependent | Original recall/FPR/resource constraints met without protected-label tuning; otherwise retain telemetry/shadow status |
+| Essential | In-process jobs cannot safely scale across server workers | Durable worker/lease design and database migrations; several sessions | Single ownership, bounded termination, crash recovery and concurrent job tests |
+| Essential | Prototype key lifecycle lacks rotation/rate limits/multi-user roles | Identity policy and persistent audit; 1–3 sessions | Least-privilege role tests, token rotation/revocation, bounded request rates and retention/backup policy |
+| High-value | Minimal agent cannot persist events through restart | Bounded encrypted local spool and replay identities; 1–2 sessions | Offline/reconnect/restart tests, explicit loss and retention counts; no duplicate alerts |
+| High-value | Model distribution needs more than checksum files | Verified live-compatible model, signing root and manual approval; several sessions | Signature/schema/profile checks, atomic installation, pinned version and safe rollback on device |
+| High-value | Pi feasibility is unmeasured | Actual device, inventory and controlled workload; device session | Recorded CPU/RAM/latency/thermal/drop/delivery measurements, clearly separate from desktop |
+| High-value | ML-only evidence misses protocol/security context | Prioritized Zeek metadata, later Suricata signature adapter; after core sensor | Distinct provenance and confidence, no automatic signature-as-ground-truth labels |
+| Optional | Rich correlation, asset inventory and explanation views | Validated sensors and reliable evidence; later | User-useful investigation with measured cost and no invented attack explanations |
+
+Already implemented: authenticated enrollment/ingestion, 64-event/128-KiB request bounds, bounded agent queues/state, explicit compatibility rejection, globally bounded 50,000-event retention, profile-specific model lifecycle and bounded MOPSO/random/reference jobs. These do not replace the remaining production and scientific gates.

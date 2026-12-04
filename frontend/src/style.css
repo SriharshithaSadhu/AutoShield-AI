@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+.candidate-objectives {
+  min-width: 20rem;
+  max-width: 28rem;
+  white-space: normal;
+}
+.candidate-objectives small {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
 .approval-row {
   display: flex;
   align-items: center;

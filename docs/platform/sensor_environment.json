@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-03T15:11:32.996635+00:00",
+  "os": "Windows-10-10.0.26200-SP0",
+  "capture_tools": {
+    "tshark": null,
+    "dumpcap": null,
+    "zeek": null,
+    "suricata": null,
+    "pktmon": "C:\\windows\\system32\\pktmon.EXE"
+  },
+  "npcap_service": {
+    "query_return_code": 1060,
+    "installed": false
+  },
+  "process_is_windows_administrator": false,
+  "interfaces": [
+    "Ethernet",
+    "Local Area Connection* 1",
+    "Local Area Connection* 2",
+    "Wi-Fi",
+    "vEthernet (WSL (Hyper-V firewall))",
+    "Local Area Connection",
+    "Loopback Pseudo-Interface 1"
+  ],
+  "selected_adapter": "connection_table_v1",
+  "scope": "Read-only inventory. No driver installation, packet capture, firewall change or privilege escalation. Socket-table collection is available but is not a complete flow exporter."
+}

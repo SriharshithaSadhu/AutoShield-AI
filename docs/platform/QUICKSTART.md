@@ -1,6 +1,6 @@
 # Run the AutoShield AI research console
 
-This is a functional local prototype for **historical replay**, not a validated live IDS. The NF detectors fail the configured operating point. The corrected-CSE detector has application-verified historical compliance on the measured desktop profile; it has no live qualification.
+This is a functional local prototype with separate **Live telemetry**, **Replay** and **Research** modes, not a validated live IDS. Live mode observes actual host sockets but cannot supply the historical models' flow features. The NF detectors fail the configured operating point. The corrected-CSE detector has application-verified historical compliance on the measured desktop profile; it has no live qualification. See [live enrollment](LIVE_SENSORS.md), [edge preparation](EDGE.md) and [the latest milestone](MILESTONE_2026-12-03.md).
 
 ## Local development
 
@@ -60,11 +60,13 @@ npm run test:e2e
 
 The acceptance tests start a 10,000-row replay and a bounded reference search, and write local browser artifacts under ignored `frontend/test-results/`. Both configured sources are required. Do not publish screenshots of individual source records. Overview/search screenshots contain aggregate counters only.
 
-## Bounded AutoML reference jobs
+## Bounded AutoML jobs
 
 `AUTOSHIELD_SEARCH_DATA` must point at the approved NF-ToN-IoT-v3 cache directory containing `manifest.json`, `train.npz`, `tune.npz`, `calibration.npz` and `evaluation.npz`. This adapter requires the audited boundary/schema contract; it is not a generic uploaded-dataset trainer. Never configure protected UNSW data here.
 
-The AutoML laboratory runs two fixed LightGBM configurations on 5,000 fitting observations by default. Separate later selection data choose the candidate before benign calibration is loaded. The maximum calibration score defines the threshold; later diagnostic scores do not change selection or calibration. This conservative integration baseline is not a new optimizer, a comprehensive search or a validated deployment candidate.
+Choose MOPSO, uniform random or the fixed reference bank in AutoML laboratory. Optimizer jobs support 2–16 unique evaluations, train-only top-k feature selection, LightGBM/Extra Trees, bounded hyperparameters and configurable search constraints. The reference bank retains its two fixed LightGBM configurations/all fourteen features. Limits are checked cooperatively between stages, not by preempting a running fit.
+
+Separate later selection data choose the candidate before benign calibration is loaded. The maximum calibration score defines the winner's threshold; later diagnostic scores do not change selection or calibration. Search metrics use threshold 0.5 before this final calibration. A completed job or selection Pareto point is not a qualified deployment candidate. Inspect actual rejection reasons; the small matched runs failed the original detection operating point.
 
 Jobs, configurations, source hashes, measured scores and rejection reasons persist in SQL; trained research weights persist under ignored `platform_state/candidates/`. Server-owned candidates enter the versioned registry with their actual evidence. Missing evidence and failed detection constraints block promotion. Cancellation is cooperative; interrupted jobs are not silently resumed.
 

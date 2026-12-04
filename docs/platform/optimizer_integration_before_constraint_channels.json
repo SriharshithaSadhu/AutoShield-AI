@@ -1,0 +1,4074 @@
+{
+  "completed_at": "2026-12-03T20:21:24.672395+05:30",
+  "scope": "Functional integration, two seeds and eight unique fits each. Shared first four proposals, same fit/selection/calibration/diagnostic samples per seed. Different proposals after initial swarm. Not sufficient for optimizer superiority or independent validation.",
+  "jobs": [
+    {
+      "job": {
+        "id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+        "state": "completed",
+        "created": "2026-12-03T14:51:10.404393+00:00",
+        "request": {
+          "algorithm": "mopso",
+          "dataset": "nf_ton_iot_v3_development",
+          "telemetry_profile": "nf_physical14",
+          "candidate_budget": 8,
+          "fit_rows": 5000,
+          "validation_rows": 2000,
+          "seed": 42,
+          "runtime_budget_s": 120,
+          "memory_budget_mib": 768,
+          "classifiers": [
+            "lightgbm",
+            "extra_trees"
+          ],
+          "feature_min": 4,
+          "feature_max": 14,
+          "constraints": {
+            "min_recall": 0.5,
+            "max_fpr": 0.001,
+            "max_model_mib": 1.5,
+            "max_batch_p95_ms_per_row": 5
+          }
+        },
+        "completed_candidates": 8,
+        "result": {
+          "algorithm": "mopso",
+          "contract": {
+            "dataset": "nf_ton_iot_v3_development",
+            "telemetry_profile": "nf_physical14",
+            "algorithms": [
+              "mopso",
+              "random",
+              "fixed_reference_bank"
+            ],
+            "classifiers": [
+              "lightgbm",
+              "extra_trees"
+            ],
+            "feature_search": "Train-only mutual information ranking; search top-k with deterministic feature-index tie breaks. Not arbitrary subsets.",
+            "hyperparameters": {
+              "n_estimators": [
+                16,
+                64
+              ],
+              "max_depth": [
+                3,
+                8
+              ],
+              "min_samples_leaf": [
+                1,
+                10
+              ],
+              "balanced": [
+                0,
+                1
+              ],
+              "feature_count": [
+                1,
+                14
+              ]
+            },
+            "objectives": {
+              "maximize": [
+                "weighted_f1",
+                "macro_f1"
+              ],
+              "minimize": [
+                "top_label_ece",
+                "batch_p95_ms_per_row",
+                "serialized_model_mib",
+                "fit_seconds"
+              ]
+            },
+            "selection_threshold": 0.5,
+            "final_calibration": "Locked winner only; separate benign maximum-score calibration",
+            "partition_boundaries": [
+              0,
+              13760005,
+              16060007,
+              18360007,
+              27520260
+            ],
+            "max_unique_evaluations": 16,
+            "concurrency": 1,
+            "resource_enforcement": "Cooperative time/RSS checks at stage boundaries, not OS-enforced preemption. Fits use one thread and bounded trees/depth/rows.",
+            "statistical_scope": "Development selection only. Search feasibility is not deployment qualification. No protected UNSW data."
+          },
+          "stage": "completed",
+          "selected_ordinal": 1,
+          "selection_pareto_ordinals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "selection_rule": "Feasibility-first original six-objective nondominated front, then selection partial AUC, smaller artifact, ordinal. When no feasible candidate exists, all frontier choices remain unqualified.",
+          "unique_evaluations": 8,
+          "duplicate_proposals": 0,
+          "proposal_calls": 8,
+          "fit_attempts": 8,
+          "requested_unique_budget": 8,
+          "budget_filled": true,
+          "optimizer_iteration_log": [
+            {
+              "iteration": 1,
+              "valid_particle_evaluations": 4,
+              "unique_candidates_so_far": 4,
+              "archive_size": 4,
+              "feasible_archive_size": 0,
+              "wall_seconds": 0.7382567999884486
+            },
+            {
+              "iteration": 2,
+              "valid_particle_evaluations": 4,
+              "unique_candidates_so_far": 8,
+              "archive_size": 8,
+              "feasible_archive_size": 0,
+              "wall_seconds": 0.7462590000068303
+            }
+          ],
+          "feature_ranking_train_only": [
+            3,
+            7,
+            4,
+            5,
+            11,
+            2,
+            6,
+            10,
+            13,
+            1,
+            12,
+            9,
+            8,
+            0
+          ],
+          "train_rows": 5000,
+          "selection_rows": 2000,
+          "calibration_rows": 5000,
+          "calibration_threshold": 0.8360023258009744,
+          "calibration_method": "Maximum separate benign score; strict score > threshold",
+          "diagnostic": {
+            "rows": 2000,
+            "benign": 824,
+            "attacks": 1176,
+            "fp": 7,
+            "tp": 45,
+            "fpr": 0.00849514563106796,
+            "recall": 0.03826530612244898,
+            "precision": 0.8653846153846154,
+            "f1": 0.07328990228013031,
+            "worst_supported_10block_fpr": 0.1,
+            "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+            "family_recall": {
+              "Backdoor": {
+                "rows": 41,
+                "recall": 0.0
+              },
+              "ddos": {
+                "rows": 191,
+                "recall": 0.031413612565445025
+              },
+              "mitm": {
+                "rows": 1,
+                "recall": 0.0
+              },
+              "password": {
+                "rows": 316,
+                "recall": 0.11708860759493671
+              },
+              "xss": {
+                "rows": 627,
+                "recall": 0.003189792663476874
+              }
+            }
+          },
+          "deployment_state": "NO QUALIFIED CANDIDATE",
+          "rejection_reasons": [
+            "Development diagnostics are not independent network validation.",
+            "Feature-selection model lacks full application equivalence and target deployment resource qualification.",
+            "Calibration exchangeability/stationarity assumptions unverified.",
+            "Development detection operating point fails requested limits."
+          ],
+          "statistical_guarantee": "NOT CERTIFIED",
+          "source_cache_sha256": {
+            "train": "fddca52faa68a05d4d986eb784086c78bf0b7d4976765b5d847c952bf56bd1c4",
+            "tune": "1340880b25919be3a3fd106032bd71ddd1920d508f543cecdaa7719bc9730081",
+            "calibration": "0990577683f6c2c1e5cfa077c7d8a440614fd235d09c2112c6ea5e19632b9e35",
+            "evaluation": "e676996c5e9847ae632a7ea4b59fc4e6d164bf349484ee5bc3324f25c8f57bbe"
+          },
+          "partition_row_ranges": {
+            "fit": [
+              9720,
+              13758793
+            ],
+            "selection": [
+              13763581,
+              16058632
+            ],
+            "calibration": [
+              16060047,
+              18360000
+            ],
+            "development_diagnostic": [
+              18360409,
+              27520206
+            ]
+          },
+          "wall_s": 2.2472105999913765,
+          "optimizer_source_sha256": "d190478a1e9cc9ec0147366f5481c166d86ca602d93926d977f04894cb876acb",
+          "scope": "Previously explored NF development only. No protected data, live qualification or optimizer superiority claim."
+        },
+        "error": null
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "job_id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+          "ordinal": 0,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 37,
+            "max_depth": 7,
+            "min_samples_leaf": 7,
+            "balanced": 0,
+            "feature_count": 14,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7584367402500811,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 184971,
+            "fit_s": 0.09471289999783039,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 85,
+              "tp": 821,
+              "fpr": 0.07296137339055794,
+              "recall": 0.9832335329341317,
+              "precision": 0.9061810154525386,
+              "f1": 0.9431361286616887,
+              "worst_supported_10block_fpr": 0.12280701754385964,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9832335329341317
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9507314452700399,
+              "macro_f1": 0.9496557137332349,
+              "mean_true_class_probability": 0.8558943519810361,
+              "top_label_ece": 0.08896128274193707,
+              "per_class": {
+                "0": {
+                  "precision": 0.9872029250457038,
+                  "recall": 0.927038626609442,
+                  "f1": 0.9561752988047809,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.9061810154525386,
+                  "recall": 0.9832335329341317,
+                  "f1": 0.9431361286616887,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.002721099997870624,
+              "p95_latency_ms_per_row": 0.002921170003537554,
+              "serialized_size_mb": 0.17640209197998047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.09471289999783039
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.07296137339055794,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "6e52912b-7aa1-465a-9f87-278b7670e201_0.joblib",
+            "artifact_sha256": "7711ad6a3af74c96111cd6d7fda0bdf9f996c24a1b781a346e5692a1b5b2e69f",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9,
+              8,
+              0
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 190115840
+          }
+        },
+        {
+          "id": 2,
+          "job_id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+          "ordinal": 1,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 54,
+            "max_depth": 4,
+            "min_samples_leaf": 5,
+            "balanced": 0,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7737785908708255,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 125499,
+            "fit_s": 0.09052260000316892,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 172,
+              "tp": 786,
+              "fpr": 0.14763948497854076,
+              "recall": 0.9413173652694611,
+              "precision": 0.8204592901878914,
+              "f1": 0.8767428890128276,
+              "worst_supported_10block_fpr": 0.1896551724137931,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9413173652694611
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.8902109762806625,
+              "macro_f1": 0.8883034789422997,
+              "mean_true_class_probability": 0.716682717861176,
+              "top_label_ece": 0.20568768977690388,
+              "per_class": {
+                "0": {
+                  "precision": 0.9529750479846449,
+                  "recall": 0.8523605150214593,
+                  "f1": 0.8998640688717716,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.8204592901878914,
+                  "recall": 0.9413173652694611,
+                  "f1": 0.8767428890128276,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.00334284999553347,
+              "p95_latency_ms_per_row": 0.004411420000542421,
+              "serialized_size_mb": 0.11968517303466797,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.09052260000316892
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.14763948497854076,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "6e52912b-7aa1-465a-9f87-278b7670e201_1.joblib",
+            "artifact_sha256": "37861ec307a2ad5d1fc605379c40989ed1fe42f49abceb8cbcdadcbaed75575b",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 190300160
+          }
+        },
+        {
+          "id": 3,
+          "job_id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+          "ordinal": 2,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 55,
+            "max_depth": 5,
+            "min_samples_leaf": 3,
+            "balanced": 1,
+            "feature_count": 5,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7640078295167733,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 194443,
+            "fit_s": 0.07716830000572372,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 124,
+              "tp": 806,
+              "fpr": 0.10643776824034334,
+              "recall": 0.9652694610778443,
+              "precision": 0.8666666666666667,
+              "f1": 0.913314447592068,
+              "worst_supported_10block_fpr": 0.17543859649122806,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9652694610778443
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9239329429435138,
+              "macro_f1": 0.922429035876571,
+              "mean_true_class_probability": 0.7685963848841086,
+              "top_label_ece": 0.13774918345720027,
+              "per_class": {
+                "0": {
+                  "precision": 0.9728971962616823,
+                  "recall": 0.8935622317596567,
+                  "f1": 0.9315436241610738,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.8666666666666667,
+                  "recall": 0.9652694610778443,
+                  "f1": 0.913314447592068,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.003690049998112954,
+              "p95_latency_ms_per_row": 0.0038288699986878784,
+              "serialized_size_mb": 0.18543529510498047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.07716830000572372
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.10643776824034334,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "6e52912b-7aa1-465a-9f87-278b7670e201_2.joblib",
+            "artifact_sha256": "f664e43ebf9834611113922507b89158ff5d93218319bec79fc71dfc1ff0b0a2",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 190418944
+          }
+        },
+        {
+          "id": 4,
+          "job_id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+          "ordinal": 3,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 46,
+            "max_depth": 7,
+            "min_samples_leaf": 4,
+            "balanced": 1,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7606600581265164,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 298443,
+            "fit_s": 0.0749097000079928,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 87,
+              "tp": 826,
+              "fpr": 0.07467811158798283,
+              "recall": 0.9892215568862276,
+              "precision": 0.904709748083242,
+              "f1": 0.9450800915331808,
+              "worst_supported_10block_fpr": 0.12280701754385964,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9892215568862276
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9522396771138597,
+              "macro_f1": 0.9512256585552227,
+              "mean_true_class_probability": 0.8450787371505974,
+              "top_label_ece": 0.10194003120471849,
+              "per_class": {
+                "0": {
+                  "precision": 0.9917203311867525,
+                  "recall": 0.9253218884120171,
+                  "f1": 0.9573712255772645,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.904709748083242,
+                  "recall": 0.9892215568862276,
+                  "f1": 0.9450800915331808,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.0028427500001271255,
+              "p95_latency_ms_per_row": 0.0034117799994419326,
+              "serialized_size_mb": 0.28461742401123047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.0749097000079928
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.07467811158798283,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "6e52912b-7aa1-465a-9f87-278b7670e201_3.joblib",
+            "artifact_sha256": "70e457cab64a19cc980623e1ea52569fbb0cdfa642082cb977fd162fc6038c66",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 191668224
+          }
+        },
+        {
+          "id": 5,
+          "job_id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+          "ordinal": 4,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 47,
+            "max_depth": 6,
+            "min_samples_leaf": 6,
+            "balanced": 0,
+            "feature_count": 12,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.758945848341687,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 216491,
+            "fit_s": 0.08100850001210347,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 35,
+              "tp": 810,
+              "fpr": 0.030042918454935622,
+              "recall": 0.9700598802395209,
+              "precision": 0.9585798816568047,
+              "f1": 0.9642857142857144,
+              "worst_supported_10block_fpr": 0.046875,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9700598802395209
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9700246305418719,
+              "macro_f1": 0.9692118226600985,
+              "mean_true_class_probability": 0.8374083040282785,
+              "top_label_ece": 0.12823799469006494,
+              "per_class": {
+                "0": {
+                  "precision": 0.9783549783549783,
+                  "recall": 0.9699570815450643,
+                  "f1": 0.9741379310344827,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.9585798816568047,
+                  "recall": 0.9700598802395209,
+                  "f1": 0.9642857142857144,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.002719000003708061,
+              "p95_latency_ms_per_row": 0.003870390000520274,
+              "serialized_size_mb": 0.20646190643310547,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.08100850001210347
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.030042918454935622,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "6e52912b-7aa1-465a-9f87-278b7670e201_4.joblib",
+            "artifact_sha256": "ef43a0c8f3f5fb510cb58c2def3010b9662e8f7b899f93486de6e06ef8fb75ba",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 191737856
+          }
+        },
+        {
+          "id": 6,
+          "job_id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+          "ordinal": 5,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 58,
+            "max_depth": 4,
+            "min_samples_leaf": 5,
+            "balanced": 0,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7737785908708255,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 134875,
+            "fit_s": 0.09821229999943171,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 172,
+              "tp": 786,
+              "fpr": 0.14763948497854076,
+              "recall": 0.9413173652694611,
+              "precision": 0.8204592901878914,
+              "f1": 0.8767428890128276,
+              "worst_supported_10block_fpr": 0.1896551724137931,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9413173652694611
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.8902109762806625,
+              "macro_f1": 0.8883034789422997,
+              "mean_true_class_probability": 0.7249216469504638,
+              "top_label_ece": 0.1981169509920661,
+              "per_class": {
+                "0": {
+                  "precision": 0.9529750479846449,
+                  "recall": 0.8523605150214593,
+                  "f1": 0.8998640688717716,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.8204592901878914,
+                  "recall": 0.9413173652694611,
+                  "f1": 0.8767428890128276,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.0039036499947542325,
+              "p95_latency_ms_per_row": 0.007091110004694201,
+              "serialized_size_mb": 0.12862682342529297,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.09821229999943171
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.14763948497854076,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "6e52912b-7aa1-465a-9f87-278b7670e201_5.joblib",
+            "artifact_sha256": "c105930a22ff4943b6bdd5aea14c96aea93faa552eef4a0a5c9e655c71827527",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 191852544
+          }
+        },
+        {
+          "id": 7,
+          "job_id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+          "ordinal": 6,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 46,
+            "max_depth": 5,
+            "min_samples_leaf": 3,
+            "balanced": 0,
+            "feature_count": 7,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7631490310188118,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 160011,
+            "fit_s": 0.05713820000528358,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 7,
+              "tp": 784,
+              "fpr": 0.006008583690987125,
+              "recall": 0.9389221556886228,
+              "precision": 0.9911504424778761,
+              "f1": 0.964329643296433,
+              "worst_supported_10block_fpr": 0.017857142857142856,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9389221556886228
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.970876370810886,
+              "macro_f1": 0.96994915189253,
+              "mean_true_class_probability": 0.7848086533342211,
+              "top_label_ece": 0.18206838280589915,
+              "per_class": {
+                "0": {
+                  "precision": 0.9578163771712159,
+                  "recall": 0.9939914163090129,
+                  "f1": 0.9755686604886269,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.9911504424778761,
+                  "recall": 0.9389221556886228,
+                  "f1": 0.964329643296433,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.0022946000026422553,
+              "p95_latency_ms_per_row": 0.0027923200017539785,
+              "serialized_size_mb": 0.15259838104248047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.05713820000528358
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.006008583690987125,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "6e52912b-7aa1-465a-9f87-278b7670e201_6.joblib",
+            "artifact_sha256": "8c0cbee0a38e4d25296fb4e0200586e2e9325485176c01f92cc3fa453e37cd94",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 191877120
+          }
+        },
+        {
+          "id": 8,
+          "job_id": "6e52912b-7aa1-465a-9f87-278b7670e201",
+          "ordinal": 7,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 52,
+            "max_depth": 6,
+            "min_samples_leaf": 5,
+            "balanced": 1,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7615188566244779,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 247947,
+            "fit_s": 0.07627719998708926,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 85,
+              "tp": 820,
+              "fpr": 0.07296137339055794,
+              "recall": 0.9820359281437125,
+              "precision": 0.9060773480662984,
+              "f1": 0.9425287356321839,
+              "worst_supported_10block_fpr": 0.12280701754385964,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9820359281437125
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9502314108432508,
+              "macro_f1": 0.9491404740107822,
+              "mean_true_class_probability": 0.8142537003653317,
+              "top_label_ece": 0.1307676667701615,
+              "per_class": {
+                "0": {
+                  "precision": 0.9863013698630136,
+                  "recall": 0.927038626609442,
+                  "f1": 0.9557522123893805,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.9060773480662984,
+                  "recall": 0.9820359281437125,
+                  "f1": 0.9425287356321839,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.003422800000407733,
+              "p95_latency_ms_per_row": 0.0035639099980471654,
+              "serialized_size_mb": 0.23646068572998047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.07627719998708926
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.07296137339055794,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "6e52912b-7aa1-465a-9f87-278b7670e201_7.joblib",
+            "artifact_sha256": "3715e6df982aa8ed0e32cbfa37f67bca449d713487c5798c6b0d215d2aaa0213",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 191946752
+          }
+        }
+      ]
+    },
+    {
+      "job": {
+        "id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+        "state": "completed",
+        "created": "2026-12-03T14:51:12.955425+00:00",
+        "request": {
+          "algorithm": "random",
+          "dataset": "nf_ton_iot_v3_development",
+          "telemetry_profile": "nf_physical14",
+          "candidate_budget": 8,
+          "fit_rows": 5000,
+          "validation_rows": 2000,
+          "seed": 42,
+          "runtime_budget_s": 120,
+          "memory_budget_mib": 768,
+          "classifiers": [
+            "lightgbm",
+            "extra_trees"
+          ],
+          "feature_min": 4,
+          "feature_max": 14,
+          "constraints": {
+            "min_recall": 0.5,
+            "max_fpr": 0.001,
+            "max_model_mib": 1.5,
+            "max_batch_p95_ms_per_row": 5
+          }
+        },
+        "completed_candidates": 8,
+        "result": {
+          "algorithm": "random",
+          "contract": {
+            "dataset": "nf_ton_iot_v3_development",
+            "telemetry_profile": "nf_physical14",
+            "algorithms": [
+              "mopso",
+              "random",
+              "fixed_reference_bank"
+            ],
+            "classifiers": [
+              "lightgbm",
+              "extra_trees"
+            ],
+            "feature_search": "Train-only mutual information ranking; search top-k with deterministic feature-index tie breaks. Not arbitrary subsets.",
+            "hyperparameters": {
+              "n_estimators": [
+                16,
+                64
+              ],
+              "max_depth": [
+                3,
+                8
+              ],
+              "min_samples_leaf": [
+                1,
+                10
+              ],
+              "balanced": [
+                0,
+                1
+              ],
+              "feature_count": [
+                1,
+                14
+              ]
+            },
+            "objectives": {
+              "maximize": [
+                "weighted_f1",
+                "macro_f1"
+              ],
+              "minimize": [
+                "top_label_ece",
+                "batch_p95_ms_per_row",
+                "serialized_model_mib",
+                "fit_seconds"
+              ]
+            },
+            "selection_threshold": 0.5,
+            "final_calibration": "Locked winner only; separate benign maximum-score calibration",
+            "partition_boundaries": [
+              0,
+              13760005,
+              16060007,
+              18360007,
+              27520260
+            ],
+            "max_unique_evaluations": 16,
+            "concurrency": 1,
+            "resource_enforcement": "Cooperative time/RSS checks at stage boundaries, not OS-enforced preemption. Fits use one thread and bounded trees/depth/rows.",
+            "statistical_scope": "Development selection only. Search feasibility is not deployment qualification. No protected UNSW data."
+          },
+          "stage": "completed",
+          "selected_ordinal": 4,
+          "selection_pareto_ordinals": [
+            0,
+            3,
+            4,
+            6,
+            7
+          ],
+          "selection_rule": "Feasibility-first original six-objective nondominated front, then selection partial AUC, smaller artifact, ordinal. When no feasible candidate exists, all frontier choices remain unqualified.",
+          "unique_evaluations": 8,
+          "duplicate_proposals": 0,
+          "proposal_calls": 8,
+          "fit_attempts": 8,
+          "requested_unique_budget": 8,
+          "budget_filled": true,
+          "optimizer_iteration_log": [],
+          "feature_ranking_train_only": [
+            3,
+            7,
+            4,
+            5,
+            11,
+            2,
+            6,
+            10,
+            13,
+            1,
+            12,
+            9,
+            8,
+            0
+          ],
+          "train_rows": 5000,
+          "selection_rows": 2000,
+          "calibration_rows": 5000,
+          "calibration_threshold": 0.8615492002130937,
+          "calibration_method": "Maximum separate benign score; strict score > threshold",
+          "diagnostic": {
+            "rows": 2000,
+            "benign": 824,
+            "attacks": 1176,
+            "fp": 16,
+            "tp": 222,
+            "fpr": 0.019417475728155338,
+            "recall": 0.18877551020408162,
+            "precision": 0.9327731092436975,
+            "f1": 0.31400282885431396,
+            "worst_supported_10block_fpr": 0.15,
+            "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+            "family_recall": {
+              "Backdoor": {
+                "rows": 41,
+                "recall": 0.0
+              },
+              "ddos": {
+                "rows": 191,
+                "recall": 0.05235602094240838
+              },
+              "mitm": {
+                "rows": 1,
+                "recall": 0.0
+              },
+              "password": {
+                "rows": 316,
+                "recall": 0.3639240506329114
+              },
+              "xss": {
+                "rows": 627,
+                "recall": 0.1547049441786284
+              }
+            }
+          },
+          "deployment_state": "NO QUALIFIED CANDIDATE",
+          "rejection_reasons": [
+            "Development diagnostics are not independent network validation.",
+            "Feature-selection model lacks full application equivalence and target deployment resource qualification.",
+            "Calibration exchangeability/stationarity assumptions unverified.",
+            "Development detection operating point fails requested limits."
+          ],
+          "statistical_guarantee": "NOT CERTIFIED",
+          "source_cache_sha256": {
+            "train": "fddca52faa68a05d4d986eb784086c78bf0b7d4976765b5d847c952bf56bd1c4",
+            "tune": "1340880b25919be3a3fd106032bd71ddd1920d508f543cecdaa7719bc9730081",
+            "calibration": "0990577683f6c2c1e5cfa077c7d8a440614fd235d09c2112c6ea5e19632b9e35",
+            "evaluation": "e676996c5e9847ae632a7ea4b59fc4e6d164bf349484ee5bc3324f25c8f57bbe"
+          },
+          "partition_row_ranges": {
+            "fit": [
+              9720,
+              13758793
+            ],
+            "selection": [
+              13763581,
+              16058632
+            ],
+            "calibration": [
+              16060047,
+              18360000
+            ],
+            "development_diagnostic": [
+              18360409,
+              27520206
+            ]
+          },
+          "wall_s": 1.9061116999946535,
+          "optimizer_source_sha256": "d190478a1e9cc9ec0147366f5481c166d86ca602d93926d977f04894cb876acb",
+          "scope": "Previously explored NF development only. No protected data, live qualification or optimizer superiority claim."
+        },
+        "error": null
+      },
+      "candidates": [
+        {
+          "id": 9,
+          "job_id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+          "ordinal": 0,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 37,
+            "max_depth": 7,
+            "min_samples_leaf": 7,
+            "balanced": 0,
+            "feature_count": 14,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7584367402500811,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 184971,
+            "fit_s": 0.05880959999922197,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 85,
+              "tp": 821,
+              "fpr": 0.07296137339055794,
+              "recall": 0.9832335329341317,
+              "precision": 0.9061810154525386,
+              "f1": 0.9431361286616887,
+              "worst_supported_10block_fpr": 0.12280701754385964,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9832335329341317
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9507314452700399,
+              "macro_f1": 0.9496557137332349,
+              "mean_true_class_probability": 0.8558943519810361,
+              "top_label_ece": 0.08896128274193707,
+              "per_class": {
+                "0": {
+                  "precision": 0.9872029250457038,
+                  "recall": 0.927038626609442,
+                  "f1": 0.9561752988047809,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.9061810154525386,
+                  "recall": 0.9832335329341317,
+                  "f1": 0.9431361286616887,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.002307349997863639,
+              "p95_latency_ms_per_row": 0.0027750499983085317,
+              "serialized_size_mb": 0.17640209197998047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.05880959999922197
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.07296137339055794,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "debdbf88-030f-4f46-8f8e-b03091aca479_0.joblib",
+            "artifact_sha256": "7711ad6a3af74c96111cd6d7fda0bdf9f996c24a1b781a346e5692a1b5b2e69f",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9,
+              8,
+              0
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 195072000
+          }
+        },
+        {
+          "id": 10,
+          "job_id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+          "ordinal": 1,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 54,
+            "max_depth": 4,
+            "min_samples_leaf": 5,
+            "balanced": 0,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7737785908708255,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 125499,
+            "fit_s": 0.0661275000020396,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 172,
+              "tp": 786,
+              "fpr": 0.14763948497854076,
+              "recall": 0.9413173652694611,
+              "precision": 0.8204592901878914,
+              "f1": 0.8767428890128276,
+              "worst_supported_10block_fpr": 0.1896551724137931,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9413173652694611
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.8902109762806625,
+              "macro_f1": 0.8883034789422997,
+              "mean_true_class_probability": 0.716682717861176,
+              "top_label_ece": 0.20568768977690388,
+              "per_class": {
+                "0": {
+                  "precision": 0.9529750479846449,
+                  "recall": 0.8523605150214593,
+                  "f1": 0.8998640688717716,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.8204592901878914,
+                  "recall": 0.9413173652694611,
+                  "f1": 0.8767428890128276,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.0026700500020524487,
+              "p95_latency_ms_per_row": 0.003068120000534691,
+              "serialized_size_mb": 0.11968517303466797,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.0661275000020396
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.14763948497854076,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "debdbf88-030f-4f46-8f8e-b03091aca479_1.joblib",
+            "artifact_sha256": "37861ec307a2ad5d1fc605379c40989ed1fe42f49abceb8cbcdadcbaed75575b",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 195076096
+          }
+        },
+        {
+          "id": 11,
+          "job_id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+          "ordinal": 2,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 55,
+            "max_depth": 5,
+            "min_samples_leaf": 3,
+            "balanced": 1,
+            "feature_count": 5,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7640078295167733,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 194443,
+            "fit_s": 0.07029899999906775,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 124,
+              "tp": 806,
+              "fpr": 0.10643776824034334,
+              "recall": 0.9652694610778443,
+              "precision": 0.8666666666666667,
+              "f1": 0.913314447592068,
+              "worst_supported_10block_fpr": 0.17543859649122806,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9652694610778443
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9239329429435138,
+              "macro_f1": 0.922429035876571,
+              "mean_true_class_probability": 0.7685963848841086,
+              "top_label_ece": 0.13774918345720027,
+              "per_class": {
+                "0": {
+                  "precision": 0.9728971962616823,
+                  "recall": 0.8935622317596567,
+                  "f1": 0.9315436241610738,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.8666666666666667,
+                  "recall": 0.9652694610778443,
+                  "f1": 0.913314447592068,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.003358350004418753,
+              "p95_latency_ms_per_row": 0.004001579998293891,
+              "serialized_size_mb": 0.18543529510498047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.07029899999906775
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.10643776824034334,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "debdbf88-030f-4f46-8f8e-b03091aca479_2.joblib",
+            "artifact_sha256": "f664e43ebf9834611113922507b89158ff5d93218319bec79fc71dfc1ff0b0a2",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 195080192
+          }
+        },
+        {
+          "id": 12,
+          "job_id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+          "ordinal": 3,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 46,
+            "max_depth": 7,
+            "min_samples_leaf": 4,
+            "balanced": 1,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7606600581265164,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 298443,
+            "fit_s": 0.08239579999644775,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 87,
+              "tp": 826,
+              "fpr": 0.07467811158798283,
+              "recall": 0.9892215568862276,
+              "precision": 0.904709748083242,
+              "f1": 0.9450800915331808,
+              "worst_supported_10block_fpr": 0.12280701754385964,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9892215568862276
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9522396771138597,
+              "macro_f1": 0.9512256585552227,
+              "mean_true_class_probability": 0.8450787371505974,
+              "top_label_ece": 0.10194003120471849,
+              "per_class": {
+                "0": {
+                  "precision": 0.9917203311867525,
+                  "recall": 0.9253218884120171,
+                  "f1": 0.9573712255772645,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.904709748083242,
+                  "recall": 0.9892215568862276,
+                  "f1": 0.9450800915331808,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.004776800000399817,
+              "p95_latency_ms_per_row": 0.00661833999765804,
+              "serialized_size_mb": 0.28461742401123047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.08239579999644775
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.07467811158798283,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "debdbf88-030f-4f46-8f8e-b03091aca479_3.joblib",
+            "artifact_sha256": "70e457cab64a19cc980623e1ea52569fbb0cdfa642082cb977fd162fc6038c66",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 195096576
+          }
+        },
+        {
+          "id": 13,
+          "job_id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+          "ordinal": 4,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 25,
+            "max_depth": 5,
+            "min_samples_leaf": 1,
+            "balanced": 0,
+            "feature_count": 11,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7819166065775558,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 105483,
+            "fit_s": 0.05513759999303147,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 44,
+              "tp": 807,
+              "fpr": 0.03776824034334764,
+              "recall": 0.9664670658682635,
+              "precision": 0.9482961222091657,
+              "f1": 0.9572953736654805,
+              "worst_supported_10block_fpr": 0.05357142857142857,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9664670658682635
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9640463586954849,
+              "macro_f1": 0.9630902106011067,
+              "mean_true_class_probability": 0.7964088807863042,
+              "top_label_ece": 0.1655760289543587,
+              "per_class": {
+                "0": {
+                  "precision": 0.9756309834638817,
+                  "recall": 0.9622317596566523,
+                  "f1": 0.9688850475367329,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.9482961222091657,
+                  "recall": 0.9664670658682635,
+                  "f1": 0.9572953736654805,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.001847650004492607,
+              "p95_latency_ms_per_row": 0.0023165000005974435,
+              "serialized_size_mb": 0.10059642791748047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.05513759999303147
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.03776824034334764,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "debdbf88-030f-4f46-8f8e-b03091aca479_4.joblib",
+            "artifact_sha256": "3c862c82c7e922cc0857b94efbbb59def5681a45db19d203152696715d811584",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 195096576
+          }
+        },
+        {
+          "id": 14,
+          "job_id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+          "ordinal": 5,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 62,
+            "max_depth": 5,
+            "min_samples_leaf": 4,
+            "balanced": 0,
+            "feature_count": 6,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7640078295167733,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 204555,
+            "fit_s": 0.10536590000265278,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 124,
+              "tp": 806,
+              "fpr": 0.10643776824034334,
+              "recall": 0.9652694610778443,
+              "precision": 0.8666666666666667,
+              "f1": 0.913314447592068,
+              "worst_supported_10block_fpr": 0.17543859649122806,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9652694610778443
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9239329429435138,
+              "macro_f1": 0.922429035876571,
+              "mean_true_class_probability": 0.7794204297843,
+              "top_label_ece": 0.1363364301566139,
+              "per_class": {
+                "0": {
+                  "precision": 0.9728971962616823,
+                  "recall": 0.8935622317596567,
+                  "f1": 0.9315436241610738,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.8666666666666667,
+                  "recall": 0.9652694610778443,
+                  "f1": 0.913314447592068,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.005786999994597863,
+              "p95_latency_ms_per_row": 0.007388010001159273,
+              "serialized_size_mb": 0.19507884979248047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.10536590000265278
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.10643776824034334,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "debdbf88-030f-4f46-8f8e-b03091aca479_5.joblib",
+            "artifact_sha256": "3708aaad1a5869b5a70ae62ed090efbfa81457fa3bd077b389d7bedfe4534568",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 195088384
+          }
+        },
+        {
+          "id": 15,
+          "job_id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+          "ordinal": 6,
+          "configuration": {
+            "family": 0,
+            "n_estimators": 39,
+            "max_depth": 4,
+            "min_samples_leaf": 7,
+            "balanced": 0,
+            "feature_count": 12,
+            "classifier_family": "lightgbm"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7232971809592186,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 72779,
+            "fit_s": 0.04908179999620188,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 91,
+              "tp": 815,
+              "fpr": 0.07811158798283262,
+              "recall": 0.9760479041916168,
+              "precision": 0.8995584988962473,
+              "f1": 0.9362435381964388,
+              "worst_supported_10block_fpr": 0.12280701754385964,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9760479041916168
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.944759499242166,
+              "macro_f1": 0.9435533760039299,
+              "mean_true_class_probability": 0.913238574292953,
+              "top_label_ece": 0.06231580244536486,
+              "per_class": {
+                "0": {
+                  "precision": 0.9817184643510055,
+                  "recall": 0.9218884120171674,
+                  "f1": 0.9508632138114209,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.8995584988962473,
+                  "recall": 0.9760479041916168,
+                  "f1": 0.9362435381964388,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.0007167500007199124,
+              "p95_latency_ms_per_row": 0.000899689998186659,
+              "serialized_size_mb": 0.06940746307373047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.04908179999620188
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.07811158798283262,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "debdbf88-030f-4f46-8f8e-b03091aca479_6.joblib",
+            "artifact_sha256": "85215e647ac03978897fcba34507c71818ac8b993add619c7332afa43a83b297",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              12,
+              9
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "lightgbm",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 195825664
+          }
+        },
+        {
+          "id": 16,
+          "job_id": "debdbf88-030f-4f46-8f8e-b03091aca479",
+          "ordinal": 7,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 31,
+            "max_depth": 7,
+            "min_samples_leaf": 8,
+            "balanced": 0,
+            "feature_count": 7,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.7569780238478315,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 134011,
+            "fit_s": 0.04976650000025984,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1165,
+              "attacks": 835,
+              "fp": 7,
+              "tp": 784,
+              "fpr": 0.006008583690987125,
+              "recall": 0.9389221556886228,
+              "precision": 0.9911504424778761,
+              "f1": 0.964329643296433,
+              "worst_supported_10block_fpr": 0.017857142857142856,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 835,
+                  "recall": 0.9389221556886228
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.970876370810886,
+              "macro_f1": 0.96994915189253,
+              "mean_true_class_probability": 0.8226077418211177,
+              "top_label_ece": 0.14760249909752185,
+              "per_class": {
+                "0": {
+                  "precision": 0.9578163771712159,
+                  "recall": 0.9939914163090129,
+                  "f1": 0.9755686604886269,
+                  "support": 1165
+                },
+                "1": {
+                  "precision": 0.9911504424778761,
+                  "recall": 0.9389221556886228,
+                  "f1": 0.964329643296433,
+                  "support": 835
+                }
+              },
+              "median_latency_ms_per_row": 0.0017466500066802837,
+              "p95_latency_ms_per_row": 0.001805790004436858,
+              "serialized_size_mb": 0.12780284881591797,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.04976650000025984
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.006008583690987125,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "debdbf88-030f-4f46-8f8e-b03091aca479_7.joblib",
+            "artifact_sha256": "e9c4d5da20919ac27d07707e399d2a4b57986316fdf695a0f78d8ed8cf39966d",
+            "selected_feature_indices": [
+              3,
+              7,
+              4,
+              5,
+              11,
+              2,
+              6
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 195842048
+          }
+        }
+      ]
+    },
+    {
+      "job": {
+        "id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+        "state": "completed",
+        "created": "2026-12-03T14:51:15.264816+00:00",
+        "request": {
+          "algorithm": "mopso",
+          "dataset": "nf_ton_iot_v3_development",
+          "telemetry_profile": "nf_physical14",
+          "candidate_budget": 8,
+          "fit_rows": 5000,
+          "validation_rows": 2000,
+          "seed": 43,
+          "runtime_budget_s": 120,
+          "memory_budget_mib": 768,
+          "classifiers": [
+            "lightgbm",
+            "extra_trees"
+          ],
+          "feature_min": 4,
+          "feature_max": 14,
+          "constraints": {
+            "min_recall": 0.5,
+            "max_fpr": 0.001,
+            "max_model_mib": 1.5,
+            "max_batch_p95_ms_per_row": 5
+          }
+        },
+        "completed_candidates": 8,
+        "result": {
+          "algorithm": "mopso",
+          "contract": {
+            "dataset": "nf_ton_iot_v3_development",
+            "telemetry_profile": "nf_physical14",
+            "algorithms": [
+              "mopso",
+              "random",
+              "fixed_reference_bank"
+            ],
+            "classifiers": [
+              "lightgbm",
+              "extra_trees"
+            ],
+            "feature_search": "Train-only mutual information ranking; search top-k with deterministic feature-index tie breaks. Not arbitrary subsets.",
+            "hyperparameters": {
+              "n_estimators": [
+                16,
+                64
+              ],
+              "max_depth": [
+                3,
+                8
+              ],
+              "min_samples_leaf": [
+                1,
+                10
+              ],
+              "balanced": [
+                0,
+                1
+              ],
+              "feature_count": [
+                1,
+                14
+              ]
+            },
+            "objectives": {
+              "maximize": [
+                "weighted_f1",
+                "macro_f1"
+              ],
+              "minimize": [
+                "top_label_ece",
+                "batch_p95_ms_per_row",
+                "serialized_model_mib",
+                "fit_seconds"
+              ]
+            },
+            "selection_threshold": 0.5,
+            "final_calibration": "Locked winner only; separate benign maximum-score calibration",
+            "partition_boundaries": [
+              0,
+              13760005,
+              16060007,
+              18360007,
+              27520260
+            ],
+            "max_unique_evaluations": 16,
+            "concurrency": 1,
+            "resource_enforcement": "Cooperative time/RSS checks at stage boundaries, not OS-enforced preemption. Fits use one thread and bounded trees/depth/rows.",
+            "statistical_scope": "Development selection only. Search feasibility is not deployment qualification. No protected UNSW data."
+          },
+          "stage": "completed",
+          "selected_ordinal": 1,
+          "selection_pareto_ordinals": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "selection_rule": "Feasibility-first original six-objective nondominated front, then selection partial AUC, smaller artifact, ordinal. When no feasible candidate exists, all frontier choices remain unqualified.",
+          "unique_evaluations": 8,
+          "duplicate_proposals": 0,
+          "proposal_calls": 8,
+          "fit_attempts": 8,
+          "requested_unique_budget": 8,
+          "budget_filled": true,
+          "optimizer_iteration_log": [
+            {
+              "iteration": 1,
+              "valid_particle_evaluations": 4,
+              "unique_candidates_so_far": 4,
+              "archive_size": 3,
+              "feasible_archive_size": 0,
+              "wall_seconds": 0.47673910000594333
+            },
+            {
+              "iteration": 2,
+              "valid_particle_evaluations": 4,
+              "unique_candidates_so_far": 8,
+              "archive_size": 5,
+              "feasible_archive_size": 0,
+              "wall_seconds": 0.4906604999996489
+            }
+          ],
+          "feature_ranking_train_only": [
+            3,
+            4,
+            7,
+            5,
+            11,
+            2,
+            6,
+            10,
+            13,
+            1,
+            0,
+            9,
+            8,
+            12
+          ],
+          "train_rows": 5000,
+          "selection_rows": 2000,
+          "calibration_rows": 5000,
+          "calibration_threshold": 0.8771495193821114,
+          "calibration_method": "Maximum separate benign score; strict score > threshold",
+          "diagnostic": {
+            "rows": 2000,
+            "benign": 788,
+            "attacks": 1212,
+            "fp": 9,
+            "tp": 108,
+            "fpr": 0.011421319796954314,
+            "recall": 0.0891089108910891,
+            "precision": 0.9230769230769231,
+            "f1": 0.16252821670428894,
+            "worst_supported_10block_fpr": 0.06,
+            "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+            "family_recall": {
+              "Backdoor": {
+                "rows": 40,
+                "recall": 0.0
+              },
+              "ddos": {
+                "rows": 238,
+                "recall": 0.012605042016806723
+              },
+              "mitm": {
+                "rows": 1,
+                "recall": 0.0
+              },
+              "password": {
+                "rows": 334,
+                "recall": 0.281437125748503
+              },
+              "xss": {
+                "rows": 599,
+                "recall": 0.018363939899833055
+              }
+            }
+          },
+          "deployment_state": "NO QUALIFIED CANDIDATE",
+          "rejection_reasons": [
+            "Development diagnostics are not independent network validation.",
+            "Feature-selection model lacks full application equivalence and target deployment resource qualification.",
+            "Calibration exchangeability/stationarity assumptions unverified.",
+            "Development detection operating point fails requested limits."
+          ],
+          "statistical_guarantee": "NOT CERTIFIED",
+          "source_cache_sha256": {
+            "train": "fddca52faa68a05d4d986eb784086c78bf0b7d4976765b5d847c952bf56bd1c4",
+            "tune": "1340880b25919be3a3fd106032bd71ddd1920d508f543cecdaa7719bc9730081",
+            "calibration": "0990577683f6c2c1e5cfa077c7d8a440614fd235d09c2112c6ea5e19632b9e35",
+            "evaluation": "e676996c5e9847ae632a7ea4b59fc4e6d164bf349484ee5bc3324f25c8f57bbe"
+          },
+          "partition_row_ranges": {
+            "fit": [
+              2715,
+              13758850
+            ],
+            "selection": [
+              13762967,
+              16059399
+            ],
+            "calibration": [
+              16060019,
+              18359161
+            ],
+            "development_diagnostic": [
+              18370435,
+              27518813
+            ]
+          },
+          "wall_s": 1.7114231000014115,
+          "optimizer_source_sha256": "d190478a1e9cc9ec0147366f5481c166d86ca602d93926d977f04894cb876acb",
+          "scope": "Previously explored NF development only. No protected data, live qualification or optimizer superiority claim."
+        },
+        "error": null
+      },
+      "candidates": [
+        {
+          "id": 17,
+          "job_id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+          "ordinal": 0,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 18,
+            "max_depth": 3,
+            "min_samples_leaf": 9,
+            "balanced": 1,
+            "feature_count": 6,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9659853373345525,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 25115,
+            "fit_s": 0.04520290000073146,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 641,
+              "tp": 825,
+              "fpr": 0.5588491717523976,
+              "recall": 0.9671746776084408,
+              "precision": 0.562755798090041,
+              "f1": 0.7115135834411384,
+              "worst_supported_10block_fpr": 0.6339285714285714,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9671746776084408
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.6487205076446056,
+              "macro_f1": 0.656768094516524,
+              "mean_true_class_probability": 0.6235198544188889,
+              "top_label_ece": 0.3417520696400145,
+              "per_class": {
+                "0": {
+                  "precision": 0.947565543071161,
+                  "recall": 0.44115082824760243,
+                  "f1": 0.6020226055919096,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.562755798090041,
+                  "recall": 0.9671746776084408,
+                  "f1": 0.7115135834411384,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0012970000025234185,
+              "p95_latency_ms_per_row": 0.001634960004594177,
+              "serialized_size_mb": 0.02395153045654297,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.04520290000073146
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.5588491717523976,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b929cbf3-7532-4d24-b262-474720b96ef4_0.joblib",
+            "artifact_sha256": "9444617c80978174fa61a192931e9b0ab21032ee72b8bf1e3e9c6db99f3c546c",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 196616192
+          }
+        },
+        {
+          "id": 18,
+          "job_id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+          "ordinal": 1,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 29,
+            "max_depth": 5,
+            "min_samples_leaf": 5,
+            "balanced": 1,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9661356591759924,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 93435,
+            "fit_s": 0.057372199997189455,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 142,
+              "tp": 829,
+              "fpr": 0.12380122057541412,
+              "recall": 0.9718640093786636,
+              "precision": 0.8537590113285273,
+              "f1": 0.9089912280701754,
+              "worst_supported_10block_fpr": 0.16393442622950818,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9718640093786636
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9174342992131063,
+              "macro_f1": 0.9163522316821465,
+              "mean_true_class_probability": 0.6973361539939219,
+              "top_label_ece": 0.20764173181052176,
+              "per_class": {
+                "0": {
+                  "precision": 0.9766763848396501,
+                  "recall": 0.8761987794245859,
+                  "f1": 0.9237132352941176,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.8537590113285273,
+                  "recall": 0.9718640093786636,
+                  "f1": 0.9089912280701754,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0018771500035654753,
+              "p95_latency_ms_per_row": 0.0020859600030235016,
+              "serialized_size_mb": 0.08910655975341797,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.057372199997189455
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.12380122057541412,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b929cbf3-7532-4d24-b262-474720b96ef4_1.joblib",
+            "artifact_sha256": "e85fede795874cf1594f5b198f01b7e3f73d6de4732224196b254635309e340f",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 196620288
+          }
+        },
+        {
+          "id": 19,
+          "job_id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+          "ordinal": 2,
+          "configuration": {
+            "family": 0,
+            "n_estimators": 29,
+            "max_depth": 5,
+            "min_samples_leaf": 1,
+            "balanced": 0,
+            "feature_count": 14,
+            "classifier_family": "lightgbm"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.936420507954999,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 96027,
+            "fit_s": 0.037752000003820285,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 5,
+              "tp": 806,
+              "fpr": 0.004359197907585004,
+              "recall": 0.9449003516998827,
+              "precision": 0.9938347718865598,
+              "f1": 0.9687499999999999,
+              "worst_supported_10block_fpr": 0.009345794392523364,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9449003516998827
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9739056078767123,
+              "macro_f1": 0.9732448630136986,
+              "mean_true_class_probability": 0.8842126904306518,
+              "top_label_ece": 0.08675192224946533,
+              "per_class": {
+                "0": {
+                  "precision": 0.960470984020185,
+                  "recall": 0.995640802092415,
+                  "f1": 0.9777397260273973,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.9938347718865598,
+                  "recall": 0.9449003516998827,
+                  "f1": 0.9687499999999999,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0007954999964567833,
+              "p95_latency_ms_per_row": 0.0008771800014073961,
+              "serialized_size_mb": 0.09157848358154297,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.037752000003820285
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.004359197907585004,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b929cbf3-7532-4d24-b262-474720b96ef4_2.joblib",
+            "artifact_sha256": "86e06bed37159abbfa1f2d1811787e265b35ae06300b0f16e80cafce8a2b60bb",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8,
+              12
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "lightgbm",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 196653056
+          }
+        },
+        {
+          "id": 20,
+          "job_id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+          "ordinal": 3,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 42,
+            "max_depth": 5,
+            "min_samples_leaf": 10,
+            "balanced": 1,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9661356591759924,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 119947,
+            "fit_s": 0.06758200000331271,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 140,
+              "tp": 824,
+              "fpr": 0.12205754141238012,
+              "recall": 0.9660023446658851,
+              "precision": 0.8547717842323651,
+              "f1": 0.906989543203082,
+              "worst_supported_10block_fpr": 0.16393442622950818,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9660023446658851
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9159327350913687,
+              "macro_f1": 0.9147865718763921,
+              "mean_true_class_probability": 0.697378377955769,
+              "top_label_ece": 0.20915174107864234,
+              "per_class": {
+                "0": {
+                  "precision": 0.972007722007722,
+                  "recall": 0.8779424585876199,
+                  "f1": 0.9225836005497022,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.8547717842323651,
+                  "recall": 0.9660023446658851,
+                  "f1": 0.906989543203082,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0027251999999862164,
+              "p95_latency_ms_per_row": 0.0028572399998665786,
+              "serialized_size_mb": 0.11439037322998047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.06758200000331271
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.12205754141238012,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b929cbf3-7532-4d24-b262-474720b96ef4_3.joblib",
+            "artifact_sha256": "0e95f2426373cedf57fc93d252d11d11218e6bfada2a7342863593499653a078",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 196653056
+          }
+        },
+        {
+          "id": 21,
+          "job_id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+          "ordinal": 4,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 16,
+            "max_depth": 3,
+            "min_samples_leaf": 10,
+            "balanced": 1,
+            "feature_count": 6,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9659853373345525,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 22747,
+            "fit_s": 0.043010099994717166,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 461,
+              "tp": 824,
+              "fpr": 0.4019180470793374,
+              "recall": 0.9660023446658851,
+              "precision": 0.6412451361867705,
+              "f1": 0.7708138447146866,
+              "worst_supported_10block_fpr": 0.4672897196261682,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9660023446658851
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.7513310521392349,
+              "macro_f1": 0.7538279749889223,
+              "mean_true_class_probability": 0.6353618905336573,
+              "top_label_ece": 0.24067172065576495,
+              "per_class": {
+                "0": {
+                  "precision": 0.9594405594405594,
+                  "recall": 0.5980819529206626,
+                  "f1": 0.7368421052631579,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.6412451361867705,
+                  "recall": 0.9660023446658851,
+                  "f1": 0.7708138447146866,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0011656499991659075,
+              "p95_latency_ms_per_row": 0.0015988500003004445,
+              "serialized_size_mb": 0.02169322967529297,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.043010099994717166
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.4019180470793374,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b929cbf3-7532-4d24-b262-474720b96ef4_4.joblib",
+            "artifact_sha256": "995043ebd1f6a860a6432589e126eadb0b373e555ab4ba13f296aaa2c4f1412f",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 196657152
+          }
+        },
+        {
+          "id": 22,
+          "job_id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+          "ordinal": 5,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 21,
+            "max_depth": 4,
+            "min_samples_leaf": 7,
+            "balanced": 1,
+            "feature_count": 11,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9659853373345525,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 51003,
+            "fit_s": 0.05647659998794552,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 141,
+              "tp": 824,
+              "fpr": 0.12292938099389712,
+              "recall": 0.9660023446658851,
+              "precision": 0.8538860103626943,
+              "f1": 0.9064906490649064,
+              "worst_supported_10block_fpr": 0.1721311475409836,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9660023446658851
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9154367769499223,
+              "macro_f1": 0.9142902374563762,
+              "mean_true_class_probability": 0.7226186726159705,
+              "top_label_ece": 0.18892446911378996,
+              "per_class": {
+                "0": {
+                  "precision": 0.9719806763285024,
+                  "recall": 0.8770706190061028,
+                  "f1": 0.922089825847846,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.8538860103626943,
+                  "recall": 0.9660023446658851,
+                  "f1": 0.9064906490649064,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0017293999990215525,
+              "p95_latency_ms_per_row": 0.0020364600015454924,
+              "serialized_size_mb": 0.04864025115966797,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.05647659998794552
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.12292938099389712,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b929cbf3-7532-4d24-b262-474720b96ef4_5.joblib",
+            "artifact_sha256": "538e737127c15d61fdb48202da7e48ef88e9b4813af55d1ad89f1e05168ebbeb",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 196657152
+          }
+        },
+        {
+          "id": 23,
+          "job_id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+          "ordinal": 6,
+          "configuration": {
+            "family": 0,
+            "n_estimators": 29,
+            "max_depth": 5,
+            "min_samples_leaf": 1,
+            "balanced": 0,
+            "feature_count": 13,
+            "classifier_family": "lightgbm"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9462855066241982,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 95787,
+            "fit_s": 0.050926600000821054,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 33,
+              "tp": 808,
+              "fpr": 0.02877070619006103,
+              "recall": 0.9472450175849941,
+              "precision": 0.9607609988109393,
+              "f1": 0.9539551357733177,
+              "worst_supported_10block_fpr": 0.07272727272727272,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9472450175849941
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9609633398218907,
+              "macro_f1": 0.9600651654582113,
+              "mean_true_class_probability": 0.8833497621997491,
+              "top_label_ece": 0.07490366741681068,
+              "per_class": {
+                "0": {
+                  "precision": 0.9611734253666955,
+                  "recall": 0.9712292938099389,
+                  "f1": 0.966175195143105,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.9607609988109393,
+                  "recall": 0.9472450175849941,
+                  "f1": 0.9539551357733177,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0008884499984560534,
+              "p95_latency_ms_per_row": 0.0013466699965647422,
+              "serialized_size_mb": 0.09134960174560547,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.050926600000821054
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.02877070619006103,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b929cbf3-7532-4d24-b262-474720b96ef4_6.joblib",
+            "artifact_sha256": "c1eea1b49444ed579fe1472d9fef52b671d596e8b0a22419cdf95ae5244b69bb",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "lightgbm",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 196702208
+          }
+        },
+        {
+          "id": 24,
+          "job_id": "b929cbf3-7532-4d24-b262-474720b96ef4",
+          "ordinal": 7,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 32,
+            "max_depth": 5,
+            "min_samples_leaf": 8,
+            "balanced": 0,
+            "feature_count": 14,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9663611419381526,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 104251,
+            "fit_s": 0.07370809999702033,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 138,
+              "tp": 834,
+              "fpr": 0.12031386224934612,
+              "recall": 0.977725674091442,
+              "precision": 0.8580246913580247,
+              "f1": 0.913972602739726,
+              "worst_supported_10block_fpr": 0.16363636363636364,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.977725674091442
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9219118438041253,
+              "macro_f1": 0.9208943473468745,
+              "mean_true_class_probability": 0.7508583132096891,
+              "top_label_ece": 0.16709516205899727,
+              "per_class": {
+                "0": {
+                  "precision": 0.9815175097276264,
+                  "recall": 0.8796861377506539,
+                  "f1": 0.9278160919540229,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.8580246913580247,
+                  "recall": 0.977725674091442,
+                  "f1": 0.913972602739726,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0025749999986146577,
+              "p95_latency_ms_per_row": 0.0027174799994099884,
+              "serialized_size_mb": 0.09942150115966797,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.07370809999702033
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.12031386224934612,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b929cbf3-7532-4d24-b262-474720b96ef4_7.joblib",
+            "artifact_sha256": "c6fff527cf07633657f15892c7a88bf8ab697c95330beb076e8480f4a06033bc",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8,
+              12
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 196702208
+          }
+        }
+      ]
+    },
+    {
+      "job": {
+        "id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+        "state": "completed",
+        "created": "2026-12-03T14:51:17.439064+00:00",
+        "request": {
+          "algorithm": "random",
+          "dataset": "nf_ton_iot_v3_development",
+          "telemetry_profile": "nf_physical14",
+          "candidate_budget": 8,
+          "fit_rows": 5000,
+          "validation_rows": 2000,
+          "seed": 43,
+          "runtime_budget_s": 120,
+          "memory_budget_mib": 768,
+          "classifiers": [
+            "lightgbm",
+            "extra_trees"
+          ],
+          "feature_min": 4,
+          "feature_max": 14,
+          "constraints": {
+            "min_recall": 0.5,
+            "max_fpr": 0.001,
+            "max_model_mib": 1.5,
+            "max_batch_p95_ms_per_row": 5
+          }
+        },
+        "completed_candidates": 8,
+        "result": {
+          "algorithm": "random",
+          "contract": {
+            "dataset": "nf_ton_iot_v3_development",
+            "telemetry_profile": "nf_physical14",
+            "algorithms": [
+              "mopso",
+              "random",
+              "fixed_reference_bank"
+            ],
+            "classifiers": [
+              "lightgbm",
+              "extra_trees"
+            ],
+            "feature_search": "Train-only mutual information ranking; search top-k with deterministic feature-index tie breaks. Not arbitrary subsets.",
+            "hyperparameters": {
+              "n_estimators": [
+                16,
+                64
+              ],
+              "max_depth": [
+                3,
+                8
+              ],
+              "min_samples_leaf": [
+                1,
+                10
+              ],
+              "balanced": [
+                0,
+                1
+              ],
+              "feature_count": [
+                1,
+                14
+              ]
+            },
+            "objectives": {
+              "maximize": [
+                "weighted_f1",
+                "macro_f1"
+              ],
+              "minimize": [
+                "top_label_ece",
+                "batch_p95_ms_per_row",
+                "serialized_model_mib",
+                "fit_seconds"
+              ]
+            },
+            "selection_threshold": 0.5,
+            "final_calibration": "Locked winner only; separate benign maximum-score calibration",
+            "partition_boundaries": [
+              0,
+              13760005,
+              16060007,
+              18360007,
+              27520260
+            ],
+            "max_unique_evaluations": 16,
+            "concurrency": 1,
+            "resource_enforcement": "Cooperative time/RSS checks at stage boundaries, not OS-enforced preemption. Fits use one thread and bounded trees/depth/rows.",
+            "statistical_scope": "Development selection only. Search feasibility is not deployment qualification. No protected UNSW data."
+          },
+          "stage": "completed",
+          "selected_ordinal": 5,
+          "selection_pareto_ordinals": [
+            5
+          ],
+          "selection_rule": "Feasibility-first original six-objective nondominated front, then selection partial AUC, smaller artifact, ordinal. When no feasible candidate exists, all frontier choices remain unqualified.",
+          "unique_evaluations": 8,
+          "duplicate_proposals": 0,
+          "proposal_calls": 8,
+          "fit_attempts": 8,
+          "requested_unique_budget": 8,
+          "budget_filled": true,
+          "optimizer_iteration_log": [],
+          "feature_ranking_train_only": [
+            3,
+            4,
+            7,
+            5,
+            11,
+            2,
+            6,
+            10,
+            13,
+            1,
+            0,
+            9,
+            8,
+            12
+          ],
+          "train_rows": 5000,
+          "selection_rows": 2000,
+          "calibration_rows": 5000,
+          "calibration_threshold": 0.8843482847182009,
+          "calibration_method": "Maximum separate benign score; strict score > threshold",
+          "diagnostic": {
+            "rows": 2000,
+            "benign": 788,
+            "attacks": 1212,
+            "fp": 19,
+            "tp": 352,
+            "fpr": 0.024111675126903553,
+            "recall": 0.29042904290429045,
+            "precision": 0.9487870619946092,
+            "f1": 0.44472520530638027,
+            "worst_supported_10block_fpr": 0.12,
+            "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+            "family_recall": {
+              "Backdoor": {
+                "rows": 40,
+                "recall": 0.0
+              },
+              "ddos": {
+                "rows": 238,
+                "recall": 0.957983193277311
+              },
+              "mitm": {
+                "rows": 1,
+                "recall": 0.0
+              },
+              "password": {
+                "rows": 334,
+                "recall": 0.2275449101796407
+              },
+              "xss": {
+                "rows": 599,
+                "recall": 0.08013355592654424
+              }
+            }
+          },
+          "deployment_state": "NO QUALIFIED CANDIDATE",
+          "rejection_reasons": [
+            "Development diagnostics are not independent network validation.",
+            "Feature-selection model lacks full application equivalence and target deployment resource qualification.",
+            "Calibration exchangeability/stationarity assumptions unverified.",
+            "Development detection operating point fails requested limits."
+          ],
+          "statistical_guarantee": "NOT CERTIFIED",
+          "source_cache_sha256": {
+            "train": "fddca52faa68a05d4d986eb784086c78bf0b7d4976765b5d847c952bf56bd1c4",
+            "tune": "1340880b25919be3a3fd106032bd71ddd1920d508f543cecdaa7719bc9730081",
+            "calibration": "0990577683f6c2c1e5cfa077c7d8a440614fd235d09c2112c6ea5e19632b9e35",
+            "evaluation": "e676996c5e9847ae632a7ea4b59fc4e6d164bf349484ee5bc3324f25c8f57bbe"
+          },
+          "partition_row_ranges": {
+            "fit": [
+              2715,
+              13758850
+            ],
+            "selection": [
+              13762967,
+              16059399
+            ],
+            "calibration": [
+              16060019,
+              18359161
+            ],
+            "development_diagnostic": [
+              18370435,
+              27518813
+            ]
+          },
+          "wall_s": 5.596970799990231,
+          "optimizer_source_sha256": "d190478a1e9cc9ec0147366f5481c166d86ca602d93926d977f04894cb876acb",
+          "scope": "Previously explored NF development only. No protected data, live qualification or optimizer superiority claim."
+        },
+        "error": null
+      },
+      "candidates": [
+        {
+          "id": 25,
+          "job_id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+          "ordinal": 0,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 18,
+            "max_depth": 3,
+            "min_samples_leaf": 9,
+            "balanced": 1,
+            "feature_count": 6,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9659853373345525,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 25115,
+            "fit_s": 0.038664499996230006,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 641,
+              "tp": 825,
+              "fpr": 0.5588491717523976,
+              "recall": 0.9671746776084408,
+              "precision": 0.562755798090041,
+              "f1": 0.7115135834411384,
+              "worst_supported_10block_fpr": 0.6339285714285714,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9671746776084408
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.6487205076446056,
+              "macro_f1": 0.656768094516524,
+              "mean_true_class_probability": 0.6235198544188889,
+              "top_label_ece": 0.3417520696400145,
+              "per_class": {
+                "0": {
+                  "precision": 0.947565543071161,
+                  "recall": 0.44115082824760243,
+                  "f1": 0.6020226055919096,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.562755798090041,
+                  "recall": 0.9671746776084408,
+                  "f1": 0.7115135834411384,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0015041500009829178,
+              "p95_latency_ms_per_row": 0.002021089998015668,
+              "serialized_size_mb": 0.02395153045654297,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.038664499996230006
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.5588491717523976,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b7c0e98b-3b74-4549-a0b7-170de4334913_0.joblib",
+            "artifact_sha256": "9444617c80978174fa61a192931e9b0ab21032ee72b8bf1e3e9c6db99f3c546c",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 197836800
+          }
+        },
+        {
+          "id": 26,
+          "job_id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+          "ordinal": 1,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 29,
+            "max_depth": 5,
+            "min_samples_leaf": 5,
+            "balanced": 1,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9661356591759924,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 93435,
+            "fit_s": 0.05505349999293685,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 142,
+              "tp": 829,
+              "fpr": 0.12380122057541412,
+              "recall": 0.9718640093786636,
+              "precision": 0.8537590113285273,
+              "f1": 0.9089912280701754,
+              "worst_supported_10block_fpr": 0.16393442622950818,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9718640093786636
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9174342992131063,
+              "macro_f1": 0.9163522316821465,
+              "mean_true_class_probability": 0.6973361539939219,
+              "top_label_ece": 0.20764173181052176,
+              "per_class": {
+                "0": {
+                  "precision": 0.9766763848396501,
+                  "recall": 0.8761987794245859,
+                  "f1": 0.9237132352941176,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.8537590113285273,
+                  "recall": 0.9718640093786636,
+                  "f1": 0.9089912280701754,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.012224400001286995,
+              "p95_latency_ms_per_row": 0.017737940000370142,
+              "serialized_size_mb": 0.08910655975341797,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.05505349999293685
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.12380122057541412,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b7c0e98b-3b74-4549-a0b7-170de4334913_1.joblib",
+            "artifact_sha256": "e85fede795874cf1594f5b198f01b7e3f73d6de4732224196b254635309e340f",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 197836800
+          }
+        },
+        {
+          "id": 27,
+          "job_id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+          "ordinal": 2,
+          "configuration": {
+            "family": 0,
+            "n_estimators": 29,
+            "max_depth": 5,
+            "min_samples_leaf": 1,
+            "balanced": 0,
+            "feature_count": 14,
+            "classifier_family": "lightgbm"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.936420507954999,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 96027,
+            "fit_s": 0.13431629999831785,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 5,
+              "tp": 806,
+              "fpr": 0.004359197907585004,
+              "recall": 0.9449003516998827,
+              "precision": 0.9938347718865598,
+              "f1": 0.9687499999999999,
+              "worst_supported_10block_fpr": 0.009345794392523364,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9449003516998827
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9739056078767123,
+              "macro_f1": 0.9732448630136986,
+              "mean_true_class_probability": 0.8842126904306518,
+              "top_label_ece": 0.08675192224946533,
+              "per_class": {
+                "0": {
+                  "precision": 0.960470984020185,
+                  "recall": 0.995640802092415,
+                  "f1": 0.9777397260273973,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.9938347718865598,
+                  "recall": 0.9449003516998827,
+                  "f1": 0.9687499999999999,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.0030088000057730824,
+              "p95_latency_ms_per_row": 0.004632659998605959,
+              "serialized_size_mb": 0.09157848358154297,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.13431629999831785
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.004359197907585004,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b7c0e98b-3b74-4549-a0b7-170de4334913_2.joblib",
+            "artifact_sha256": "86e06bed37159abbfa1f2d1811787e265b35ae06300b0f16e80cafce8a2b60bb",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8,
+              12
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "lightgbm",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 197849088
+          }
+        },
+        {
+          "id": 28,
+          "job_id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+          "ordinal": 3,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 42,
+            "max_depth": 5,
+            "min_samples_leaf": 10,
+            "balanced": 1,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9661356591759924,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 119947,
+            "fit_s": 0.5723722999973688,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 140,
+              "tp": 824,
+              "fpr": 0.12205754141238012,
+              "recall": 0.9660023446658851,
+              "precision": 0.8547717842323651,
+              "f1": 0.906989543203082,
+              "worst_supported_10block_fpr": 0.16393442622950818,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9660023446658851
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9159327350913687,
+              "macro_f1": 0.9147865718763921,
+              "mean_true_class_probability": 0.697378377955769,
+              "top_label_ece": 0.20915174107864234,
+              "per_class": {
+                "0": {
+                  "precision": 0.972007722007722,
+                  "recall": 0.8779424585876199,
+                  "f1": 0.9225836005497022,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.8547717842323651,
+                  "recall": 0.9660023446658851,
+                  "f1": 0.906989543203082,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.014086200004385319,
+              "p95_latency_ms_per_row": 0.014335169999685603,
+              "serialized_size_mb": 0.11439037322998047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.5723722999973688
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.12205754141238012,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b7c0e98b-3b74-4549-a0b7-170de4334913_3.joblib",
+            "artifact_sha256": "0e95f2426373cedf57fc93d252d11d11218e6bfada2a7342863593499653a078",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 197849088
+          }
+        },
+        {
+          "id": 29,
+          "job_id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+          "ordinal": 4,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 18,
+            "max_depth": 4,
+            "min_samples_leaf": 8,
+            "balanced": 0,
+            "feature_count": 7,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9547367641655682,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 35339,
+            "fit_s": 0.5218510999984574,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 139,
+              "tp": 823,
+              "fpr": 0.12118570183086312,
+              "recall": 0.9648300117233294,
+              "precision": 0.8555093555093555,
+              "f1": 0.9068870523415977,
+              "worst_supported_10block_fpr": 0.16393442622950818,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9648300117233294
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9159296619198012,
+              "macro_f1": 0.9147707572920803,
+              "mean_true_class_probability": 0.7114888127086638,
+              "top_label_ece": 0.19652576931439744,
+              "per_class": {
+                "0": {
+                  "precision": 0.9710982658959537,
+                  "recall": 0.8788142981691369,
+                  "f1": 0.922654462242563,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.8555093555093555,
+                  "recall": 0.9648300117233294,
+                  "f1": 0.9068870523415977,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.02864620000036666,
+              "p95_latency_ms_per_row": 0.05020952999911969,
+              "serialized_size_mb": 0.03370189666748047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.5218510999984574
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.12118570183086312,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b7c0e98b-3b74-4549-a0b7-170de4334913_4.joblib",
+            "artifact_sha256": "db836404d74c29951c61911f1ace1784eef61a98c4dae0f722ce6f895b5fa54d",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 197849088
+          }
+        },
+        {
+          "id": 30,
+          "job_id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+          "ordinal": 5,
+          "configuration": {
+            "family": 0,
+            "n_estimators": 42,
+            "max_depth": 3,
+            "min_samples_leaf": 5,
+            "balanced": 1,
+            "feature_count": 5,
+            "classifier_family": "lightgbm"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9636241595666266,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 45675,
+            "fit_s": 0.34072290000040084,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 1,
+              "tp": 801,
+              "fpr": 0.0008718395815170009,
+              "recall": 0.9390386869871044,
+              "precision": 0.9987531172069826,
+              "f1": 0.96797583081571,
+              "worst_supported_10block_fpr": 0.00909090909090909,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9390386869871044
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.973379858154201,
+              "macro_f1": 0.9726872757490064,
+              "mean_true_class_probability": 0.8755138098251314,
+              "top_label_ece": 0.09443820571657219,
+              "per_class": {
+                "0": {
+                  "precision": 0.9565943238731218,
+                  "recall": 0.999128160418483,
+                  "f1": 0.9773987206823027,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.9987531172069826,
+                  "recall": 0.9390386869871044,
+                  "f1": 0.96797583081571,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.002109649998601526,
+              "p95_latency_ms_per_row": 0.0028689599974313753,
+              "serialized_size_mb": 0.04355907440185547,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.34072290000040084
+            },
+            "feasibility": {
+              "feasible": true,
+              "violations": [],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b7c0e98b-3b74-4549-a0b7-170de4334913_5.joblib",
+            "artifact_sha256": "f51b2313a8857d49bbb99eeed4430c43190d2c40eaafef61aca7d48b5e376cf3",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "lightgbm",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 197873664
+          }
+        },
+        {
+          "id": 31,
+          "job_id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+          "ordinal": 6,
+          "configuration": {
+            "family": 0,
+            "n_estimators": 40,
+            "max_depth": 5,
+            "min_samples_leaf": 5,
+            "balanced": 0,
+            "feature_count": 5,
+            "classifier_family": "lightgbm"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9645715962067233,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 106571,
+            "fit_s": 0.18574669999361504,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 31,
+              "tp": 829,
+              "fpr": 0.02702702702702703,
+              "recall": 0.9718640093786636,
+              "precision": 0.963953488372093,
+              "f1": 0.9678925861062464,
+              "worst_supported_10block_fpr": 0.05737704918032787,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9718640093786636
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9725141022725213,
+              "macro_f1": 0.9719218068266255,
+              "mean_true_class_probability": 0.912759619061248,
+              "top_label_ece": 0.056751273293772185,
+              "per_class": {
+                "0": {
+                  "precision": 0.9789473684210527,
+                  "recall": 0.972972972972973,
+                  "f1": 0.9759510275470048,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.963953488372093,
+                  "recall": 0.9718640093786636,
+                  "f1": 0.9678925861062464,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.004720549994090106,
+              "p95_latency_ms_per_row": 0.006715799999074079,
+              "serialized_size_mb": 0.10163402557373047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.18574669999361504
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.02702702702702703,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b7c0e98b-3b74-4549-a0b7-170de4334913_6.joblib",
+            "artifact_sha256": "b667aad345b5dfddd18f4b25e68f282b2e82b28424213811c32b1ff56e3ec755",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "lightgbm",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 197865472
+          }
+        },
+        {
+          "id": 32,
+          "job_id": "b7c0e98b-3b74-4549-a0b7-170de4334913",
+          "ordinal": 7,
+          "configuration": {
+            "family": 1,
+            "n_estimators": 20,
+            "max_depth": 6,
+            "min_samples_leaf": 2,
+            "balanced": 1,
+            "feature_count": 13,
+            "classifier_family": "extra_trees"
+          },
+          "evidence": {
+            "selection_standardized_partial_auc": 0.9652030502005277,
+            "partial_auc_max_fpr": 0.001,
+            "model_bytes": 109259,
+            "fit_s": 0.31854350000503473,
+            "selection_metrics": {
+              "rows": 2000,
+              "benign": 1147,
+              "attacks": 853,
+              "fp": 140,
+              "tp": 829,
+              "fpr": 0.12205754141238012,
+              "recall": 0.9718640093786636,
+              "precision": 0.8555211558307534,
+              "f1": 0.9099890230515917,
+              "worst_supported_10block_fpr": 0.16393442622950818,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "ddos": {
+                  "rows": 853,
+                  "recall": 0.9718640093786636
+                }
+              }
+            },
+            "optimization_metrics": {
+              "weighted_f1": 0.9184266636023944,
+              "macro_f1": 0.9173452920583945,
+              "mean_true_class_probability": 0.7678015612918854,
+              "top_label_ece": 0.13793628749217707,
+              "per_class": {
+                "0": {
+                  "precision": 0.976721629485936,
+                  "recall": 0.8779424585876199,
+                  "f1": 0.9247015610651974,
+                  "support": 1147
+                },
+                "1": {
+                  "precision": 0.8555211558307534,
+                  "recall": 0.9718640093786636,
+                  "f1": 0.9099890230515917,
+                  "support": 853
+                }
+              },
+              "median_latency_ms_per_row": 0.007953899999847636,
+              "p95_latency_ms_per_row": 0.013982760002545546,
+              "serialized_size_mb": 0.10419750213623047,
+              "benchmark_runs": 5,
+              "benchmark_batch_rows": 2000,
+              "mean_fit_seconds": 0.31854350000503473
+            },
+            "feasibility": {
+              "feasible": false,
+              "violations": [
+                {
+                  "metric": "fpr",
+                  "value": 0.12205754141238012,
+                  "limit": 0.001
+                }
+              ],
+              "constraints": {
+                "min_weighted_f1": 0,
+                "max_p95_latency_ms_per_row": 5.0,
+                "max_serialized_size_mb": 1.5
+              }
+            },
+            "artifact_filename": "b7c0e98b-3b74-4549-a0b7-170de4334913_7.joblib",
+            "artifact_sha256": "c5cd25ba562e27bdd49c3f123e8a755df3268aba977001ff7c838c3a9bacc583",
+            "selected_feature_indices": [
+              3,
+              4,
+              7,
+              5,
+              11,
+              2,
+              6,
+              10,
+              13,
+              1,
+              0,
+              9,
+              8
+            ],
+            "feature_selection": "Train-only mutual information top-k",
+            "classifier_family": "extra_trees",
+            "feature_representation": "flow14",
+            "deployment_eligible": false,
+            "stage": "selection",
+            "rss_after_evaluation_bytes": 197869568
+          }
+        }
+      ]
+    }
+  ]
+}

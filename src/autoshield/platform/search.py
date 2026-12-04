@@ -26,6 +26,10 @@ class Cancelled(Exception):
     pass
 
 
+class SearchLimited(Exception):
+    pass
+
+
 def file_hash(path):
     digest = hashlib.sha256()
     with path.open("rb") as f:
@@ -64,6 +68,7 @@ def load_partition(directory, name, limit, seed, features):
             )
         )
         raw = z["x"][indices]
+        if raw.ndim!=2 or raw.shape[1]!=len(features) or len(set(features))!=len(features):raise ValueError('Ambiguous cache column mapping')
         y = z["y"][indices]
         row = rows[indices]
         family = z["family"][indices] if "family" in z else None
@@ -148,6 +153,20 @@ def run_search(jid, S, directory: Path, artifact_directory: Path | None = None):
                     },
                 )
             )
+
+        def check():
+            checkpoint(S, jid)
+            import psutil
+
+            if time.perf_counter() - started > request.get("runtime_budget_s", 120):
+                raise SearchLimited("runtime_limit")
+            if (
+                psutil.Process().memory_info().rss
+                > request.get("memory_budget_mib", 768) * 1024**2
+            ):
+                raise SearchLimited("process_rss_limit")
+
+        check()
         manifest_path = directory / "manifest.json"
         manifest = json.loads(manifest_path.read_text())
         features = manifest["features"]
@@ -167,7 +186,7 @@ def run_search(jid, S, directory: Path, artifact_directory: Path | None = None):
         candidates = []
         with threadpool_limits(limits=1):
             for ordinal, config in enumerate(BANK[: request["candidate_budget"]]):
-                checkpoint(S, jid)
+                check()
                 fit_start = time.perf_counter()
                 model = LGBMClassifier(
                     **config, verbosity=-1, random_state=request["seed"], n_jobs=1
@@ -179,7 +198,7 @@ def run_search(jid, S, directory: Path, artifact_directory: Path | None = None):
                 buffer = BytesIO()
                 joblib.dump(model, buffer, compress=0)
                 size = len(buffer.getvalue())
-                checkpoint(S, jid)
+                check()
                 # Only generated identifiers can become local artifact names.
                 # These artifacts are never admitted to the deployed registry.
                 uuid.UUID(jid)
@@ -226,7 +245,7 @@ def run_search(jid, S, directory: Path, artifact_directory: Path | None = None):
                     for other in candidates
                 )
             ]
-            checkpoint(S, jid)
+            check()
             with S.begin() as s:
                 j = s.get(SearchJob, jid)
                 j.result = {
@@ -254,7 +273,7 @@ def run_search(jid, S, directory: Path, artifact_directory: Path | None = None):
             )
             if calibration["row"].max() >= diagnostic["row"].min():
                 raise ValueError("Calibration/development diagnostic overlap")
-            checkpoint(S, jid)
+            check()
             measured = metrics(
                 diagnostic["y"],
                 scores(winner[0], diagnostic["x"]),
@@ -320,7 +339,7 @@ def run_search(jid, S, directory: Path, artifact_directory: Path | None = None):
                 },
                 scope="Existing NF-ToN-IoT-v3 development caches only; evaluation cache was explored historically. No protected UNSW rows, new algorithm claim, independent validation or automatic deployment.",
             )
-            checkpoint(S, jid)
+            check()
             with S.begin() as s:
                 changed = s.execute(
                     update(SearchJob)
@@ -339,6 +358,14 @@ def run_search(jid, S, directory: Path, artifact_directory: Path | None = None):
                         },
                     )
                 )
+    except SearchLimited as exc:
+        with S.begin() as s:
+            j = s.get(SearchJob, jid)
+            j.state = "limited"
+            j.result = {**j.result, "stop_reason": str(exc)}
+            s.add(
+                Audit(kind="search_stopped", detail={"job_id": jid, "reason": str(exc)})
+            )
     except Cancelled:
         with S.begin() as s:
             j = s.get(SearchJob, jid)

@@ -15,23 +15,25 @@ Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> 
 | Persistent audit/restart behavior | Tested | Committed rows preserved; unfinished jobs interrupted |
 | PostgreSQL + Docker deployment | Implemented | Compose/Docker configuration prepared; actual execution pending Docker availability |
 | Literature registry / method comparison | In progress | Twelve reference entries; inaccessible full methods and code licenses remain unresolved |
-| Bounded reference job service | Tested | Two fixed LightGBM configurations; separate chronological fit/selection/calibration/diagnostic data; persistent results/weights, cancellation and restart checks. Not full MOPSO/random search integration |
-| Qualification and selection trade-off UI | In progress | Profile-scoped qualification, approval/history and reference candidate comparison integrated; configurable AutoML constraints and full Pareto plots pending |
+| Bounded MOPSO / random / reference jobs | Tested | Existing MOPSO dynamics, matched unique budgets and shared proposals, train-only top-k, two families, HPO, persisted artifacts, six-objective archive and cooperative resource/cancellation checks; four small real-data jobs, all detection constraints fail |
+| Qualification and search UI | Tested for current scope | Real algorithm/seed/budget/feature/family controls, constraints, candidate comparison and Pareto projection; no claimed optimizer superiority |
 | Statistical reliability module | Not started | Selection-aware assumptions and repeated/dependent data must be addressed |
-| Live sensor / Zeek / PCAP-derived flow adapters | Not started | Explicit schemas/units/export timestamps; authorized local sensor verification |
+| Live host socket telemetry / agent | Tested on Windows | Actual controlled loopback observation -> authenticated HTTP -> SQL -> live UI; bounded queues/state/body/retention, health, retry and revocation; minimal psutil-only zipapp tested |
+| Sensor/model compatibility | Tested | Actual model schema checked against available fields and observation semantics; all current live combinations rejected; structural match never implies verification |
+| Packet / Zeek / flow-equivalent extraction | Not started | Missing installed capture tools and authorized reference lab; exact bytes, direction, timeout and availability comparisons required |
 | Health/drift module integration | Not started | Separate drift signals from verified performance; no confidence-as-accuracy |
 | Active-learning queue policy | Not started | Uniform/balanced equal-budget controls before stronger sampling claims |
 | Autonomous adaptation | Not started | Controlled registry rollback implemented; automated retraining/switch decisions and fair adaptation comparisons remain separate pending work |
 | Explanation service | Not started | Real model contributions or deterministic rejection evidence; no invented prediction reasons |
-| Pi resource validation | Not started | Actual device benchmark; desktop data remains labeled desktop |
+| Pi preparation / device validation | Preparation tested on desktop; Pi pending | Hardware discovery, minimal agent bundle and runtime smoke tools available; actual device and topology still needed |
 | Protected final network evaluation | Not started | Frozen research protocol before opening protected observations |
 | New algorithmic novelty | Not established | Current broad concepts overlap prior art; empirical ambiguity is advisory, not a future ceiling |
 
 ## Next milestones
 
-1. Integrate the existing MOPSO and equal-budget random-search engines into bounded app jobs, with train-only feature selection, multiple classifier families, persisted Pareto evidence, explicit constraints and cancellation. Do not launch a broad training campaign.
+1. Verify one authorized packet/flow exporter against independent packet references; do not feed socket snapshots into historical flow detectors. Establish trusted central TLS before remote enrollment.
 2. Preserve the tested CSE/NF dual-scenario lifecycle slice. CSE historical desktop resource evidence is available; genuinely independent validation and live collector measurements remain missing. The reference search detected only 10/1,176 attacks and remains rejected.
-3. Complete full-method/license audits for the closest operating-point and lifecycle references. Independently implement only a clearly specified, justified subset; do not reproduce twelve architectures mechanically.
+3. Execute the prepared discovery/agent/runtime checks on the actual Pi when available, then address durable worker/spool, key rotation and operational safeguards in [the prioritized backlog](PRODUCT_BACKLOG.md).
 4. Keep live activation blocked until qualification evidence supports it. Evaluate adaptation against simpler fixed/scorer-only pipelines and keep detection quality separate from application correctness.
 5. Resolve matching raw packet/Zeek/security-event provenance for current ToN anomalies. This remains necessary for stronger detection claims, even while engineering integration proceeds.
 

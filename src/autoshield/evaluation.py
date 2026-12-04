@@ -197,6 +197,21 @@ def assess_feasibility(
     }
 
 
+def normalized_constraint_violation_vector(
+    record: dict[str, Any],
+) -> tuple[float, ...] | None:
+    """Optional named constraint channels; absent preserves historical behavior."""
+    channels = record["feasibility"].get("normalized_violations")
+    if channels is None:
+        return None
+    if not isinstance(channels, dict) or not channels:
+        raise ValueError("Named normalized constraint violations required")
+    values = tuple(float(channels[k]) for k in sorted(channels))
+    if not all(np.isfinite(v) and v >= 0 for v in values):
+        raise ValueError("Constraint violations must be finite and nonnegative")
+    return values
+
+
 def pareto_front(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Return nondominated records over detection, calibration, and resource cost.
 
@@ -223,6 +238,9 @@ def pareto_front(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
         )
         if not no_feasible_candidate:
             return performance_and_resource
+        explicit = normalized_constraint_violation_vector(record)
+        if explicit is not None:
+            return tuple(-v for v in explicit) + performance_and_resource
 
         # With no feasible solution, retain nondominated trade-offs in the
         # normalized violation of each explicit constraint as well as model

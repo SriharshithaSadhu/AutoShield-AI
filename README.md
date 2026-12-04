@@ -1,12 +1,16 @@
 # AutoShield AI
 
-## Research operations application
+## AutoML and live telemetry application
 
 A local **React/TypeScript + FastAPI** console connects historical replay to native detection, SQL persistence, authenticated APIs, WebSocket updates, feedback and audit records. A content-addressed model registry evaluates typed evidence, requires explicit approval for eligible profile changes, pins running jobs to their model version and supports transactional rollback. No detector is qualified for live deployment.
 
 [Run the application](docs/platform/QUICKSTART.md) · [Architecture and capability boundaries](docs/platform/ARCHITECTURE.md) · [Research/literature decision](docs/platform/RESEARCH_DECISION.md) · [Unified roadmap](docs/platform/ROADMAP.md)
 
-[Latest implementation and measured results](docs/platform/MILESTONE_2026-12-02.md)
+[Latest implementation and measured results](docs/platform/MILESTONE_2026-12-03.md)
+
+Three distinct modes now share the platform: **Live** host socket-state telemetry with an authenticated lightweight agent; **Replay** historical model inference; and **Research** real bounded MOPSO/random/reference searches with feature, classifier and hyperparameter selection. Live telemetry is not packet capture or qualified intrusion detection. The live adapter explicitly cannot supply the historical detectors' required flow features.
+
+[Live enrollment and operation](docs/platform/LIVE_SENSORS.md) · [Sensor/model compatibility](docs/platform/SENSOR_COMPATIBILITY.md) · [Edge/Pi preparation](docs/platform/EDGE.md)
 
 The integrated corrected-CSE March 1 profile reproduces **92.335% recall and 0.09477% pooled FPR** on **2,191,401 evaluation flows** from a 6,551,401-row capture. Every application score matched the deterministic historical reconstruction. This is same-capture historical evidence, not independent validation: worst-chunk FPR reached **2.32%**, and one attack family had only **1/35** detections. The NF rejection scenarios remain available. See the linked milestone for resource measurements, provenance and limitations.
 
@@ -15,15 +19,23 @@ The integrated corrected-CSE March 1 profile reproduces **92.335% recall and 0.0
 
 ![AutoShield historical replay console](docs/platform/images/cse-console-overview.png)
 
-The counters come from actual replayed observations. Historical detection metrics retain their development scope; there is no live sensor or fabricated live accuracy.
+The counters in this view come from replayed observations. The separate Live sensors page displays actual socket telemetry, with no fabricated live accuracy.
 
 ![Bounded reference search with candidate evidence and rejection](docs/platform/images/reference-search.png)
 
 The candidate was rejected despite completing its search job: low false-alarm counts do not compensate for inadequate attack recall.
 
+![Actual MOPSO candidates, Pareto projection and deployment rejection](docs/platform/images/optimizer-search.png)
+
+The optimizer view shows measured candidates and a two-dimensional projection of the six-objective front. A completed search does not qualify a detector.
+
+![Actual sensor health after controlled local collection tests](docs/platform/images/live-sensor-status.png)
+
+Sensor status and resource counters come from the real local agent tests. Test credentials were disabled afterward; this is host socket telemetry, not packet-level detection or a green network-safety verdict.
+
 </details>
 
-PostgreSQL/Docker configuration is prepared; local execution currently uses SQLite. A bounded two-configuration reference-job laboratory now persists configurations, trained research weights, calibration/diagnostic results and rejection reasons. Full optimizer-backed searches, live sensors and autonomous adaptation remain unfinished. The research results and graph descriptions below retain their original experimental scope.
+PostgreSQL/Docker configuration is prepared; local execution currently uses SQLite. The laboratory now runs the existing MOPSO engine, matched-unique-budget random search and the preserved reference bank, with actual candidate artifacts, six-objective Pareto evidence, constraints and separate calibration/diagnostics. Small NF integration runs still fail the deployment operating point; no optimizer superiority is claimed. Packet/flow-equivalent live extraction, qualified live inference and autonomous adaptation remain unfinished. The research results and graph descriptions below retain their original experimental scope.
 
 ### Resource-aware AutoML and causal network intrusion detection
 

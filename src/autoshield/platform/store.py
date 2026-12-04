@@ -25,6 +25,32 @@ class Base(DeclarativeBase):
     pass
 
 
+class Sensor(Base):
+    __tablename__ = "sensors"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    name: Mapped[str] = mapped_column(String(100))
+    adapter: Mapped[str] = mapped_column(String(50), default="connection_table_v1")
+    interface: Mapped[str] = mapped_column(String(120))
+    token_sha256: Mapped[str] = mapped_column(String(64))
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    created: Mapped[str] = mapped_column(String(40), default=now)
+    last_heartbeat: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    health: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class SensorEvent(Base):
+    __tablename__ = "sensor_events"
+    from sqlalchemy import UniqueConstraint
+
+    __table_args__ = (UniqueConstraint("sensor_id", "event_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    sensor_id: Mapped[str] = mapped_column(ForeignKey("sensors.id"), index=True)
+    event_id: Mapped[str] = mapped_column(String(36))
+    observed_at: Mapped[str] = mapped_column(String(40))
+    received_at: Mapped[str] = mapped_column(String(40), default=now)
+    data: Mapped[dict] = mapped_column(JSON)
+
+
 class Run(Base):
     __tablename__ = "runs"
     id: Mapped[str] = mapped_column(String(36), primary_key=True)

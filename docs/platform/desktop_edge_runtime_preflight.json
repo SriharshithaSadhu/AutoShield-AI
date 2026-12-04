@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-03T15:00:17.803573+00:00",
+  "hardware": "Windows-10-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "model": "flow",
+  "model_sha256": "82c473b9efe135dffd660dd61422849642c2bc26061d4f1250f39d6bf561f230",
+  "iterations": 500,
+  "warmup": 50,
+  "single_record_runtime_p95_ms": 0.15228999545797697,
+  "physical14_transform_only_p95_ms": 0.08992500079330054,
+  "combined_benchmark_observations_per_s": 5265.946074799655,
+  "process_cpu_core_percent": 98.73648890249353,
+  "rss_bytes": 140722176,
+  "os_peak_working_set_bytes": 140722176,
+  "scope": "Engineering benchmark records only; includes runtime plus a separately repeated physical14 transform in combined throughput. Not representative traffic, full sensor throughput, detection accuracy, live alert latency or Pi evidence unless actually executed on a Pi."
+}

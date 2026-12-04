@@ -1,4 +1,71 @@
 import { test, expect } from "@playwright/test";
+test("real MOPSO job exposes bounded candidates and Pareto projection", async ({
+  page,
+}) => {
+  const token = process.env.AUTOSHIELD_E2E_TOKEN;
+  if (!token) throw new Error("Set local operator token");
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  await page.getByLabel("Local operator access token").fill(token);
+  await page.getByRole("button", { name: "Open console", exact: true }).click();
+  await page
+    .getByRole("button", { name: "AutoML laboratory", exact: true })
+    .click();
+  await page.getByLabel("Search algorithm").selectOption("mopso");
+  await page.getByLabel("Unique candidate budget").fill("4");
+  await page
+    .getByRole("button", { name: "Run bounded optimizer job", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Candidate evidence · completed",
+      exact: true,
+    }),
+  ).toBeVisible({ timeout: 20000 });
+  await expect(
+    page.getByRole("img", {
+      name: "Candidate quality and model size projection",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Algorithm: mopso", { exact: false }),
+  ).toBeVisible();
+  expect(errors).toEqual([]);
+  await page.screenshot({
+    path: "test-results/mopso-search.png",
+    fullPage: true,
+  });
+});
+
+test("live telemetry page preserves incompatibility and explicit enrollment authorization", async ({
+  page,
+}) => {
+  const token = process.env.AUTOSHIELD_E2E_TOKEN;
+  if (!token) throw new Error("Set local operator token");
+  await page.goto("/");
+  await page.getByLabel("Local operator access token").fill(token);
+  await page.getByRole("button", { name: "Open console", exact: true }).click();
+  await page.getByRole("button", { name: "Live sensors", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Live telemetry · sensor management",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Enroll loopback sensor", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByText("TELEMETRY ONLY · NO COMPATIBLE QUALIFIED LIVE MODEL", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole("heading", { name: "Registered sensors", exact: true })
+    .locator("..")
+    .screenshot({ path: "test-results/live-sensor-status.png" });
+});
 test("CSE historical profile replays without labels and shows scoped qualification", async ({
   page,
 }) => {
@@ -123,7 +190,7 @@ test("authenticated console shows evidence, executes real replay and records rej
     page.getByRole("heading", { name: "flow14", exact: true }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Check promotion eligibility", exact: true })
+    .getByRole("button", { name: "Check live eligibility", exact: true })
     .first()
     .click();
   await expect(page.getByRole("status")).toContainText("Promotion blocked");
@@ -163,6 +230,9 @@ test("bounded reference search exposes results without deployment approval", asy
     name: "Run bounded reference job",
     exact: true,
   });
+  await page
+    .getByLabel("Search algorithm")
+    .selectOption("fixed_reference_bank");
   await expect(run).toBeEnabled();
   await run.click();
   await expect(

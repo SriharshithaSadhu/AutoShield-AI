@@ -3,21 +3,42 @@ import { Button } from "./components/ui/button";
 type Client = <T>(path: string, body?: unknown) => Promise<T>;
 type Candidate = {
   ordinal: number;
-  configuration: { n_estimators: number; num_leaves: number };
+  configuration: {
+    n_estimators: number;
+    num_leaves?: number;
+    classifier_family?: string;
+    feature_count?: number;
+  };
   evidence: {
     selection_standardized_partial_auc: number;
     model_bytes: number;
     fit_s: number;
     artifact_sha256?: string;
+    error?: string;
+    feasibility?: {
+      feasible: boolean;
+      violations: { metric: string; value: number; limit: number }[];
+    };
+    optimization_metrics?: {
+      weighted_f1: number;
+      macro_f1: number;
+      top_label_ece: number;
+      p95_latency_ms_per_row: number;
+    };
   };
 };
 type Job = {
   id: string;
   state: string;
   completed_candidates: number;
-  request: { candidate_budget: number };
+  request: { candidate_budget: number; algorithm?: string; seed?: number };
   error?: string;
   result: {
+    algorithm?: string;
+    unique_evaluations?: number;
+    proposal_calls?: number;
+    duplicate_proposals?: number;
+    stop_reason?: string;
     selected_ordinal?: number;
     selection_pareto_ordinals?: number[];
     train_rows?: number;
@@ -38,6 +59,72 @@ type Job = {
 };
 const rate = (v: number | null | undefined) =>
   v == null ? "Unavailable" : (v * 100).toFixed(3) + "%";
+function ParetoProjection({
+  candidates,
+  front,
+}: {
+  candidates: Candidate[];
+  front: number[];
+}) {
+  const points = candidates.filter(
+    (c) =>
+      Number.isFinite(c.evidence.model_bytes) &&
+      Number.isFinite(c.evidence.selection_standardized_partial_auc),
+  );
+  if (!points.length) return null;
+  const maximum = Math.max(
+    ...points.map((c) => c.evidence.model_bytes / 1024),
+    1,
+  );
+  return (
+    <figure>
+      <svg
+        viewBox="0 0 700 250"
+        role="img"
+        aria-label="Candidate quality and model size projection"
+        style={{ width: "100%", maxHeight: 300 }}
+      >
+        <line x1={60} y1={210} x2={675} y2={210} stroke="#94a3b8" />
+        <line x1={60} y1={20} x2={60} y2={210} stroke="#94a3b8" />
+        <text x={300} y={245} fill="#cbd5e1">
+          Serialized size (KiB), max {maximum.toFixed(1)}
+        </text>
+        <text x={5} y={15} fill="#cbd5e1">
+          Standardized partial AUC (0–1)
+        </text>
+        {[0, 0.5, 1].map((y) => (
+          <text key={y} x={25} y={214 - y * 185} fill="#94a3b8">
+            {y}
+          </text>
+        ))}
+        {points.map((c) => (
+          <g key={c.ordinal}>
+            <circle
+              cx={60 + (c.evidence.model_bytes / 1024 / maximum) * 600}
+              cy={210 - c.evidence.selection_standardized_partial_auc * 185}
+              r={front.includes(c.ordinal) ? 7 : 4}
+              fill={c.evidence.feasibility?.feasible ? "#2dd4bf" : "#fbbf24"}
+              stroke={front.includes(c.ordinal) ? "#fff" : "none"}
+            >
+              <title>
+                Candidate {c.ordinal + 1}: partial AUC{" "}
+                {c.evidence.selection_standardized_partial_auc.toFixed(5)},{" "}
+                {(c.evidence.model_bytes / 1024).toFixed(1)} KiB.{" "}
+                {front.includes(c.ordinal) ? "Nondominated" : "Other candidate"}
+                ; not deployment qualification.
+              </title>
+            </circle>
+          </g>
+        ))}
+      </svg>
+      <figcaption>
+        Quality/size projection. White outlines mark the persisted Pareto front;
+        amber points are infeasible or not assessed by this search. Hover for
+        actual measurements.
+      </figcaption>
+    </figure>
+  );
+}
 export default function SearchLab({
   request,
   available,
@@ -51,6 +138,17 @@ export default function SearchLab({
     candidates: Candidate[];
   } | null>(null);
   const [rows, setRows] = useState(5000);
+  const [algorithm, setAlgorithm] = useState("mopso");
+  const [budget, setBudget] = useState(8);
+  const [seed, setSeed] = useState(42);
+  const [runtime, setRuntime] = useState(120);
+  const [memory, setMemory] = useState(768);
+  const [minFeatures, setMinFeatures] = useState(4);
+  const [maxFeatures, setMaxFeatures] = useState(14);
+  const [families, setFamilies] = useState("both");
+  const [minRecall, setMinRecall] = useState(0.5);
+  const [maxFpr, setMaxFpr] = useState(0.001);
+  const [contract, setContract] = useState<unknown>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function load() {
@@ -62,6 +160,9 @@ export default function SearchLab({
   }
   useEffect(() => {
     void load();
+    void request("search-space")
+      .then(setContract)
+      .catch((e) => setError(String(e)));
     const t = setInterval(() => void load(), 2000);
     return () => clearInterval(t);
   }, []);
@@ -77,10 +178,27 @@ export default function SearchLab({
     setBusy(true);
     try {
       const j = await request<{ id: string }>("searches", {
-        candidate_budget: 2,
+        algorithm,
+        candidate_budget: algorithm === "fixed_reference_bank" ? 2 : budget,
         fit_rows: rows,
         validation_rows: 2000,
-        seed: 42,
+        seed,
+        runtime_budget_s: runtime,
+        memory_budget_mib: memory,
+        ...(algorithm === "fixed_reference_bank"
+          ? {}
+          : {
+              feature_min: minFeatures,
+              feature_max: maxFeatures,
+              classifiers:
+                families === "both" ? ["lightgbm", "extra_trees"] : [families],
+              constraints: {
+                min_recall: minRecall,
+                max_fpr: maxFpr,
+                max_model_mib: 1.5,
+                max_batch_p95_ms_per_row: 5,
+              },
+            }),
       });
       await load();
       await inspect(j.id);
@@ -102,12 +220,128 @@ export default function SearchLab({
   return (
     <>
       <section className="panel">
-        <h2>Bounded reference search</h2>
+        <h2>Bounded AutoML-MOO search</h2>
         <p>
-          Two fixed LightGBM configurations, a shared 14-feature representation,
-          and seed 42. This integrates the search lifecycle; it is not a new
-          optimizer or a full MOPSO campaign.
+          Existing feasibility-first MOPSO, matched-budget uniform random
+          search, or the fixed LightGBM reference bank. Optimizer jobs select a
+          train-ranked feature subset, classifier family and bounded
+          hyperparameters. No optimizer superiority is assumed.
         </p>
+        <div className="two-col">
+          <label>
+            Search algorithm
+            <select
+              value={algorithm}
+              onChange={(e) => setAlgorithm(e.target.value)}
+            >
+              <option value="mopso">MOPSO · original research engine</option>
+              <option value="random">
+                Uniform random · matched unique budget
+              </option>
+              <option value="fixed_reference_bank">
+                Fixed reference bank · two LightGBM configurations
+              </option>
+            </select>
+          </label>
+          <label>
+            Unique candidate budget
+            <input
+              type="number"
+              min={2}
+              max={16}
+              disabled={algorithm === "fixed_reference_bank"}
+              value={algorithm === "fixed_reference_bank" ? 2 : budget}
+              onChange={(e) => setBudget(Number(e.target.value))}
+            />
+          </label>
+          <label>
+            Seed
+            <input
+              type="number"
+              min={0}
+              max={2147483640}
+              value={seed}
+              onChange={(e) => setSeed(Number(e.target.value))}
+            />
+          </label>
+          <label>
+            Runtime budget (seconds, cooperative)
+            <input
+              type="number"
+              min={5}
+              max={300}
+              value={runtime}
+              onChange={(e) => setRuntime(Number(e.target.value))}
+            />
+          </label>
+          <label>
+            Search process RSS limit (MiB, cooperative)
+            <input
+              type="number"
+              min={256}
+              max={1024}
+              value={memory}
+              onChange={(e) => setMemory(Number(e.target.value))}
+            />
+          </label>
+        </div>
+        {algorithm !== "fixed_reference_bank" && (
+          <div className="two-col">
+            <label>
+              Classifier families
+              <select
+                value={families}
+                onChange={(e) => setFamilies(e.target.value)}
+              >
+                <option value="both">LightGBM + Extra Trees</option>
+                <option value="lightgbm">LightGBM</option>
+                <option value="extra_trees">Extra Trees</option>
+              </select>
+            </label>
+            <label>
+              Minimum selected features
+              <input
+                type="number"
+                min={1}
+                max={14}
+                value={minFeatures}
+                onChange={(e) => setMinFeatures(Number(e.target.value))}
+              />
+            </label>
+            <label>
+              Maximum selected features
+              <input
+                type="number"
+                min={1}
+                max={14}
+                value={maxFeatures}
+                onChange={(e) => setMaxFeatures(Number(e.target.value))}
+              />
+            </label>
+            <label>
+              Selection recall floor (fraction)
+              <input
+                type="number"
+                step={0.01}
+                min={0}
+                max={1}
+                value={minRecall}
+                onChange={(e) => setMinRecall(Number(e.target.value))}
+              />
+            </label>
+            <label>
+              Selection FPR cap (fraction)
+              <input
+                type="number"
+                step={0.0001}
+                min={0.000001}
+                max={0.99}
+                value={maxFpr}
+                onChange={(e) => setMaxFpr(Number(e.target.value))}
+              />
+            </label>
+          </div>
+        )}
         <p className="muted">
           Fit → chronological selection → lock winner → separate benign
           calibration → later development diagnostic. The NF diagnostic period
@@ -126,7 +360,9 @@ export default function SearchLab({
           />
         </label>
         <Button disabled={!available || busy} onClick={() => void start()}>
-          Run bounded reference job
+          {algorithm === "fixed_reference_bank"
+            ? "Run bounded reference job"
+            : "Run bounded optimizer job"}
         </Button>
         {!available && (
           <p className="muted">
@@ -135,10 +371,20 @@ export default function SearchLab({
           </p>
         )}
         <p className="muted">
-          One compute job at a time. Candidate choice uses selection partial AUC
-          at 0.1% FPR, then model size. It does not use final calibration or
-          diagnostic outcomes.
+          One compute job at a time. MOPSO preserves weighted/macro F1,
+          calibration error, batch latency, size and fit-time objectives at
+          selection threshold 0.5. Final selection is from the feasible-first
+          front using partial AUC/size ties; the reference bank uses partial
+          AUC/size only. Separate final calibration can change the operating
+          point. Neither selection nor fit consumes calibration or diagnostic
+          labels.
         </p>
+        {contract != null && (
+          <details>
+            <summary>Exact search space, units and enforcement limits</summary>
+            <pre>{JSON.stringify(contract, null, 2)}</pre>
+          </details>
+        )}
       </section>
       {error && (
         <div role="alert" className="error">
@@ -153,6 +399,7 @@ export default function SearchLab({
               <tr>
                 <th>Job</th>
                 <th>State</th>
+                <th>Algorithm / seed</th>
                 <th>Candidates</th>
                 <th>Evidence</th>
                 <th>Control</th>
@@ -163,6 +410,10 @@ export default function SearchLab({
                 <tr key={j.id}>
                   <td>{j.id.slice(0, 8)}</td>
                   <td>{j.state}</td>
+                  <td>
+                    {j.request.algorithm ?? "fixed_reference_bank"} /{" "}
+                    {j.request.seed ?? "—"}
+                  </td>
                   <td>
                     {j.completed_candidates}/{j.request.candidate_budget}
                   </td>
@@ -206,16 +457,28 @@ export default function SearchLab({
             Job {detail.job.id.slice(0, 8)} · selection quality and serialized
             model cost
           </p>
+          <p>
+            Algorithm: {detail.job.result.algorithm ?? "fixed_reference_bank"} ·
+            proposals {detail.job.result.proposal_calls ?? "—"} · duplicates{" "}
+            {detail.job.result.duplicate_proposals ?? "—"} · unique evaluations{" "}
+            {detail.job.completed_candidates}.{" "}
+            {detail.job.result.stop_reason ?? ""}
+          </p>
+          <ParetoProjection
+            candidates={detail.candidates}
+            front={detail.job.result.selection_pareto_ordinals ?? []}
+          />
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Candidate</th>
-                  <th>Trees / leaves</th>
+                  <th>Family / trees / features</th>
                   <th>Standardized partial AUC</th>
                   <th>Model size</th>
                   <th>Fit time</th>
                   <th>Local research artifact</th>
+                  <th>Constraints / objectives</th>
                   <th>Selection trade-off</th>
                 </tr>
               </thead>
@@ -229,20 +492,53 @@ export default function SearchLab({
                         : ""}
                     </td>
                     <td>
+                      {c.configuration.classifier_family ?? "lightgbm"} /{" "}
                       {c.configuration.n_estimators} /{" "}
-                      {c.configuration.num_leaves}
+                      {c.configuration.feature_count ?? 14}
                     </td>
                     <td>
-                      {c.evidence.selection_standardized_partial_auc.toFixed(5)}
+                      {c.evidence.selection_standardized_partial_auc?.toFixed(
+                        5,
+                      ) ?? "Failed"}
                     </td>
-                    <td>{(c.evidence.model_bytes / 1024).toFixed(1)} KiB</td>
-                    <td>{c.evidence.fit_s.toFixed(3)} s</td>
+                    <td>
+                      {c.evidence.model_bytes != null
+                        ? (c.evidence.model_bytes / 1024).toFixed(1) + " KiB"
+                        : "—"}
+                    </td>
+                    <td>{c.evidence.fit_s?.toFixed(3) ?? "—"} s</td>
                     <td title={c.evidence.artifact_sha256}>
                       {c.evidence.artifact_sha256
                         ? "SHA256 " +
                           c.evidence.artifact_sha256.slice(0, 12) +
                           "…"
                         : "Measurements only"}
+                    </td>
+                    <td className="candidate-objectives">
+                      {c.evidence.error ??
+                        (c.evidence.feasibility
+                          ? c.evidence.feasibility.feasible
+                            ? "Selection feasible"
+                            : c.evidence.feasibility.violations
+                                .map((v) => v.metric)
+                                .join(", ")
+                          : "Reference only")}
+                      {c.evidence.optimization_metrics && (
+                        <small>
+                          Weighted F1{" "}
+                          {rate(c.evidence.optimization_metrics.weighted_f1)} ·
+                          macro F1{" "}
+                          {rate(c.evidence.optimization_metrics.macro_f1)} · ECE{" "}
+                          {c.evidence.optimization_metrics.top_label_ece.toFixed(
+                            4,
+                          )}{" "}
+                          · batch p95/row{" "}
+                          {c.evidence.optimization_metrics.p95_latency_ms_per_row.toFixed(
+                            5,
+                          )}{" "}
+                          ms
+                        </small>
+                      )}
                     </td>
                     <td>
                       {detail.job.result.selection_pareto_ordinals?.includes(
@@ -258,7 +554,10 @@ export default function SearchLab({
           </div>
           <p className="muted">
             Standardized partial AUC is not attack recall. Nondominated
-            describes selection AUC versus size, not deployment eligibility.
+            describes the original six-objective front for optimizer jobs
+            (AUC/size for reference jobs), not deployment eligibility. The chart
+            is only a two-dimensional projection; when no feasible candidate
+            exists the displayed front remains infeasible.
           </p>
           {detail.job.error && <p role="alert">{detail.job.error}</p>}
           {detail.job.result.diagnostic && (

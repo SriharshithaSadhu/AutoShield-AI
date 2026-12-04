@@ -1,0 +1,11 @@
+{
+  "completed_at": "2026-12-04T18:43:10.213516+05:30",
+  "agent_bundle_sha256": "c9ff87b7fe2f044704d041ebdbc2e697d2ac1578b58bc187f43d6d276a5a7b9b",
+  "online_collection_verified": true,
+  "server_revocation_verified": true,
+  "agent_exit_code": 2,
+  "agent_shutdown_verified": true,
+  "fatal_delivery_error": "HTTP 401: enrollment, credential or telemetry contract rejected; inspect configuration.",
+  "revoke_to_process_exit_ms": 874.788199987961,
+  "scope": "Actual locally authorized socket agent and HTTP authentication path. Polling/revocation timing is not an intrusion-detection or alert-delivery result. Tokens and individual observations are not exported."
+}
