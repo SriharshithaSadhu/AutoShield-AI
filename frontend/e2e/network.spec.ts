@@ -66,8 +66,13 @@ test("network intelligence keeps provenance and unavailable detectors explicit",
     fullPage: true,
   });
   await page.getByRole("button", { name: "Live sensors", exact: true }).click();
-  await expect(page.getByText(socketName, { exact: true })).toBeVisible();
   await expect(
-    page.getByText("Browser reference-only network source", { exact: true }),
+    page.getByRole("heading", { name: new RegExp(socketName), level: 3 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: /Browser reference-only network source/,
+      level: 3,
+    }),
   ).toHaveCount(0);
 });
