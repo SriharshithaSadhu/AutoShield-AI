@@ -61,7 +61,11 @@ export default function LiveSensors({
         request<Sensor[]>("sensors"),
         request<Event[]>("live-observations"),
       ]);
-      setSensors(s);
+      // This page describes socket-table semantics; packet/signature sources
+      // have their own provenance-scoped view in Network intelligence.
+      setSensors(
+        s.filter((sensor) => sensor.adapter === "connection_table_v1"),
+      );
       setEvents(e);
     } catch (e) {
       setError(String(e));

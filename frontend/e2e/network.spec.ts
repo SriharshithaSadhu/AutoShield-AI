@@ -4,6 +4,27 @@ test("network intelligence keeps provenance and unavailable detectors explicit",
 }) => {
   const token = process.env.AUTOSHIELD_E2E_TOKEN;
   if (!token) throw new Error("Set local operator token");
+  const enrolled = await page.request.post("/api/network-sensors", {
+    headers: { Authorization: "Bearer " + token },
+    data: {
+      name: "Browser reference-only network source",
+      interface: "fixture0",
+      provider: "native_pcap_v1",
+      mode: "reference_fixture",
+      authorized_source: true,
+    },
+  });
+  expect(enrolled.status()).toBe(201);
+  const socketName = "Browser socket source " + Date.now();
+  const socketSource = await page.request.post("/api/sensors", {
+    headers: { Authorization: "Bearer " + token },
+    data: {
+      name: socketName,
+      interface: "loopback",
+      authorized_interface: true,
+    },
+  });
+  expect(socketSource.status()).toBe(201);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
@@ -44,4 +65,9 @@ test("network intelligence keeps provenance and unavailable detectors explicit",
     path: "test-results/network-intelligence.png",
     fullPage: true,
   });
+  await page.getByRole("button", { name: "Live sensors", exact: true }).click();
+  await expect(page.getByText(socketName, { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("Browser reference-only network source", { exact: true }),
+  ).toHaveCount(0);
 });
