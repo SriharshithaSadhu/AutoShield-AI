@@ -36,6 +36,7 @@ def test_memory_budget_stops_before_any_data(cache, tmp_path, monkeypatch):
         TOKEN,
         search_directory=cache,
         artifact_directory=tmp_path / "artifacts",
+        search_execution="inline_test",
     )
     monkeypatch.setattr(
         moo_search.psutil,
@@ -131,6 +132,7 @@ def test_real_optimizer_stage_separation_and_artifact(
         TOKEN,
         search_directory=cache,
         artifact_directory=tmp_path / "artifacts",
+        search_execution="inline_test",
     )
     original = moo_search.load_partition
     order = []
@@ -192,6 +194,7 @@ def test_optimizer_cancellation_escapes_candidate_exception_handler(
         TOKEN,
         search_directory=cache,
         artifact_directory=tmp_path / "artifacts",
+        search_execution="inline_test",
     )
     original = moo_search.checkpoint
     calls = []

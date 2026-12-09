@@ -25,7 +25,10 @@ class SensorBodyLimit:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or not (
             scope.get("path", "").startswith("/api/sensors/")
-            and scope["path"].endswith("/telemetry")
+            and (
+                scope["path"].endswith("/telemetry")
+                or scope["path"].endswith("/network-events")
+            )
         ):
             return await self.app(scope, receive, send)
         chunks = []
@@ -123,12 +126,21 @@ def install_sensor_api(app, S, authorized):
     )
     def compatibility(sid: str, version_id: str):
         with S() as s:
-            if s.get(Sensor, sid) is None:
+            sensor = s.get(Sensor, sid)
+            if sensor is None:
                 raise HTTPException(404, "Unknown sensor")
             version = s.get(RegistryVersion, version_id)
             if version is None:
                 raise HTTPException(404, "Unknown model version")
             evidence = CandidateEvidence.model_validate(version.evidence)
+            if sensor.adapter != "connection_table_v1":
+                return {
+                    "status": "incompatible",
+                    "compatible": False,
+                    "reason": "Network exporter semantic equivalence unverified; no historical inference bridge",
+                    "sensor_id": sid,
+                    "version_id": version_id,
+                }
             return {
                 **assess_sensor_model(capability(), evidence.feature_schema),
                 "version_id": version_id,
@@ -184,6 +196,9 @@ def install_sensor_api(app, S, authorized):
         with S() as s:
             result = []
             for sensor in s.scalars(select(Sensor).order_by(Sensor.created.desc())):
+                from .store import SensorSource, NetworkEvent
+
+                spec = s.get(SensorSource, sensor.id)
                 d = asdict(sensor)
                 d.pop("token_sha256", None)
                 age = (
@@ -200,8 +215,11 @@ def install_sensor_api(app, S, authorized):
                     heartbeat_age_s=age,
                     observation_count=s.scalar(
                         select(func.count())
-                        .select_from(SensorEvent)
-                        .where(SensorEvent.sensor_id == sensor.id)
+                        .select_from(NetworkEvent if spec else SensorEvent)
+                        .where(
+                            (NetworkEvent.sensor_id if spec else SensorEvent.sensor_id)
+                            == sensor.id
+                        )
                     ),
                     operational_state=(
                         "credential_disabled"
@@ -218,6 +236,20 @@ def install_sensor_api(app, S, authorized):
                     ),
                     contract=capability(),
                 )
+                if spec:
+                    d["source_mode"] = spec.mode
+                    d["contract"] = {
+                        "provider": spec.provider,
+                        "fields": [
+                            "versioned network observations; see Network intelligence"
+                        ],
+                        "model_compatibility": {
+                            "historical_ml": {
+                                "status": "blocked",
+                                "reason": "Exporter semantic equivalence unverified; see feature compatibility matrix",
+                            }
+                        },
+                    }
                 result.append(d)
             return result
 
@@ -241,6 +273,7 @@ def install_sensor_api(app, S, authorized):
             if (
                 not sensor
                 or not sensor.enabled
+                or sensor.adapter != "connection_table_v1"
                 or not secrets.compare_digest(digest, sensor.token_sha256)
             ):
                 raise HTTPException(401, "Sensor authentication required")
@@ -279,11 +312,17 @@ def install_sensor_api(app, S, authorized):
                             )
                         )
                         s.flush()
+                        from .network_api import mirror_socket
+
+                        mirror_socket(s, sensor, event.model_dump(mode="json"))
                     accepted += 1
                 except IntegrityError:
                     duplicates += 1
             # Fixed prototype retention: newest 50,000 events across sensors.
             count = s.scalar(select(func.count()).select_from(SensorEvent))
+            from .network_api import enforce_retention
+
+            enforce_retention(s)
             pruned = max(0, count - EVENT_RETENTION)
             if pruned:
                 from sqlalchemy import delete
@@ -295,7 +334,9 @@ def install_sensor_api(app, S, authorized):
             "duplicates": duplicates,
             "mode": "live_telemetry_only",
             "processing_ms": (time.perf_counter() - started) * 1000,
-            "detection_performed": False,
+            "detection_performed": True,
+            "ml_inference_performed": False,
+            "detection_scope": "Experimental causal fanout heuristic; no qualified ML inference or attack verification",
             "retention_pruned": pruned,
         }
 

@@ -16,3 +16,8 @@ Estimates below are planning sizes, not completion promises. Existing historical
 | Optional | Rich correlation, asset inventory and explanation views | Validated sensors and reliable evidence; later | User-useful investigation with measured cost and no invented attack explanations |
 
 Already implemented: authenticated enrollment/ingestion, 64-event/128-KiB request bounds, bounded agent queues/state, explicit compatibility rejection, globally bounded 50,000-event retention, profile-specific model lifecycle and bounded MOPSO/random/reference jobs. These do not replace the remaining production and scientific gates.
+
+
+## December 9 network milestone update
+
+Packet/flow reference extraction, a TShark provider, EVE-schema ingestion, a causal fanout heuristic, passive assets, evidence-linked incidents and a source-scoped console are implemented. Training now runs in an owned process tree with sampled budgets and cancellation. This replaces the earlier not-started status for those engineering foundations; live capture, historical exporter parity, real Suricata operation, durable offline buffering, sustained-load reliability and actual Pi testing remain open. See [the measured checkpoint](MILESTONE_2026-12-09.md).

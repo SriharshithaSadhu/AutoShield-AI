@@ -53,6 +53,7 @@ def app(tmp_path, cache):
         TOKEN,
         search_directory=cache,
         artifact_directory=tmp_path / "artifacts",
+        search_execution="inline_test",
     )
 
 

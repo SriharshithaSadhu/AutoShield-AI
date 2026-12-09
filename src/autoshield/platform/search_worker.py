@@ -1,0 +1,32 @@
+"""Private child-process entrypoint; no HTTP interface or operator credentials."""
+
+import os, sys
+from pathlib import Path
+from .store import connect, SearchJob
+
+
+def main():
+    jid = sys.argv[1]
+    engine, S = connect(os.environ["AUTOSHIELD_WORKER_DATABASE"])
+    try:
+        with S() as s:
+            job = s.get(SearchJob, jid)
+            if job is None or job.state != "queued":
+                return
+            algorithm = job.request.get("algorithm", "fixed_reference_bank")
+        if algorithm == "fixed_reference_bank":
+            from .search import run_search as run
+        else:
+            from .moo_search import run_moo_search as run
+        run(
+            jid,
+            S,
+            Path(os.environ["AUTOSHIELD_WORKER_DATA"]),
+            Path(os.environ["AUTOSHIELD_WORKER_ARTIFACTS"]),
+        )
+    finally:
+        engine.dispose()
+
+
+if __name__ == "__main__":
+    main()

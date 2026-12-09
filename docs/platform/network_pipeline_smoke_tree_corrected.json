@@ -1,0 +1,156 @@
+{
+  "checked_at": "2026-12-04T13:52:08.284965+00:00",
+  "fixture_agent": {
+    "provider": "native_pcap_v1",
+    "mode": "reference_fixture",
+    "observed_events": 12,
+    "queue_dropped": 0,
+    "delivery_errors": 0,
+    "collection_errors": 0,
+    "accepted": 12,
+    "duplicates": 0,
+    "flow_counters": {
+      "packets": 10,
+      "unsupported": 1,
+      "late_packets": 0,
+      "out_of_order": 0,
+      "duplicates": 0,
+      "capacity_evictions": 0,
+      "exports": 2
+    },
+    "remaining_events": 0,
+    "collector_shutdown_complete": true,
+    "queue_wait_p95_ms": 171.53670000407146,
+    "serialization_p95_ms": 0.11874999618157744,
+    "http_roundtrip_p95_ms": 67.3036499938462,
+    "server_processing_p95_ms": 59.72284001472872,
+    "detection_and_asset_p95_ms": 17.972190014552325,
+    "timing_scope": "Bounded last-256 samples; HTTP includes server work. No browser/WebSocket delivery measurement or pure transport isolation.",
+    "fatal_delivery_error": null,
+    "last_error": null,
+    "wall_s": 0.23253820001264103,
+    "rss_bytes": 38662144,
+    "scope": "Header metadata and first-observed-direction flow segments. Offline/reference input is not live capture; no ML or verified attack labels."
+  },
+  "reference_summary": {
+    "mode": "reference_fixture",
+    "retained_observation_counts": {
+      "active_flow": 2,
+      "packet_metadata": 10
+    },
+    "protocol_observation_counts": {
+      "TCP": 9,
+      "UDP": 3
+    },
+    "receipts_per_second_last_60s": 0.2,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 4,
+    "detections_retained": 0,
+    "incidents_retained": 0,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "live_summary": {
+    "mode": "live",
+    "retained_observation_counts": {
+      "host_socket": 691
+    },
+    "protocol_observation_counts": {
+      "TCP": 683,
+      "UDP": 8
+    },
+    "receipts_per_second_last_60s": 11.516666666666667,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 4,
+    "detections_retained": 0,
+    "incidents_retained": 0,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "concurrency": [
+    {
+      "condition": "baseline",
+      "agent": {
+        "sensor_id": "78ad70a2-d251-4def-a12e-e8857ad55f35",
+        "adapter": "connection_table_v1",
+        "accepted_events": 327,
+        "collecting": false,
+        "polls": 22,
+        "observed_events": 328,
+        "current_sockets": 305,
+        "collection_errors": 0,
+        "state_evictions": 0,
+        "last_error": null,
+        "rss_bytes": 39792640,
+        "process_cpu_s": 0.875,
+        "packet_drops": null,
+        "poll_p95_ms": 124.01460000546649,
+        "model_version": null,
+        "mode": "telemetry_only",
+        "queue_dropped": 1,
+        "delivery_errors": 0,
+        "remaining_events": 0,
+        "collector_shutdown_complete": true,
+        "fatal_delivery_error": null,
+        "http_roundtrip_p95_ms": 897.0059799961743,
+        "wall_s": 12.376602900010766,
+        "scope": "Actual OS socket-table polling and authenticated HTTP ingestion. Not packet capture, complete flow observation, IDS accuracy, collection-to-alert latency or Pi evidence."
+      },
+      "api_summary_rtt_p95_ms": 94.9751999869477,
+      "observed_to_receipt_p95_ms": 6227.9207,
+      "delivered_socket_observations": 200,
+      "job_states_during_collection": [],
+      "search_execution": null
+    },
+    {
+      "condition": "isolated_training",
+      "agent": {
+        "sensor_id": "e9b3cb4e-904a-431e-bc18-34452195f0fe",
+        "adapter": "connection_table_v1",
+        "accepted_events": 364,
+        "collecting": false,
+        "polls": 23,
+        "observed_events": 422,
+        "current_sockets": 346,
+        "collection_errors": 0,
+        "state_evictions": 0,
+        "last_error": null,
+        "rss_bytes": 40452096,
+        "process_cpu_s": 1.375,
+        "packet_drops": null,
+        "poll_p95_ms": 22.64760000980459,
+        "model_version": null,
+        "mode": "telemetry_only",
+        "queue_dropped": 58,
+        "delivery_errors": 0,
+        "remaining_events": 0,
+        "collector_shutdown_complete": true,
+        "fatal_delivery_error": null,
+        "http_roundtrip_p95_ms": 426.3131999905454,
+        "wall_s": 12.142585699999472,
+        "scope": "Actual OS socket-table polling and authenticated HTTP ingestion. Not packet capture, complete flow observation, IDS accuracy, collection-to-alert latency or Pi evidence."
+      },
+      "api_summary_rtt_p95_ms": 34.80880000279285,
+      "observed_to_receipt_p95_ms": 5375.5412,
+      "delivered_socket_observations": 200,
+      "job_states_during_collection": [
+        "completed",
+        "queued",
+        "running"
+      ],
+      "search_execution": {
+        "mode": "isolated_process",
+        "worker_pid": 4472,
+        "api_pid": 5504,
+        "return_code": 0,
+        "wall_s": 5.570886600005906,
+        "sampled_peak_rss_bytes": 154300416,
+        "sampled_cpu_s": 2.515625,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      }
+    }
+  ],
+  "scope": "Constructed packet fixture over actual loopback HTTP, plus actual benign host sockets. One sequential pair; not causal performance evidence, live packet capture, IDS accuracy or Pi evidence. Latency includes polling; browser/WebSocket and pure transport/persistence isolation unmeasured."
+}

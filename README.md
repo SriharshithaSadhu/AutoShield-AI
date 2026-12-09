@@ -6,7 +6,9 @@ A local **React/TypeScript + FastAPI** console connects historical replay to nat
 
 [Run the application](docs/platform/QUICKSTART.md) · [Architecture and capability boundaries](docs/platform/ARCHITECTURE.md) · [Research/literature decision](docs/platform/RESEARCH_DECISION.md) · [Unified roadmap](docs/platform/ROADMAP.md)
 
-[Latest implementation and measured results](docs/platform/MILESTONE_2026-12-03.md)
+[Latest network intelligence implementation and measured results](docs/platform/MILESTONE_2026-12-09.md) · [Capture setup and compatibility boundaries](docs/platform/NETWORK_INTELLIGENCE.md)
+
+The network milestone adds versioned packet/flow ingestion, bounded bidirectional aggregation, a transparent fanout heuristic, a documented-schema Suricata alert adapter, passive assets and evidence-linked incidents. The console separates live observations from offline PCAP and reference fixtures. AutoML training runs in an isolated, monitored process tree. **Live packet capture awaits TShark/Npcap installation; no historical model is qualified for this new exporter.** Reference packet checks and benign socket concurrency measurements are engineering evidence, not attack-detection accuracy.
 
 Three distinct modes now share the platform: **Live** host socket-state telemetry with an authenticated lightweight agent; **Replay** historical model inference; and **Research** real bounded MOPSO/random/reference searches with feature, classifier and hyperparameter selection. Live telemetry is not packet capture or qualified intrusion detection. The live adapter explicitly cannot supply the historical detectors' required flow features.
 

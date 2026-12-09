@@ -51,6 +51,90 @@ class SensorEvent(Base):
     data: Mapped[dict] = mapped_column(JSON)
 
 
+class SensorSource(Base):
+    __tablename__ = "sensor_sources"
+    sensor_id: Mapped[str] = mapped_column(ForeignKey("sensors.id"), primary_key=True)
+    mode: Mapped[str] = mapped_column(String(30))
+    provider: Mapped[str] = mapped_column(String(50))
+
+
+class NetworkEvent(Base):
+    __tablename__ = "network_events"
+    from sqlalchemy import UniqueConstraint, Index
+
+    __table_args__ = (
+        UniqueConstraint("sensor_id", "observation_id"),
+        Index("network_scope_time", "sensor_id", "mode", "telemetry_type", "event_ns"),
+    )
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    sensor_id: Mapped[str] = mapped_column(ForeignKey("sensors.id"))
+    observation_id: Mapped[str] = mapped_column(String(36))
+    interface: Mapped[str] = mapped_column(String(120))
+    mode: Mapped[str] = mapped_column(String(30))
+    telemetry_type: Mapped[str] = mapped_column(String(30))
+    event_ns: Mapped[int] = mapped_column(BigInteger)
+    received_at: Mapped[str] = mapped_column(String(40), default=now)
+    source: Mapped[str | None] = mapped_column(String(45), nullable=True)
+    destination: Mapped[str | None] = mapped_column(String(45), nullable=True)
+    protocol: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    destination_port: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    behavior_candidate: Mapped[bool] = mapped_column(Boolean, default=False)
+    data: Mapped[dict] = mapped_column(JSON)
+
+
+class Detection(Base):
+    __tablename__ = "security_detections"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    sensor_id: Mapped[str] = mapped_column(ForeignKey("sensors.id"), index=True)
+    interface: Mapped[str] = mapped_column(String(120))
+    mode: Mapped[str] = mapped_column(String(30))
+    provider: Mapped[str] = mapped_column(String(80))
+    source_kind: Mapped[str] = mapped_column(String(30))
+    category: Mapped[str] = mapped_column(String(120))
+    source: Mapped[str] = mapped_column(String(45))
+    first_ns: Mapped[int] = mapped_column(BigInteger)
+    last_ns: Mapped[int] = mapped_column(BigInteger)
+    evidence: Mapped[dict] = mapped_column(JSON)
+
+
+class Incident(Base):
+    __tablename__ = "security_incidents"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    sensor_id: Mapped[str] = mapped_column(ForeignKey("sensors.id"))
+    mode: Mapped[str] = mapped_column(String(30))
+    category: Mapped[str] = mapped_column(String(120))
+    source: Mapped[str] = mapped_column(String(45))
+    first_ns: Mapped[int] = mapped_column(BigInteger)
+    last_ns: Mapped[int] = mapped_column(BigInteger)
+    detection_ids: Mapped[list] = mapped_column(JSON, default=list)
+    review: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class ObservedAsset(Base):
+    __tablename__ = "observed_assets"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    sensor_id: Mapped[str] = mapped_column(ForeignKey("sensors.id"))
+    interface: Mapped[str] = mapped_column(String(120))
+    mode: Mapped[str] = mapped_column(String(30))
+    address: Mapped[str] = mapped_column(String(45))
+    first_ns: Mapped[int] = mapped_column(BigInteger)
+    last_ns: Mapped[int] = mapped_column(BigInteger)
+    count: Mapped[int] = mapped_column(Integer, default=0)
+    evidence: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class Relationship(Base):
+    __tablename__ = "observed_relationships"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    sensor_id: Mapped[str] = mapped_column(ForeignKey("sensors.id"))
+    mode: Mapped[str] = mapped_column(String(30))
+    source: Mapped[str] = mapped_column(String(45))
+    destination: Mapped[str] = mapped_column(String(45))
+    last_ns: Mapped[int] = mapped_column(BigInteger)
+    count: Mapped[int] = mapped_column(Integer, default=0)
+    evidence: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
 class Run(Base):
     __tablename__ = "runs"
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
@@ -109,6 +193,15 @@ class SearchJob(Base):
     completed_candidates: Mapped[int] = mapped_column(Integer, default=0)
     result: Mapped[dict] = mapped_column(JSON, default=dict)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class SearchWorker(Base):
+    __tablename__ = "search_workers"
+    job_id: Mapped[str] = mapped_column(ForeignKey("search_jobs.id"), primary_key=True)
+    pid: Mapped[int] = mapped_column(Integer)
+    create_time: Mapped[float] = mapped_column(Float)
+    host: Mapped[str] = mapped_column(String(255))
+    state: Mapped[str] = mapped_column(String(30))
 
 
 class SearchCandidate(Base):

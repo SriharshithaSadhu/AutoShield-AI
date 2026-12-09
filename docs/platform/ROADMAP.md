@@ -20,7 +20,11 @@ Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> 
 | Statistical reliability module | Not started | Selection-aware assumptions and repeated/dependent data must be addressed |
 | Live host socket telemetry / agent | Tested on Windows | Actual controlled loopback observation -> authenticated HTTP -> SQL -> live UI; bounded queues/state/body/retention, health, retry and revocation; minimal psutil-only zipapp tested |
 | Sensor/model compatibility | Tested | Actual model schema checked against available fields and observation semantics; all current live combinations rejected; structural match never implies verification |
-| Packet / Zeek / flow-equivalent extraction | Not started | Missing installed capture tools and authorized reference lab; exact bytes, direction, timeout and availability comparisons required |
+| Packet metadata / bounded flow aggregation | Reference tested and integrated | Classic-PCAP fixtures, bidirectional TCP/IPv6 UDP, timeouts/truncation/state bounds; TShark provider implemented but actual capture blocked by missing TShark/Npcap. Historical exporter equivalence unverified |
+| Behavioral and signature providers | Fixture tested and integrated | Causal fanout rule with benign controls; documented EVE-schema ingestion, not live Suricata execution or verified attack labels |
+| Passive assets / incident evidence | Tested | Scoped endpoints/relationships, deduplication and supporting evidence API; no inferred OS/ownership or calibrated risk |
+| Network intelligence console | Browser tested | Source-mode separation, feature compatibility and unavailable detectors visible; no live ML qualification |
+| Isolated AutoML worker | Tested on Windows | Child process-tree RSS/CPU watchdog, cancellation, identity-checked cleanup; sampled budgets, not an OS memory sandbox. Concurrent socket benchmark saved with failures and improvement |
 | Health/drift module integration | Not started | Separate drift signals from verified performance; no confidence-as-accuracy |
 | Active-learning queue policy | Not started | Uniform/balanced equal-budget controls before stronger sampling claims |
 | Autonomous adaptation | Not started | Controlled registry rollback implemented; automated retraining/switch decisions and fair adaptation comparisons remain separate pending work |
@@ -31,7 +35,7 @@ Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> 
 
 ## Next milestones
 
-1. Verify one authorized packet/flow exporter against independent packet references; do not feed socket snapshots into historical flow detectors. Establish trusted central TLS before remote enrollment.
+1. Install/authorize TShark and capture on a controlled interface, then verify actual extraction against the existing packet references. Historical feature equivalence remains a separate gate. Establish trusted central TLS before remote enrollment.
 2. Preserve the tested CSE/NF dual-scenario lifecycle slice. CSE historical desktop resource evidence is available; genuinely independent validation and live collector measurements remain missing. The reference search detected only 10/1,176 attacks and remains rejected.
 3. Execute the prepared discovery/agent/runtime checks on the actual Pi when available, then address durable worker/spool, key rotation and operational safeguards in [the prioritized backlog](PRODUCT_BACKLOG.md).
 4. Keep live activation blocked until qualification evidence supports it. Evaluate adaptation against simpler fixed/scorer-only pipelines and keep detection quality separate from application correctness.

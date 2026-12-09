@@ -53,13 +53,16 @@ def run_agent(
     pending = []
     sent = 0
     delivery = deque(maxlen=256)
+    waits = deque(maxlen=256)
+    serialization = deque(maxlen=256)
+    server_processing = deque(maxlen=256)
     started = time.perf_counter()
 
     def collect():
         while not stop.is_set():
             for event in collector.poll():
                 try:
-                    buffer.put_nowait(event)
+                    buffer.put_nowait((event, time.perf_counter()))
                 except queue.Full:
                     counters["queue_dropped"] += 1
             stop.wait(poll_interval)
@@ -71,7 +74,9 @@ def run_agent(
         nonlocal sent, pending
         while len(pending) < 64:
             try:
-                pending.append(buffer.get_nowait())
+                event, queued_at = buffer.get_nowait()
+                waits.append((time.perf_counter() - queued_at) * 1000)
+                pending.append(event)
             except queue.Empty:
                 break
         health = {
@@ -79,7 +84,9 @@ def run_agent(
             **counters,
             "queue_depth": buffer.qsize() + len(pending),
         }
+        tick = time.perf_counter()
         body = json.dumps({"health": health, "events": pending}).encode()
+        serialization.append((time.perf_counter() - tick) * 1000)
         request = urllib.request.Request(
             server + "/api/sensors/" + sensor_id + "/telemetry",
             data=body,
@@ -90,6 +97,8 @@ def run_agent(
         with urllib.request.urlopen(request, timeout=5) as response:
             ack = json.load(response)
         delivery.append((time.perf_counter() - tick) * 1000)
+        if isinstance(ack.get("processing_ms"), (int, float)):
+            server_processing.append(ack["processing_ms"])
         sent += ack["accepted"]
         pending = []
 
@@ -105,7 +114,9 @@ def run_agent(
                     break
             except (OSError, ValueError):
                 counters["delivery_errors"] += 1
-            stop.wait(1 if not counters["delivery_errors"] else 2)
+            # Drain queued batches promptly; a fixed one-second sleep after
+            # every 64 events caps service rate and amplifies burst backlog.
+            stop.wait(2 if pending else 0.02 if not buffer.empty() else 0.25)
     except KeyboardInterrupt:
         pass
     finally:
@@ -131,6 +142,14 @@ def run_agent(
     hi = min(lo + 1, len(ordered) - 1)
     p95 = ordered[lo] + (ordered[hi] - ordered[lo]) * (rank - lo) if ordered else None
 
+    def percentile(values):
+        a = sorted(values)
+        if not a:
+            return None
+        k = (len(a) - 1) * 0.95
+        i = int(k)
+        return a[i] + (a[min(i + 1, len(a) - 1)] - a[i]) * (k - i)
+
     return dict(
         sensor_id=sensor_id,
         adapter="connection_table_v1",
@@ -141,6 +160,9 @@ def run_agent(
         collector_shutdown_complete=not worker.is_alive(),
         fatal_delivery_error=fatal,
         http_roundtrip_p95_ms=p95,
+        queue_wait_p95_ms=percentile(waits),
+        serialization_p95_ms=percentile(serialization),
+        server_processing_p95_ms=percentile(server_processing),
         wall_s=time.perf_counter() - started,
         scope="Actual OS socket-table polling and authenticated HTTP ingestion. Not packet capture, complete flow observation, IDS accuracy, collection-to-alert latency or Pi evidence.",
     )

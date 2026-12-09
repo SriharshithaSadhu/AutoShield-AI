@@ -75,7 +75,10 @@ def create_app(
     artifact_directory=None,
     cse_directory=None,
     max_replay_rows=10000,
+    search_execution="process",
 ):
+    if search_execution not in ("process", "inline_test"):
+        raise ValueError("Invalid search execution mode")
     secret = token or os.getenv("AUTOSHIELD_API_TOKEN", "")
     if len(secret) < 16:
         raise RuntimeError(
@@ -148,6 +151,9 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app):
+        from .search_supervisor import cleanup_workers
+
+        cleanup_workers(S)
         # In-memory jobs are not durable across restart; preserve partial rows
         # and mark interrupted runs explicitly instead of claiming completion.
         with S.begin() as s:
@@ -182,6 +188,9 @@ def create_app(
     from .sensor_api import install_sensor_api
 
     install_sensor_api(app, S, authorized)
+    from .network_api import install_network_api
+
+    install_network_api(app, S, authorized)
 
     def overview():
         with S() as s:
@@ -436,11 +445,32 @@ def create_app(
 
         def work():
             try:
-                if body.algorithm == "fixed_reference_bank":
+                if search_execution == "process":
+                    from .search_supervisor import run_isolated
+
+                    run_isolated(jid, S, url, search_path, artifact_path)
+                elif body.algorithm == "fixed_reference_bank":
                     run_search(jid, S, search_path, artifact_path)
                 else:
                     run_moo_search(jid, S, search_path, artifact_path)
                 refresh_registry()
+            except Exception as exc:
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    "Search worker supervision failed"
+                )
+                with S.begin() as s:
+                    job = s.get(SearchJob, jid)
+                    if job.state in ("queued", "running", "cancel_requested"):
+                        job.state = "failed"
+                        job.error = "Worker supervision failed: " + type(exc).__name__
+                    s.add(
+                        Audit(
+                            kind="search_worker_failed",
+                            detail={"job_id": jid, "error_type": type(exc).__name__},
+                        )
+                    )
             finally:
                 lock.release()
 

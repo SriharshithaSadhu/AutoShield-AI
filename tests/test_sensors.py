@@ -62,7 +62,8 @@ def test_sensor_auth_dedup_limits_disable_and_restart(tmp_path):
         assert (
             r.status_code == 200
             and r.json()["accepted"] == 1
-            and not r.json()["detection_performed"]
+            and r.json()["detection_performed"]
+            and not r.json()["ml_inference_performed"]
         )
         assert (
             c.post(
@@ -247,4 +248,8 @@ def test_agent_bundle_build_is_repeatable_and_cli_loads_without_models(tmp_path)
         capture_output=True,
         check=True,
         timeout=10,
+    )
+    subprocess.run(
+        [sys.executable, str(tmp_path / "one.pyz"), "packet", "--help"],
+        capture_output=True, check=True, timeout=10,
     )

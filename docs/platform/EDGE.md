@@ -10,7 +10,7 @@ On the central development machine:
 python tools/build_sensor_agent.py --output platform_state/autoshield-agent.pyz
 ```
 
-This creates a small zipapp and a versioned SHA256 manifest from `sensors.py` and `sensor_agent.py`. It includes no weights, credentials, NumPy, scikit-learn or LightGBM. Copy the two files through a trusted manual channel. Compare the received SHA256 with the trusted manifest (`Get-FileHash -Algorithm SHA256` on Windows or `sha256sum` on Linux). A checksum verifies bytes, not publisher identity; signed releases remain pending.
+This creates a small zipapp and a versioned SHA256 manifest from the socket and packet/flow telemetry modules. It includes no weights, credentials, Pydantic, NumPy, scikit-learn or LightGBM. Copy the two files through a trusted manual channel. Compare the received SHA256 with the trusted manifest (`Get-FileHash -Algorithm SHA256` on Windows or `sha256sum` on Linux). A checksum verifies bytes, not publisher identity; signed releases remain pending.
 
 On the actual edge device, use a supported Python 3.10/3.11 virtual environment and install only psutil:
 
@@ -36,3 +36,6 @@ python tools/edge_runtime_smoke.py --model flow --output platform_state/device-r
 Discovery reports device-tree model when present, CPU/architecture, RAM, OS/Python, storage, interfaces, package versions, CPU/RSS and available thermal/throttling information. Runtime smoke requires the full project's model dependencies and bundled hash-verified weights, not just the telemetry zipapp. It uses explicitly fabricated engineering benchmark records and reports native runtime/physical14 transformation costs; it is not a representative traffic benchmark, detection result or live compatibility certificate. A Linux build may need manually installed compiler/runtime dependencies; record failures rather than silently changing system Python or assuming an ARM wheel exists.
 
 For real Pi evaluation, repeat actual authorized telemetry observation, inspect permission/visibility losses, measure polling, queueing, HTTP delivery, resource use, temperature/throttling and restart behavior. Only after exporter compatibility is independently verified should central or edge ML inference be considered. Edge inference and secure model distribution are architectural targets, not completed live capabilities.
+
+
+The v2 bundle preserves the socket command and adds `python autoshield-agent.pyz packet --help`. Live packets require separately installed TShark and capture permissions. See [network setup](NETWORK_INTELLIGENCE.md). No ARM or physical Pi execution has been measured.

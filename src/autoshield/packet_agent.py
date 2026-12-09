@@ -1,0 +1,293 @@
+"""Payload-minimized packet/flow agent. Live capture needs explicit permission.
+
+Native offline PCAP and TShark live metadata feed the same bounded FlowEngine.
+No historical ML inference, packet payload retention or remote commands.
+"""
+
+from pathlib import Path
+from collections import deque
+import argparse, hashlib, json, os, queue, threading, time, urllib.request, urllib.error, uuid
+import psutil
+from .sensor_agent import validate_server
+from .network.packets import read_pcap
+from .network.providers import TsharkPacketProvider
+from .network.flows import FlowEngine
+from .network.normalize import wrap_packet, wrap_flow
+
+
+def percentile(values):
+    ordered = sorted(values)
+    if not ordered:
+        return None
+    rank = (len(ordered) - 1) * 0.95
+    lo = int(rank)
+    hi = min(lo + 1, len(ordered) - 1)
+    return ordered[lo] + (ordered[hi] - ordered[lo]) * (rank - lo)
+
+
+def run(
+    server,
+    sensor_id,
+    token,
+    interface,
+    pcap=None,
+    mode="live",
+    seconds=None,
+    authorized=False,
+    max_packets=10000,
+):
+    server = validate_server(server)
+    uuid.UUID(sensor_id)
+    if len(token) < 32:
+        raise ValueError("A private per-sensor token is required")
+    if (
+        not 1 <= max_packets <= 1000000
+        or seconds is not None
+        and not 1 <= seconds <= 86400
+    ):
+        raise ValueError("Invalid capture duration/packet limit")
+    if pcap is not None and mode == "live" or pcap is None and mode != "live":
+        raise ValueError("Offline PCAP and live provenance cannot be interchanged")
+    if pcap:
+        pcap = Path(pcap)
+        if pcap.stat().st_size > 128 * 1024**2:
+            raise ValueError("Offline file exceeds 128 MiB integration budget")
+        h = hashlib.sha256()
+        with pcap.open("rb") as f:
+            for b in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(b)
+        source = "pcap-sha256:" + h.hexdigest()
+        provider = None
+    else:
+        provider = TsharkPacketProvider(interface, authorized)
+        provider.start()
+        source = provider.session
+    buffer = queue.Queue(256)
+    stop = threading.Event()
+    done = threading.Event()
+    flow = FlowEngine()
+    process = psutil.Process()
+    counters = {
+        "observed_events": 0,
+        "queue_dropped": 0,
+        "delivery_errors": 0,
+        "collection_errors": 0,
+    }
+    last_error = None
+    waits = deque(maxlen=256)
+    serial = deque(maxlen=256)
+    http = deque(maxlen=256)
+    server_times = deque(maxlen=256)
+    detection_times = deque(maxlen=256)
+    pending = []
+    accepted = duplicates = 0
+    fatal = None
+    started = time.perf_counter()
+
+    def put(event):
+        counters["observed_events"] += 1
+        if pcap:
+            while not stop.is_set():
+                try:
+                    buffer.put((event, time.perf_counter()), timeout=0.1)
+                    return
+                except queue.Full:
+                    continue
+        else:
+            try:
+                buffer.put_nowait((event, time.perf_counter()))
+            except queue.Full:
+                counters["queue_dropped"] += 1
+
+    def packet(p):
+        put(
+            wrap_packet(
+                p,
+                interface,
+                source,
+                mode,
+                "native_pcap_v1" if pcap else "tshark_fields_v1",
+            )
+        )
+        for exported in flow.observe(p):
+            put(wrap_flow(exported, interface, source, mode))
+
+    def produce():
+        nonlocal last_error
+        try:
+            if pcap:
+                for p in read_pcap(pcap, source, max_packets):
+                    if stop.is_set():
+                        break
+                    packet(p)
+            else:
+                count = 0
+                while not stop.is_set() and (
+                    seconds is None or time.perf_counter() - started < seconds
+                ):
+                    batch = provider.poll()
+                    for p, _ in batch:
+                        if count >= max_packets:
+                            break
+                        packet(p)
+                        count += 1
+                    for exported in flow.advance(time.time_ns()):
+                        put(wrap_flow(exported, interface, source, mode))
+                    if count >= max_packets:
+                        break
+                    if not provider.health()["running"] and not batch:
+                        if provider.health()["process_exit_code"]:
+                            raise RuntimeError(
+                                "Capture process exited; check permissions and local TShark installation"
+                            )
+                        break
+                    stop.wait(0.05)
+        except (ValueError, OSError, RuntimeError) as exc:
+            counters["collection_errors"] += 1
+            last_error = str(exc)[:200]
+        finally:
+            for exported in flow.finish():
+                put(wrap_flow(exported, interface, source, mode))
+            done.set()
+
+    worker = threading.Thread(target=produce, daemon=True)
+    worker.start()
+
+    def send():
+        nonlocal accepted, duplicates, pending
+        while len(pending) < 32:
+            try:
+                event, queued = buffer.get_nowait()
+                waits.append((time.perf_counter() - queued) * 1000)
+                pending.append(event)
+            except queue.Empty:
+                break
+        health = {
+            **counters,
+            "collecting": not done.is_set(),
+            "queue_depth": buffer.qsize() + len(pending),
+            "rss_bytes": process.memory_info().rss,
+            "process_cpu_s": sum(process.cpu_times()[:2]),
+            "mode": "network_metadata_only",
+            "kernel_packet_drops": None,
+            "collector_counters": (
+                provider.health()
+                if provider
+                else {"pcap_packets": flow.counters["packets"]}
+            ),
+            "flow_counters": dict(flow.counters),
+            "queue_wait_p95_ms": percentile(waits),
+            "serialization_p95_ms": percentile(serial),
+            "http_roundtrip_p95_ms": percentile(http),
+            "capture_finished": done.is_set(),
+            "last_error": last_error,
+        }
+        health["collector_counters"] = {
+            k: v for k, v in health["collector_counters"].items() if type(v) is int
+        }
+        tick = time.perf_counter()
+        body = json.dumps({"health": health, "events": pending}).encode()
+        serial.append((time.perf_counter() - tick) * 1000)
+        request = urllib.request.Request(
+            server + "/api/sensors/" + sensor_id + "/network-events",
+            data=body,
+            headers={"Content-Type": "application/json", "X-Sensor-Token": token},
+            method="POST",
+        )
+        tick = time.perf_counter()
+        with urllib.request.urlopen(request, timeout=5) as response:
+            ack = json.load(response)
+        http.append((time.perf_counter() - tick) * 1000)
+        if isinstance(ack.get("server_processing_ms"), (float, int)):
+            server_times.append(ack["server_processing_ms"])
+        if isinstance(ack.get("detection_and_asset_ms"), (float, int)):
+            detection_times.append(ack["detection_and_asset_ms"])
+        accepted += ack["accepted"]
+        duplicates += ack["duplicates"]
+        pending = []
+
+    try:
+        while True:
+            try:
+                send()
+            except urllib.error.HTTPError as exc:
+                counters["delivery_errors"] += 1
+                if exc.code in (401, 403, 404, 413, 422):
+                    fatal = f"HTTP {exc.code}: credential or network observation contract rejected"
+                    break
+            except (OSError, ValueError):
+                counters["delivery_errors"] += 1
+            if done.is_set() and buffer.empty() and not pending:
+                break
+            if seconds is not None and time.perf_counter() - started > seconds + 10:
+                break
+            stop.wait(0.1 if pcap else 0.25)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        stop.set()
+        if provider:
+            provider.stop()
+        worker.join(timeout=3)
+        if not fatal:
+            try:
+                send()
+            except (OSError, ValueError):
+                counters["delivery_errors"] += 1
+    return {
+        "provider": "native_pcap_v1" if pcap else "tshark_fields_v1",
+        "mode": mode,
+        **counters,
+        "accepted": accepted,
+        "duplicates": duplicates,
+        "flow_counters": flow.counters,
+        "remaining_events": buffer.qsize() + len(pending),
+        "collector_shutdown_complete": not worker.is_alive(),
+        "queue_wait_p95_ms": percentile(waits),
+        "serialization_p95_ms": percentile(serial),
+        "http_roundtrip_p95_ms": percentile(http),
+        "server_processing_p95_ms": percentile(server_times),
+        "detection_and_asset_p95_ms": percentile(detection_times),
+        "timing_scope": "Bounded last-256 samples; HTTP includes server work. No browser/WebSocket delivery measurement or pure transport isolation.",
+        "fatal_delivery_error": fatal,
+        "last_error": last_error,
+        "wall_s": time.perf_counter() - started,
+        "rss_bytes": process.memory_info().rss,
+        "scope": "Header metadata and first-observed-direction flow segments. Offline/reference input is not live capture; no ML or verified attack labels.",
+    }
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--server", default="http://127.0.0.1:8000")
+    p.add_argument("--sensor-id", required=True)
+    p.add_argument("--interface", required=True)
+    p.add_argument("--pcap", type=Path)
+    p.add_argument(
+        "--mode", choices=["live", "offline_pcap", "reference_fixture"], default="live"
+    )
+    p.add_argument("--seconds", type=float)
+    p.add_argument("--max-packets", type=int, default=10000)
+    p.add_argument("--authorize-capture", action="store_true")
+    a = p.parse_args()
+    try:
+        r = run(
+            a.server,
+            a.sensor_id,
+            os.getenv("AUTOSHIELD_SENSOR_TOKEN", ""),
+            a.interface,
+            a.pcap,
+            a.mode,
+            a.seconds,
+            a.authorize_capture,
+            a.max_packets,
+        )
+    except (ValueError, OSError, RuntimeError) as exc:
+        p.error(str(exc))
+    print(json.dumps(r, indent=2))
+    if r["fatal_delivery_error"] or r["collection_errors"]:
+        p.exit(2)
+
+
+if __name__ == "__main__":
+    main()
