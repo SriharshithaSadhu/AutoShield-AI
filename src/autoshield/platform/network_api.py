@@ -199,6 +199,47 @@ def enforce_retention(s):
 
 
 def install_network_api(app, S, authorized):
+    @app.get("/api/network/native-profile", dependencies=[Depends(authorized)])
+    def native_profile():
+        from autoshield.network.native import contract
+
+        return contract()
+
+    @app.get(
+        "/api/network/native-features/{observation_id}",
+        dependencies=[Depends(authorized)],
+    )
+    def native_features(observation_id: uuid.UUID, sensor_id: uuid.UUID):
+        from autoshield.network.native import contract, transform
+
+        with S() as s:
+            row = s.scalar(
+                select(NetworkEvent).where(
+                    NetworkEvent.sensor_id == str(sensor_id),
+                    NetworkEvent.observation_id == str(observation_id),
+                )
+            )
+            if row is None:
+                raise HTTPException(404, "Unknown retained sensor observation")
+            if row.telemetry_type not in ("completed_flow", "active_flow"):
+                raise HTTPException(
+                    422, "Native features require an actual exported flow"
+                )
+            try:
+                features = transform(row.data["data"])
+                reason = None
+            except ValueError as exc:
+                features = None
+                reason = str(exc)
+            return {
+                "mode": row.mode,
+                "schema": contract(),
+                "features": features,
+                "ineligible_reason": reason,
+                "ml_inference_performed": False,
+                "qualification": "Experimental feature derivation only; source/extractor configuration and model still require qualification",
+            }
+
     @app.get("/api/network/feature-compatibility", dependencies=[Depends(authorized)])
     def feature_compatibility():
         return compatibility_matrix()

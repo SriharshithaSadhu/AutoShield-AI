@@ -1,7 +1,7 @@
 """TShark metadata provider; never installs drivers or saves packet payloads."""
 
 from collections import deque
-import queue, shutil, subprocess, threading, time, uuid
+import queue, shutil, subprocess, threading, time, uuid, os
 import psutil
 from .packets import TSHARK_FIELDS, parse_tshark_fields, read_pcap
 
@@ -10,14 +10,55 @@ class MissingCaptureDependency(RuntimeError):
     pass
 
 
-def capture_inventory():
+def tshark_binary():
+    """Resolve operator configuration, PATH, or Windows installer registration."""
+    configured = os.getenv("AUTOSHIELD_TSHARK")
+    if configured:
+        if not os.path.isfile(configured):
+            raise ValueError("AUTOSHIELD_TSHARK must identify an installed executable")
+        return configured
     binary = shutil.which("tshark")
+    if binary or os.name != "nt":
+        return binary
+    import winreg
+
+    for hive in [winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER]:
+        for base in [
+            r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+            r"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall",
+        ]:
+            try:
+                with winreg.OpenKey(hive, base) as root:
+                    for i in range(winreg.QueryInfoKey(root)[0]):
+                        try:
+                            with winreg.OpenKey(root, winreg.EnumKey(root, i)) as key:
+                                name = winreg.QueryValueEx(key, "DisplayName")[0]
+                                if name.startswith("Wireshark"):
+                                    candidate = os.path.join(
+                                        winreg.QueryValueEx(key, "InstallLocation")[0],
+                                        "tshark.exe",
+                                    )
+                                    if os.path.isfile(candidate):
+                                        return candidate
+                        except OSError:
+                            continue
+            except OSError:
+                continue
+    return None
+
+
+def capture_inventory():
+    binary = tshark_binary()
     result = {
         "provider": "tshark_fields_v1",
         "binary_available": bool(binary),
         "interfaces": [],
-        "status": "dependency_missing" if not binary else "not_capturing",
-        "live_capture_executed": False,
+        "status": (
+            "dependency_missing"
+            if not binary
+            else "available_not_started_by_this_probe"
+        ),
+        "probe_performed_capture": False,
     }
     if binary:
         try:
@@ -40,7 +81,7 @@ def capture_inventory():
 
 
 class TsharkPacketProvider:
-    def __init__(self, interface, authorized=False, queue_cap=256):
+    def __init__(self, interface, authorized=False, queue_cap=256, ports=()):
         if (
             not interface
             or interface.startswith("-")
@@ -51,9 +92,19 @@ class TsharkPacketProvider:
         if not 1 <= queue_cap <= 1024:
             raise ValueError("Invalid packet queue limit")
         self.interface = interface
+        if len(ports) > 16 or any(
+            type(p) is not int or not 1 <= p <= 65535 for p in ports
+        ):
+            raise ValueError("At most 16 explicit capture ports in range 1..65535")
+        self.capture_filter = "(ip or ip6)" + (
+            " and (" + " or ".join("port " + str(p) for p in sorted(set(ports))) + ")"
+            if ports
+            else ""
+        )
         self.authorized = authorized
         self.queue = queue.Queue(queue_cap)
         self.stop_event = threading.Event()
+        self.capture_announced = threading.Event()
         self.process = None
         self.session = str(uuid.uuid4())
         self.counters = {"parsed_packets": 0, "parse_errors": 0, "queue_dropped": 0}
@@ -64,7 +115,7 @@ class TsharkPacketProvider:
             raise PermissionError(
                 "Explicit --authorize-capture is required for the selected interface"
             )
-        binary = shutil.which("tshark")
+        binary = tshark_binary()
         if not binary:
             raise MissingCaptureDependency(
                 "TShark is absent. Install official Wireshark/TShark and, on Windows, explicitly approved Npcap. No driver is installed automatically."
@@ -76,7 +127,7 @@ class TsharkPacketProvider:
             "-i",
             self.interface,
             "-f",
-            "ip or ip6",
+            self.capture_filter,
             "-T",
             "fields",
             "-E",
@@ -120,6 +171,8 @@ class TsharkPacketProvider:
                 if not line:
                     break
                 self.errors.append(line.strip()[:240])
+                if "Capturing on" in line:
+                    self.capture_announced.set()
 
         self.reader = threading.Thread(target=read, daemon=True)
         self.error_reader = threading.Thread(target=stderr, daemon=True)
@@ -142,6 +195,8 @@ class TsharkPacketProvider:
             "running": bool(self.process and self.process.poll() is None),
             "process_exit_code": self.process.poll() if self.process else None,
             "kernel_packet_drops": None,
+            "diagnostics": list(self.errors),
+            "stop_requested": self.stop_event.is_set(),
             "scope": "Metadata output only; collection completeness and capture permissions are not certified.",
         }
 
@@ -171,8 +226,12 @@ class TsharkPacketProvider:
                 except psutil.Error:
                     pass
         if self.process:
-            self.reader.join(timeout=2)
-            self.error_reader.join(timeout=2)
+            for thread in [
+                getattr(self, "reader", None),
+                getattr(self, "error_reader", None),
+            ]:
+                if thread:
+                    thread.join(timeout=2)
 
 
 def packet_events(path, identity):

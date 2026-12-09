@@ -1,0 +1,87 @@
+{
+  "checked_at": "2026-12-09T05:10:21.437203+00:00",
+  "mode": "actual_authorized_loopback",
+  "interface": "\\Device\\NPF_Loopback",
+  "visibility": "Only controlled TCP/UDP ports on this host; no Wi-Fi or LAN-wide visibility",
+  "tshark_version": "TShark (Wireshark) 5.0.0 (v5.0.0-0-gf4f95f36ce2f).",
+  "expected_application_exchanges": {
+    "tcp_echoes": 10,
+    "udp_echoes": 10,
+    "payload_bytes_per_message": 27
+  },
+  "reference_packets": 67,
+  "capture_reported_packets": 67,
+  "native_tshark_differences": [],
+  "difference_count": 0,
+  "reference_flow_equivalence": true,
+  "reference_flow_count": 2,
+  "agent": {
+    "provider": "tshark_fields_v1",
+    "capture_filter": "(ip or ip6) and (port 57710 or port 61815)",
+    "mode": "live",
+    "observed_events": 69,
+    "queue_dropped": 0,
+    "delivery_errors": 0,
+    "collection_errors": 0,
+    "accepted": 69,
+    "duplicates": 0,
+    "flow_counters": {
+      "packets": 67,
+      "unsupported": 0,
+      "late_packets": 0,
+      "out_of_order": 66,
+      "duplicates": 0,
+      "capacity_evictions": 0,
+      "exports": 2
+    },
+    "collector": {
+      "parsed_packets": 67,
+      "parse_errors": 0,
+      "queue_dropped": 0,
+      "queue_depth": 0,
+      "running": false,
+      "process_exit_code": 1,
+      "kernel_packet_drops": null,
+      "diagnostics": [
+        "Capturing on 'Adapter for loopback traffic capture'"
+      ],
+      "scope": "Metadata output only; collection completeness and capture permissions are not certified."
+    },
+    "remaining_events": 0,
+    "collector_shutdown_complete": true,
+    "queue_wait_p95_ms": 222.7457999999956,
+    "serialization_p95_ms": 0.2615200000036559,
+    "http_roundtrip_p95_ms": 77.79362000001122,
+    "server_processing_p95_ms": 64.515579999977,
+    "detection_and_asset_p95_ms": 17.653339999992458,
+    "timing_scope": "Bounded last-256 samples; HTTP includes server work. No browser/WebSocket delivery measurement or pure transport isolation.",
+    "fatal_delivery_error": null,
+    "last_error": null,
+    "wall_s": 10.196428499999968,
+    "rss_bytes": 38158336,
+    "scope": "Header metadata and first-observed-direction flow segments. Offline/reference input is not live capture; no ML or verified attack labels."
+  },
+  "live_summary": {
+    "mode": "live",
+    "retained_observation_counts": {
+      "active_flow": 1,
+      "completed_flow": 1,
+      "packet_metadata": 67
+    },
+    "protocol_observation_counts": {
+      "TCP": 48,
+      "UDP": 21
+    },
+    "receipts_per_second_last_60s": 1.15,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 1,
+    "detections_retained": 0,
+    "incidents_retained": 0,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "reference_sha256": "28b8d63fadc293ed7a637c18f427f0276f493fd65aed040c43ce109b3d6fb53f",
+  "raw_reference_retention": "Private local verification file only, fixed benign payload; not committed",
+  "attack_detection_accuracy": null,
+  "historical_compatibility": "Still blocked; native/TShark parity does not establish CSE/NF parity"
+}

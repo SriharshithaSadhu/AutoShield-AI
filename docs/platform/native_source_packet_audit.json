@@ -1,0 +1,12 @@
+{
+  "source": "iot_nid_raw/extracted/Packets/dos-synflooding-1-dec.pcap",
+  "packet_count": 40788,
+  "header_flow_eligible_packets": 40638,
+  "wire_minus_captured_byte_histogram": {
+    "48": 19896,
+    "44": 20532,
+    "52": 345,
+    "25": 15
+  },
+  "interpretation": "All records advertise wire length greater than stored bytes. Source documents removal of wireless headers; retained original wire lengths are a plausible cause, not confirmed payload loss. Native16 v1 admission stays conservative; no tuning or training performed."
+}

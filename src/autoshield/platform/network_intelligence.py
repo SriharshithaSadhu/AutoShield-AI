@@ -2,7 +2,7 @@
 
 from typing import Protocol
 from sqlalchemy import select
-import uuid
+import uuid, time
 from .store import NetworkEvent, Detection, Incident, ObservedAsset, Relationship
 
 
@@ -203,6 +203,10 @@ def enrich(s, event):
         finding = provider.inspect(s, event)
         if finding is None:
             continue
+        finding["first_decision_time_ns"] = time.time_ns()
+        finding["decision_time_scope"] = (
+            "Server wall clock after provider decision, before transaction commit; not alert delivery time"
+        )
         # Same source/kind/category within the preceding minute updates a
         # finding instead of producing an alert for every subsequent packet.
         previous = s.scalar(
@@ -225,6 +229,9 @@ def enrich(s, event):
             previous.last_ns = max(previous.last_ns, event.event_ns)
             previous.evidence = {
                 **finding,
+                "first_decision_time_ns": previous.evidence.get(
+                    "first_decision_time_ns", finding["first_decision_time_ns"]
+                ),
                 "supporting_observations": list(
                     dict.fromkeys(
                         previous.evidence.get("supporting_observations", [])

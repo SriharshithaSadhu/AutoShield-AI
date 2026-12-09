@@ -39,3 +39,18 @@ For real Pi evaluation, repeat actual authorized telemetry observation, inspect 
 
 
 The v2 bundle preserves the socket command and adds `python autoshield-agent.pyz packet --help`. Live packets require separately installed TShark and capture permissions. See [network setup](NETWORK_INTELLIGENCE.md). No ARM or physical Pi execution has been measured.
+
+## Physical-device handoff
+
+Two profiles remain distinct: **telemetry-only** is the first physical-device target; **edge inference** is blocked until a trained native model, source equivalence and device qualification exist. Training stays central. Native16's pure-Python feature contract in the bundle does not enable model inference.
+
+1. Discover the actual device before choosing packages: `uname -m`, `cat /etc/os-release`, `python3 --version`, `free -m`, `ip -br address`. Record Pi model from `/proc/device-tree/model` and power/storage/network topology. Current agent CLI is tested on Python 3.10/3.11; other device Python versions require validation, not assumption.
+2. On an appropriate Debian-family OS, the operator installs TShark using the distribution package manager and configures its documented non-root dumpcap permissions. Do not run the API as root or grant the entire Python process unrestricted capture privileges. Use `tshark --version` and `tshark -D` to verify the actual interface; install no heavy training dependencies on the sensor.
+3. Create a supported Python virtual environment and install only psutil. Transfer the `.pyz` and SHA256 manifest over a trusted channel and verify bytes. Record the bundle/schema fingerprint. This is manual distribution, not a signed automatic-update system.
+4. Enroll centrally using verified HTTPS. Save the per-sensor token in a user-readable-only environment file (`chmod 600`). Test certificate validation and server reachability. Do not send the operator token to the device or use remote plaintext HTTP.
+5. Run a short authorized telemetry-only socket check first, then the packet command on the explicitly chosen interface and controlled ports. Loopback tests on Windows do not authorize capturing a Pi's LAN interface. Ordinary Wi-Fi visibility is host/interface-limited unless a separately designed authorized sensor topology provides more.
+6. Measure sensor and TShark/dumpcap process-tree CPU/RSS, queue utilization, parsed/exported counts, errors and shutdown. Record temperatures via available `vcgencmd measure_temp` or `/sys/class/thermal/thermal_zone0/temp`; do not assume either exists. Measure power/thermal behavior on real hardware, not from desktop values.
+7. Disconnect/reconnect the controlled server and account for received, duplicate, dropped and remaining events. Buffering is bounded **RAM only**, with no durable offline spool; events can be lost on saturation or restart. Revocation is terminal and should not be retried indefinitely.
+8. Only after the foreground checks, configure a reviewed service with explicit interface/credential paths, a dedicated user, bounded restart attempts and graceful SIGTERM/stop timeout. The CLI has a Linux SIGTERM cleanup path, but its capture permissions, service behavior and forced-stop cases must be exercised on the device. No service is installed by this repository automatically.
+
+Keep measured hardware, OS, runtime, capture configuration, resource/thermal data and exact observation workload in the device report. Physical ARM capture, service execution, durable buffering and edge-model qualification remain acceptance gates.

@@ -25,6 +25,30 @@ export default function NetworkIntelligence({
   const [sensors, setSensors] = useState<Row[]>([]);
   const [detail, setDetail] = useState<unknown>();
   const [error, setError] = useState("");
+  const [captureInterface, setCaptureInterface] = useState("");
+  const [authorized, setAuthorized] = useState(false);
+  const [enrolled, setEnrolled] = useState<{
+    id: string;
+    sensor_token: string;
+  }>();
+  const capture = capabilities?.capture as
+    { binary_available?: boolean; interfaces?: string[] } | undefined;
+  async function enrollPacketSource() {
+    try {
+      setEnrolled(
+        await request("network-sensors", {
+          name: "Authorized packet sensor",
+          interface: captureInterface,
+          provider: "tshark_fields_v1",
+          mode: "live",
+          authorized_source: true,
+        }),
+      );
+      setError("");
+    } catch (e) {
+      setError(String(e));
+    }
+  }
   useEffect(() => {
     let current = true;
     let inFlight = false;
@@ -48,6 +72,7 @@ export default function NetworkIntelligence({
                 Assets: "assets",
                 Incidents: "incidents",
                 "Feature compatibility": "feature-compatibility",
+                "Native profile": "native-profile",
                 "System health": "capabilities",
               }[view] ?? "observations") +
               query,
@@ -78,6 +103,80 @@ export default function NetworkIntelligence({
   return (
     <section className="panel">
       <h2>Network intelligence</h2>
+      <details>
+        <summary>First-run packet sensor setup</summary>
+        <p>
+          {capture?.binary_available
+            ? "TShark is installed. Select only an interface you control; enrollment does not start capture."
+            : "TShark is unavailable. Install the official TShark package and required capture driver/permissions, then refresh. No installer or driver runs from this page."}
+        </p>
+        <label>
+          Authorized capture interface{" "}
+          <select
+            aria-label="Authorized capture interface"
+            value={captureInterface}
+            onChange={(e) => {
+              setCaptureInterface(e.target.value);
+              setAuthorized(false);
+            }}
+          >
+            <option value="">Select explicitly</option>
+            {(capture?.interfaces ?? []).map((line) => (
+              <option
+                key={line}
+                value={line.replace(/^\d+\.\s*/, "").split(" (")[0]}
+              >
+                {line}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={authorized}
+            onChange={(e) => setAuthorized(e.target.checked)}
+          />{" "}
+          I authorize packet metadata collection on the selected interface
+        </label>
+        <Button
+          disabled={
+            !capture?.binary_available || !captureInterface || !authorized
+          }
+          onClick={() => void enrollPacketSource()}
+        >
+          Enroll selected packet sensor
+        </Button>
+        <p>
+          A normal Wi-Fi adapter is not a network-wide sensor. Limit controlled
+          tests with explicit capture ports and exclude telemetry transport to
+          avoid observing the sensor's own delivery traffic.
+        </p>
+        {enrolled && (
+          <div>
+            <p>
+              Sensor ID: {enrolled.id}. Credential is shown once; store
+              privately as AUTOSHIELD_SENSOR_TOKEN.
+            </p>
+            <input
+              type="password"
+              readOnly
+              aria-label="One-time packet sensor credential"
+              value={enrolled.sensor_token}
+            />
+            <p>
+              Run the packet agent locally after setting the private credential.
+              Enrollment never runs remote commands.
+            </p>
+            <code>
+              python -m autoshield.packet_agent --server SERVER_ORIGIN
+              --sensor-id {enrolled.id} --interface &quot;{captureInterface}
+              &quot; --seconds 10 --authorize-capture --capture-port
+              AUTHORIZED_TEST_PORT
+            </code>
+          </div>
+        )}
+      </details>
       <p>
         Observed metadata and explainable findings. No qualified live ML model,
         verified attack labels, or network safety verdict.
@@ -108,6 +207,7 @@ export default function NetworkIntelligence({
           "Assets",
           "Incidents",
           "Feature compatibility",
+          "Native profile",
           "System health",
         ].map((v) => (
           <Button key={v} onClick={() => setView(v)} aria-pressed={view === v}>
@@ -148,6 +248,30 @@ export default function NetworkIntelligence({
       {view !== "System health" &&
         rows.map((row, i) => (
           <article key={String(row.id ?? i)} className="panel">
+            {view === "Detections" && (
+              <div>
+                <h4>
+                  {String(row.category ?? "Detection").replaceAll("_", " ")}
+                </h4>
+                <p>
+                  {String(
+                    (row.evidence as Row)?.explanation ??
+                      "Inspect the supporting evidence before verification.",
+                  )}
+                </p>
+                <p>
+                  Observed source: {String(row.source ?? "unknown")} · Provider:{" "}
+                  {String(row.provider ?? "unknown")} ·{" "}
+                  {String(
+                    (row.evidence as Row)?.qualification ?? "unqualified",
+                  )}{" "}
+                  · Verification:{" "}
+                  {String(
+                    (row.evidence as Row)?.verification_status ?? "unverified",
+                  )}
+                </p>
+              </div>
+            )}
             {view === "Incidents" && (
               <Button
                 onClick={() => {
@@ -159,9 +283,26 @@ export default function NetworkIntelligence({
                 Inspect supporting evidence
               </Button>
             )}
-            <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-              {JSON.stringify(row, null, 2)}
-            </pre>
+            {view === "Observations" || view === "Detections" ? (
+              <details>
+                <summary>
+                  {String(
+                    row.telemetry_type ?? "Supporting detection evidence",
+                  )}{" "}
+                  · {String(row.source ?? "unknown source")} →{" "}
+                  {String(row.destination ?? "unknown destination")}
+                </summary>
+                <pre
+                  style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
+                >
+                  {JSON.stringify(row, null, 2)}
+                </pre>
+              </details>
+            ) : (
+              <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                {JSON.stringify(row, null, 2)}
+              </pre>
+            )}
           </article>
         ))}
       {rows.length === 0 && !error && (

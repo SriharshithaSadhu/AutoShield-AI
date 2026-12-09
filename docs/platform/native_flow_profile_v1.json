@@ -1,0 +1,64 @@
+{
+  "profile": "autoshield_native16_v1",
+  "schema_version": "1.0",
+  "extractor_version": "autoshield_flow_v1",
+  "feature_ids": [
+    "is_tcp",
+    "is_udp",
+    "log1p_duration_ms",
+    "log1p_forward_packets",
+    "log1p_backward_packets",
+    "log1p_forward_l3_bytes",
+    "log1p_backward_l3_bytes",
+    "log1p_minimum_l3_bytes",
+    "log1p_maximum_l3_bytes",
+    "has_fin",
+    "has_syn",
+    "has_rst",
+    "has_ack",
+    "reverse_packet_fraction",
+    "reverse_byte_fraction",
+    "log1p_mean_l3_bytes"
+  ],
+  "protocols": [
+    6,
+    17
+  ],
+  "prediction_unit": "completed bidirectional flow segment",
+  "direction": "first observed packet, never endpoint identity or assumed client role",
+  "flow_identity": "unordered endpoint/port pair plus protocol, sensor and interface scope",
+  "timeouts": {
+    "idle_s": 30,
+    "active_s": 120,
+    "reorder_s": 2,
+    "fin_grace_s": 2,
+    "max_flows": 1024
+  },
+  "preprocessing": "float64; log1p of nonnegative counters and duration in ms; protocol indicators; OR flags; reverse packet/byte fractions and mean IP length; no learned scaling",
+  "units": {
+    "duration": "milliseconds before log1p",
+    "packet_counts": "packets before log1p",
+    "byte_counts": "declared IP length including IP headers before log1p",
+    "flags": "binary presence, OR across directions",
+    "fraction": "dimensionless"
+  },
+  "missingness": "Reject missing/invalid required inputs; never zero-impute missing packet accounting",
+  "admission": "Completed, unflagged flow exports only; partial/quality-flagged records retained as ineligible; never silently assign labels",
+  "metadata_not_features": [
+    "flow_id",
+    "source",
+    "destination",
+    "source_port",
+    "destination_port",
+    "first_ns",
+    "last_ns",
+    "source_identity",
+    "capture_identity",
+    "termination",
+    "label"
+  ],
+  "icmp_limit": "ICMP telemetry available but excluded from Native16 v1; grouping lacks echo identifiers",
+  "resource_scope": "16 float64 values (128 raw bytes) per eligible feature row; bounded FlowEngine state, Python/container overhead additional and hardware dependent",
+  "qualification": "No trained native model or live inference qualification",
+  "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979"
+}

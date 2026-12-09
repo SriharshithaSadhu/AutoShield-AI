@@ -169,6 +169,12 @@ def run_agent(
 
 
 def main():
+    import signal
+
+    def graceful_stop(*_):
+        raise KeyboardInterrupt()
+
+    signal.signal(signal.SIGTERM, graceful_stop)
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--server", default="http://127.0.0.1:8000")
     p.add_argument("--sensor-id", required=True)

@@ -1,0 +1,11 @@
+{
+  "source": "actual_authorized_loopback_live_flow_exports",
+  "flows": 22,
+  "native16_eligible": 21,
+  "ineligible_reasons": {
+    "Native16 v1 requires completed segments": 1
+  },
+  "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+  "ml_inference_performed": false,
+  "labels_assigned": false
+}

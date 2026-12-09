@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse, datetime, json, platform, shutil, subprocess, sys
 import psutil
+from autoshield.network.providers import tshark_binary
 
 
 def main():
@@ -34,13 +35,29 @@ def main():
         "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "os": platform.platform(),
         "capture_tools": {
-            n: shutil.which(n)
+            n: (
+                tshark_binary()
+                if n == "tshark"
+                else (
+                    str(
+                        Path(tshark_binary()).with_name(
+                            "dumpcap.exe" if sys.platform == "win32" else "dumpcap"
+                        )
+                    )
+                    if n == "dumpcap"
+                    and tshark_binary()
+                    and Path(tshark_binary())
+                    .with_name("dumpcap.exe" if sys.platform == "win32" else "dumpcap")
+                    .is_file()
+                    else shutil.which(n)
+                )
+            )
             for n in ["tshark", "dumpcap", "zeek", "suricata", "pktmon"]
         },
         "npcap_service": driver,
         "process_is_windows_administrator": admin,
         "interfaces": list(psutil.net_if_addrs()),
-        "selected_adapter": "connection_table_v1",
+        "selected_adapter": "read_only_inventory_no_capture",
         "scope": "Read-only inventory. No driver installation, packet capture, firewall change or privilege escalation. Socket-table collection is available but is not a complete flow exporter.",
     }
     a.output.parent.mkdir(parents=True, exist_ok=True)

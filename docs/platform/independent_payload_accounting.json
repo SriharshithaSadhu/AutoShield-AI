@@ -1,0 +1,15 @@
+{
+  "source_sha256": "86b4c1b62ddb15b591a23c2798b7d6cca4c309ca023d6deafa8a71decc6385a9",
+  "expected_application_messages_per_protocol": 20,
+  "bytes_per_message": 27,
+  "expected_transport_payload_bytes": {
+    "TCP": 540,
+    "UDP": 540
+  },
+  "measured_transport_payload_bytes": {
+    "6": 540,
+    "17": 540
+  },
+  "matches_independently_defined_application_exchange": true,
+  "scope": "Controlled loopback exchanges only; packet header-derived byte counts compared with the independently executed fixed-size echo workload. No payload bytes retained in this report."
+}

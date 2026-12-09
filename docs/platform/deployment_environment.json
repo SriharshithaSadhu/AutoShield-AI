@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-09T05:18:56.099457+00:00",
+  "os": "Windows-10-10.0.26200-SP0",
+  "capture_tools": {
+    "tshark": "D:\\Wireshark\\tshark.exe",
+    "dumpcap": "D:\\Wireshark\\dumpcap.exe",
+    "zeek": null,
+    "suricata": null,
+    "pktmon": "C:\\windows\\system32\\pktmon.EXE"
+  },
+  "npcap_service": {
+    "query_return_code": 0,
+    "installed": true
+  },
+  "process_is_windows_administrator": false,
+  "interfaces": [
+    "Ethernet",
+    "Local Area Connection* 1",
+    "Local Area Connection* 2",
+    "Wi-Fi",
+    "vEthernet (WSL (Hyper-V firewall))",
+    "Local Area Connection",
+    "Loopback Pseudo-Interface 1"
+  ],
+  "selected_adapter": "read_only_inventory_no_capture",
+  "scope": "Read-only inventory. No driver installation, packet capture, firewall change or privilege escalation. Socket-table collection is available but is not a complete flow exporter."
+}

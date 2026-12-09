@@ -121,6 +121,49 @@ def install_sensor_api(app, S, authorized):
     app.add_middleware(SensorBodyLimit)
 
     @app.get(
+        "/api/sensors/{sid}/benchmark-accounting", dependencies=[Depends(authorized)]
+    )
+    def benchmark_accounting(
+        sid: str, expected_accepted: int = Query(ge=0, le=1000000)
+    ):
+        with S() as s:
+            if s.get(Sensor, sid) is None:
+                raise HTTPException(404, "Unknown sensor")
+            rows = list(
+                s.scalars(
+                    select(SensorEvent)
+                    .where(SensorEvent.sensor_id == sid)
+                    .order_by(SensorEvent.id)
+                )
+            )
+            latencies = sorted(
+                (
+                    datetime.fromisoformat(row.received_at.replace("Z", "+00:00"))
+                    - datetime.fromisoformat(row.observed_at.replace("Z", "+00:00"))
+                ).total_seconds()
+                * 1000
+                for row in rows
+            )
+            k = (len(latencies) - 1) * 0.95 if latencies else 0
+            i = int(k)
+            return {
+                "sensor_id": sid,
+                "expected_accepted": expected_accepted,
+                "retained_count": len(rows),
+                "complete_accounting": len(rows) == expected_accepted,
+                "missing_or_pruned": max(0, expected_accepted - len(rows)),
+                "poll_start_to_receipt_p95_ms": (
+                    latencies[i]
+                    + (latencies[min(i + 1, len(latencies) - 1)] - latencies[i])
+                    * (k - i)
+                    if latencies
+                    else None
+                ),
+                "negative_clock_differences": sum(v < 0 for v in latencies),
+                "scope": "All retained socket observations for a dedicated benchmark sensor, bounded by global 50,000 retention. Different-host clocks require synchronization. No packet arrival/alert/browser latency claim.",
+            }
+
+    @app.get(
         "/api/sensors/{sid}/compatibility/{version_id}",
         dependencies=[Depends(authorized)],
     )

@@ -1,0 +1,158 @@
+{
+  "checked_at": "2026-12-09T05:12:18.523496+00:00",
+  "mode": "actual_authorized_loopback",
+  "interface": "\\Device\\NPF_Loopback",
+  "visibility": "Only controlled TCP/UDP ports on this host; no Wi-Fi or LAN-wide visibility",
+  "tshark_version": "TShark (Wireshark) 5.0.0 (v5.0.0-0-gf4f95f36ce2f).",
+  "expected_application_exchanges": {
+    "tcp_echoes": 10,
+    "udp_echoes": 10,
+    "payload_bytes_per_message": 27
+  },
+  "reference_packets": 207,
+  "capture_reported_packets": 207,
+  "native_tshark_differences": [],
+  "difference_count": 0,
+  "reference_flow_equivalence": true,
+  "reference_flow_count": 22,
+  "agent": {
+    "provider": "tshark_fields_v1",
+    "capture_filter": "(ip or ip6) and (port 49292 or port 55057 or port 55058)",
+    "mode": "live",
+    "observed_events": 229,
+    "queue_dropped": 0,
+    "delivery_errors": 0,
+    "collection_errors": 0,
+    "accepted": 229,
+    "duplicates": 0,
+    "flow_counters": {
+      "packets": 207,
+      "unsupported": 0,
+      "late_packets": 0,
+      "out_of_order": 0,
+      "duplicates": 0,
+      "capacity_evictions": 0,
+      "exports": 22
+    },
+    "collector": {
+      "parsed_packets": 207,
+      "parse_errors": 0,
+      "queue_dropped": 0,
+      "queue_depth": 0,
+      "running": false,
+      "process_exit_code": 1,
+      "kernel_packet_drops": null,
+      "diagnostics": [
+        "Capturing on 'Adapter for loopback traffic capture'"
+      ],
+      "scope": "Metadata output only; collection completeness and capture permissions are not certified."
+    },
+    "remaining_events": 0,
+    "collector_shutdown_complete": true,
+    "queue_wait_p95_ms": 455.5441600000222,
+    "serialization_p95_ms": 0.3651049999916722,
+    "http_roundtrip_p95_ms": 139.04985500000174,
+    "server_processing_p95_ms": 126.55862000007116,
+    "detection_and_asset_p95_ms": 81.43886500021149,
+    "timing_scope": "Bounded last-256 samples; HTTP includes server work. No browser/WebSocket delivery measurement or pure transport isolation.",
+    "fatal_delivery_error": null,
+    "last_error": null,
+    "wall_s": 17.30554029999996,
+    "rss_bytes": 38543360,
+    "scope": "Header metadata and first-observed-direction flow segments. Offline/reference input is not live capture; no ML or verified attack labels."
+  },
+  "live_summary": {
+    "mode": "live",
+    "retained_observation_counts": {
+      "active_flow": 1,
+      "completed_flow": 21,
+      "packet_metadata": 207
+    },
+    "protocol_observation_counts": {
+      "TCP": 208,
+      "UDP": 21
+    },
+    "receipts_per_second_last_60s": 3.816666666666667,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 21,
+    "detections_retained": 1,
+    "incidents_retained": 1,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "reference_sha256": "55e598daf6b64cd7fa58f8e4decbe702fe48816d6fd4cb1d28ca45e2cd722492",
+  "raw_reference_retention": "Private local verification file only, fixed benign payload; not committed",
+  "attack_detection_accuracy": null,
+  "historical_compatibility": "Still blocked; native/TShark parity does not establish CSE/NF parity",
+  "benign_control_summary": {
+    "mode": "live",
+    "retained_observation_counts": {
+      "packet_metadata": 40
+    },
+    "protocol_observation_counts": {
+      "TCP": 40
+    },
+    "receipts_per_second_last_60s": 0.6666666666666666,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 1,
+    "detections_retained": 0,
+    "incidents_retained": 0,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "intentional_benign_fanout_peers": 20,
+  "detections": [
+    {
+      "id": "f77e43a0-0423-5b3e-8489-13d9ed9f354b",
+      "sensor_id": "de732278-40e0-4fcb-b728-09e9fde821d1",
+      "interface": "\\Device\\NPF_Loopback",
+      "mode": "live",
+      "provider": "remote_ip_fanout",
+      "source_kind": "packet_metadata",
+      "category": "observed_remote_ip_fanout",
+      "source": "127.0.0.1",
+      "first_ns": 1796793126914569900,
+      "last_ns": 1796793127023899900,
+      "evidence": {
+        "detector_id": "remote_ip_fanout",
+        "detector_version": "1",
+        "evidence_source": "packet_metadata",
+        "category": "observed_remote_ip_fanout",
+        "severity": "informational",
+        "severity_semantics": "Investigation cue, not a calibrated risk or confirmed attack",
+        "supporting_observations": [
+          "158818b6-e61f-57f8-b316-06e9d919ca4b",
+          "9cfdd251-713d-5e08-be45-7c576cca6d00",
+          "1a2e2e8d-85ef-5d3a-9192-d391dca55a6f",
+          "b6daab32-59a7-5afe-a976-e9077d54c251",
+          "09d3f0c2-5447-5f15-ac76-d411be473619",
+          "9e30bec8-41f9-5051-a4ff-66b1346fae6b",
+          "55d0c20a-8d25-53df-b1ac-44d501eab8e9",
+          "8a77477c-61a0-5be5-8f8c-6eabead90a08",
+          "6978982f-5155-5471-8051-ede0af459d83",
+          "78241074-32e0-5f9d-88f1-600e24663639",
+          "e5d3d6e2-afed-5291-b9c5-040ff65d36f9",
+          "13f1601c-c9e3-54b5-80a1-887aab40c221",
+          "cef91f82-7bb0-51f9-a5c5-38a91bdbb4c1",
+          "c6bd0f74-6c56-5540-9b69-cc053045c354",
+          "09f42fa6-dee8-5728-8d8e-179a5df3c153",
+          "54c79d52-4b22-5e70-a5f3-5d862612c5b0",
+          "4f289c7b-49ec-557e-b1d0-221cb086ecdd",
+          "04881e28-1e02-530c-8e01-8e8b69b24329",
+          "dafce911-eed9-51c4-b137-ec3b215b1d83",
+          "1b752796-d44a-58b8-a769-c4d6aeefe69f",
+          "79d5cbbc-c3a8-5671-b28f-f80396e54b49"
+        ],
+        "sensor_id": "de732278-40e0-4fcb-b728-09e9fde821d1",
+        "timestamp_ns": 1796793127023899900,
+        "qualification": "experimental_heuristic",
+        "verification_status": "unverified",
+        "explanation": "At least 21 distinct remote IPs in retained causal observations within 60 seconds; threshold 20. Shared services and benign parallel activity can trigger this.",
+        "observed_distinct_peer_lower_bound": 21,
+        "history_sample_capped": false,
+        "ground_truth_label": null,
+        "repeated_supporting_events": 2
+      }
+    }
+  ]
+}

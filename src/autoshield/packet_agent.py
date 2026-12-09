@@ -35,6 +35,7 @@ def run(
     seconds=None,
     authorized=False,
     max_packets=10000,
+    capture_ports=(),
 ):
     server = validate_server(server)
     uuid.UUID(sensor_id)
@@ -59,8 +60,17 @@ def run(
         source = "pcap-sha256:" + h.hexdigest()
         provider = None
     else:
-        provider = TsharkPacketProvider(interface, authorized)
-        provider.start()
+        provider = TsharkPacketProvider(interface, authorized, ports=capture_ports)
+        try:
+            provider.start()
+            if not provider.capture_announced.wait(timeout=8):
+                raise RuntimeError(
+                    "TShark did not announce capture startup: "
+                    + "; ".join(provider.health().get("diagnostics", []))
+                )
+        except BaseException:
+            provider.stop()
+            raise
         source = provider.session
     buffer = queue.Queue(256)
     stop = threading.Event()
@@ -230,17 +240,24 @@ def run(
             provider.stop()
         worker.join(timeout=3)
         if not fatal:
-            try:
-                send()
-            except (OSError, ValueError):
-                counters["delivery_errors"] += 1
+            deadline = time.perf_counter() + 5
+            for _ in range(9):
+                try:
+                    send()
+                except (OSError, ValueError):
+                    counters["delivery_errors"] += 1
+                    break
+                if buffer.empty() and not pending or time.perf_counter() > deadline:
+                    break
     return {
         "provider": "native_pcap_v1" if pcap else "tshark_fields_v1",
+        "capture_filter": None if pcap else provider.capture_filter,
         "mode": mode,
         **counters,
         "accepted": accepted,
         "duplicates": duplicates,
         "flow_counters": flow.counters,
+        "collector": provider.health() if provider else {"provider": "native_pcap_v1"},
         "remaining_events": buffer.qsize() + len(pending),
         "collector_shutdown_complete": not worker.is_alive(),
         "queue_wait_p95_ms": percentile(waits),
@@ -258,6 +275,12 @@ def run(
 
 
 def main():
+    import signal
+
+    def graceful_stop(*_):
+        raise KeyboardInterrupt()
+
+    signal.signal(signal.SIGTERM, graceful_stop)
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--server", default="http://127.0.0.1:8000")
     p.add_argument("--sensor-id", required=True)
@@ -269,6 +292,13 @@ def main():
     p.add_argument("--seconds", type=float)
     p.add_argument("--max-packets", type=int, default=10000)
     p.add_argument("--authorize-capture", action="store_true")
+    p.add_argument(
+        "--capture-port",
+        type=int,
+        action="append",
+        default=[],
+        help="Limit live capture to explicit authorized test/service ports",
+    )
     a = p.parse_args()
     try:
         r = run(
@@ -281,9 +311,12 @@ def main():
             a.seconds,
             a.authorize_capture,
             a.max_packets,
+            a.capture_port,
         )
     except (ValueError, OSError, RuntimeError) as exc:
         p.error(str(exc))
+    except KeyboardInterrupt:
+        p.exit(130, "Stopped during capture startup\n")
     print(json.dumps(r, indent=2))
     if r["fatal_delivery_error"] or r["collection_errors"]:
         p.exit(2)

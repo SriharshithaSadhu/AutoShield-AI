@@ -85,6 +85,7 @@ class FlowEngine:
         self.expirations = []
         self.seen = OrderedDict()
         self.watermark = 0
+        self.packet_watermark = 0
         self.counters = dict(
             packets=0,
             unsupported=0,
@@ -145,8 +146,9 @@ class FlowEngine:
         if p.time_ns < self.watermark - self.reorder:
             self.counters["late_packets"] += 1
             return []
-        if p.time_ns < self.watermark:
+        if p.time_ns < self.packet_watermark:
             self.counters["out_of_order"] += 1
+        self.packet_watermark = max(self.packet_watermark, p.time_ns)
         output = self.advance(p.time_ns)
         if not p.flow_eligible:
             self.counters["unsupported"] += 1

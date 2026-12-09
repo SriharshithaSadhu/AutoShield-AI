@@ -299,9 +299,17 @@ def parse_tshark_fields(line: str, source_identity: str) -> Packet:
     if len(parts) != len(TSHARK_FIELDS):
         raise ValueError("TShark field count mismatch")
     d = dict(zip(TSHARK_FIELDS, parts))
-    integer = lambda key: (
-        int(d[key], 0) if d[key].startswith("0x") else int(d[key]) if d[key] else None
-    )
+
+    def integer(key):
+        value = d[key]
+        if not value:
+            return None
+        # TShark 5 emits boolean bit fields as True/False; older releases and
+        # documented fixtures can use 1/0. These are equivalent header values.
+        if value.lower() in ("true", "false"):
+            return int(value.lower() == "true")
+        return int(value, 0) if value.startswith("0x") else int(value)
+
     ns = int(Decimal(d["frame.time_epoch"]) * 1000000000)
     wire = integer("frame.len")
     captured = integer("frame.cap_len")

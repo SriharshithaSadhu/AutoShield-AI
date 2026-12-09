@@ -1,0 +1,5 @@
+{
+  "mode": "actual_retained_live_loopback_evidence",
+  "click_to_visible_persisted_finding_ms": 3043.4039000000002,
+  "scope": "Local browser automation action-to-visible-existing-evidence, including request/action/assertion overhead. Not pure render, WebSocket or live packet-to-alert latency."
+}

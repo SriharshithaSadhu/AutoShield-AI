@@ -182,26 +182,23 @@ def main():
                             break
                         time.sleep(0.2)
                     assert job["state"] == "completed", job
-                observations = api("live-observations?limit=200")
-                delays = []
-                for row in observations:
-                    if row["sensor_id"] == source["id"]:
-                        a = datetime.datetime.fromisoformat(
-                            row["received_at"].replace("Z", "+00:00")
-                        )
-                        b = datetime.datetime.fromisoformat(
-                            row["observed_at"].replace("Z", "+00:00")
-                        )
-                        delays.append((a - b).total_seconds() * 1000)
+                accounting = api(
+                    "sensors/"
+                    + source["id"]
+                    + "/benchmark-accounting?expected_accepted="
+                    + str(outcome["accepted_events"])
+                )
+                assert accounting["complete_accounting"], accounting
                 measurements.append(
                     {
                         "condition": "isolated_training" if loaded else "baseline",
                         "agent": outcome,
                         "api_summary_rtt_p95_ms": float(np.percentile(timings, 95)),
-                        "observed_to_receipt_p95_ms": (
-                            float(np.percentile(delays, 95)) if delays else None
-                        ),
-                        "delivered_socket_observations": len(delays),
+                        "observed_to_receipt_p95_ms": accounting[
+                            "poll_start_to_receipt_p95_ms"
+                        ],
+                        "delivered_socket_observations": accounting["retained_count"],
+                        "accounting": accounting,
                         "job_states_during_collection": sorted(set(states)),
                         "search_execution": (
                             job["result"].get("execution") if job else None

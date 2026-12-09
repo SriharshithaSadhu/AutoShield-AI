@@ -17,6 +17,7 @@ def build(output):
             "network/flows.py",
             "network/providers.py",
             "network/normalize.py",
+            "network/native.py",
         ]
     }
     sources["autoshield/__init__.py"] = (

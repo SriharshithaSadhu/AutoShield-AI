@@ -20,8 +20,10 @@ Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> 
 | Statistical reliability module | Not started | Selection-aware assumptions and repeated/dependent data must be addressed |
 | Live host socket telemetry / agent | Tested on Windows | Actual controlled loopback observation -> authenticated HTTP -> SQL -> live UI; bounded queues/state/body/retention, health, retry and revocation; minimal psutil-only zipapp tested |
 | Sensor/model compatibility | Tested | Actual model schema checked against available fields and observation semantics; all current live combinations rejected; structural match never implies verification |
-| Packet metadata / bounded flow aggregation | Reference tested and integrated | Classic-PCAP fixtures, bidirectional TCP/IPv6 UDP, timeouts/truncation/state bounds; TShark provider implemented but actual capture blocked by missing TShark/Npcap. Historical exporter equivalence unverified |
-| Behavioral and signature providers | Fixture tested and integrated | Causal fanout rule with benign controls; documented EVE-schema ingestion, not live Suricata execution or verified attack labels |
+| Packet metadata / bounded flow aggregation | Actual loopback TCP/UDP tested | 207 live packets, zero native/TShark reference mismatches, 21 completed and one partial segment; IPv6 remains reference tested. Historical exporter equivalence unverified |
+| Behavioral and signature providers | Actual local fanout control tested; signatures fixture tested | One finding/incident for intentional benign fanout, none in observed ordinary-control prefix; Suricata execution still unavailable, no attack-accuracy claim |
+| Native16 flow profile / preparation | Implemented, API and real-source extraction tested | Shared deterministic 16-feature transform; 21 eligible actual live segments; real-source pilot yielded zero admitted rows, labels unresolved; no native model trained |
+| Complete benchmark event accounting | Tested beyond dashboard limits | 601-row regression test, all 235 baseline/372 concurrent observations counted; retention gaps invalidate completeness |
 | Passive assets / incident evidence | Tested | Scoped endpoints/relationships, deduplication and supporting evidence API; no inferred OS/ownership or calibrated risk |
 | Network intelligence console | Browser tested | Source-mode separation, feature compatibility and unavailable detectors visible; no live ML qualification |
 | Isolated AutoML worker | Tested on Windows | Child process-tree RSS/CPU watchdog, cancellation, identity-checked cleanup; sampled budgets, not an OS memory sandbox. Concurrent socket benchmark saved with failures and improvement |
@@ -35,7 +37,7 @@ Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> 
 
 ## Next milestones
 
-1. Install/authorize TShark and capture on a controlled interface, then verify actual extraction against the existing packet references. Historical feature equivalence remains a separate gate. Establish trusted central TLS before remote enrollment.
+1. Preserve verified loopback capture and resolve the native source packet-length, label-mapping and state-cap coverage gates before a bounded native AutoML pilot. Historical feature equivalence remains a separate gate. Establish trusted central TLS before remote enrollment; no other interface is authorized by the loopback test.
 2. Preserve the tested CSE/NF dual-scenario lifecycle slice. CSE historical desktop resource evidence is available; genuinely independent validation and live collector measurements remain missing. The reference search detected only 10/1,176 attacks and remains rejected.
 3. Execute the prepared discovery/agent/runtime checks on the actual Pi when available, then address durable worker/spool, key rotation and operational safeguards in [the prioritized backlog](PRODUCT_BACKLOG.md).
 4. Keep live activation blocked until qualification evidence supports it. Evaluate adaptation against simpler fixed/scorer-only pipelines and keep detection quality separate from application correctness.

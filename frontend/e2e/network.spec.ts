@@ -44,6 +44,22 @@ test("network intelligence keeps provenance and unavailable detectors explicit",
     page.getByText("No qualified live ML model", { exact: false }),
   ).toBeVisible();
   await page
+    .getByText("First-run packet sensor setup", { exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", {
+      name: "Enroll selected packet sensor",
+      exact: true,
+    }),
+  ).toBeDisabled();
+  await expect(page.getByLabel("Authorized capture interface")).toHaveValue("");
+  await page
+    .getByRole("button", { name: "Native profile", exact: true })
+    .click();
+  await expect(
+    page.getByText('"profile": "autoshield_native16_v1"', { exact: false }),
+  ).toBeVisible();
+  await page
     .getByLabel("Telemetry provenance")
     .selectOption("reference_fixture");
   await page
@@ -58,7 +74,7 @@ test("network intelligence keeps provenance and unavailable detectors explicit",
     .getByRole("button", { name: "System health", exact: true })
     .click();
   await expect(
-    page.getByText('"live_capture_executed": false', { exact: false }),
+    page.getByText('"probe_performed_capture": false', { exact: false }),
   ).toBeVisible();
   expect(errors).toEqual([]);
   await page.screenshot({
