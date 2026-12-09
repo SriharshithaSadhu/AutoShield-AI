@@ -1,0 +1,15 @@
+{
+  "source_sha256": "b07d062a2f08da9730f98203f8183f21e3fcb722c9b1421a6e6602bd9c5b23c4",
+  "counts": {
+    "exported": 17946,
+    "partial": 17940,
+    "completed": 6,
+    "wire_flag_only_counterfactual_eligible": 6
+  },
+  "counterfactual_other_failures": {
+    "Native16 v1 requires completed segments": 17940
+  },
+  "maximum_recovered_share_of_exports": 0.00033433634236041456,
+  "decision": "Wire-length classification alone does not make this pilot viable. Completion/state-cap coverage and label mapping remain separate blockers. Native16 v1 admission remains unchanged.",
+  "scope": "Read-only counterfactual on copies of existing unlabelled development flow records; no extractor modification, labels, training, scoring or protected observations."
+}

@@ -60,6 +60,18 @@ The publisher documents wireless-header removal. Retained pre-removal wire lengt
 
 The [packet data audit](PACKET_DATA_AUDIT.md) records available raw captures, source terms, label provenance and blockers. No source currently passes this new native protocol's complete labeling/admission/split gates. Consequently **no native MOPSO/random pilot was launched**. Existing AutoML remains working and tested; attaching an incompatible 16-column dataset to the historical NF adapter would violate the contract.
 
+### Follow-up: packet completeness versus admission coverage
+
+An independent bounded Ethernet/IPv4 audit (`tools/audit_native_capture_lengths.py`) found **40,707/40,788 records contain the entire declared IP datagram**, despite all records advertising larger wire lengths. It verified **40,401 TCP checksums**, **44 UDP checksums** and **40,632 IP header checksums**. There are also **29 incomplete declared IP datagrams**, **215 invalid TCP checksums** and **104 invalid IP header checksums**; categories overlap and do not sum to the record total. Checksums establish limited byte consistency, not authenticity, correct attack labels or capture completeness. The exact cause of each wire-length gap is still unresolved, but wholesale missing-IP-data claims would contradict this evidence.
+
+A read-only counterfactual removed only the `capture_truncated` flag from copies of prepared flow records. It could admit just **6/17,946 exports (0.0334%)**; the other **17,940 remain partial**. This is not permission to relax admission. Fixing only this quality flag would not make the pilot scientifically usable: completion/state-cap coverage and label mapping are independent blockers. Native16 v1, source captures, labels, model parameters and protected data are unchanged. The bounded audit and counterfactual are reproducible together:
+
+```text
+python tools/audit_native_capture_lengths.py --pcap SOURCE.pcap --flow-jsonl PRIVATE_NATIVE_OUTPUT/flows.jsonl --output platform_state/source_followup.json
+```
+
+See `native_source_followup.json` for the combined counts and scope. A constructed valid-checksum reference distinguishes missing IP bytes from a fully stored datagram with a larger original wire length; a second test ensures the counterfactual never admits partial records. This result argues against spending the next campaign on a metadata-only fix, and does not establish the cause of historical NF model failures.
+
 ## Complete accounting and performance
 
 The prior dashboard query sampled only the latest 200 observations. `/api/sensors/{id}/benchmark-accounting?expected_accepted=N` now measures every retained observation for a dedicated benchmark sensor and compares it with the agent total. Retention gaps explicitly invalidate completeness. A 601-event test verifies it exceeds dashboard limits. Histories/retention remain bounded; the endpoint is not an unlimited event store.
@@ -76,7 +88,7 @@ The existing page now provides first-run dependency guidance, explicit interface
 
 Suricata is not installed on Windows or the available Ubuntu WSL instance; its status remains documented-schema adapter tested. No package or privileged service was installed. See the data/deployment audit for exact optional Linux setup. No physical Pi measurements were made. The telemetry-only bundle remains free of training/model dependencies and includes the pure-Python native contract; it is not an edge inference release.
 
-Local verification: **68 Python tests pass**, **6 browser tests pass**, production frontend build passes. Existing matplotlib deprecation and approximately 821-kB bundle warnings remain. Historical preservation confirms **601 overlapping ledger entries unchanged**. The **473,085 protected UNSW observations remain unscored**. Final CI status is reported with the pushed commit, not inferred from local results.
+Local verification: **70 Python tests pass** including the two source-audit follow-up tests, **6 browser tests pass**, production frontend build passes. Existing matplotlib deprecation and approximately 822-kB bundle warnings remain. Historical preservation confirms **601 overlapping ledger entries unchanged**. The **473,085 protected UNSW observations remain unscored**. Final CI status is reported with the pushed commit, not inferred from local results.
 
 Reproduce with explicit authorization:
 

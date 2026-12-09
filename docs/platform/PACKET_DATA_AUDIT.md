@@ -13,6 +13,8 @@ Timestamps, endpoint roles and label events must be checked against source-speci
 
 No native classifier was trained. The preparation tool persists `label=null`, `label_status=unmapped` and `training_permitted=false`, preserving ineligible flows and incomplete manifests. Controlled benign echo/fanout traffic is operational evidence, not fabricated attack training data.
 
+The focused follow-up now distinguishes wire accounting from IP completeness: 40,707 records in the small IoT-NID pilot contain their complete declared IPv4 datagrams. Correcting only the wire-length quality flag could recover at most six completed native segments; state-cap/EOF partials and unresolved label mapping remain. [Combined reproducible audit](native_source_followup.json). No extraction/admission policy was changed and checksum validity is not a label oracle.
+
 ## Optional real Suricata validation setup
 
 Windows and the existing Ubuntu WSL instance have no Suricata executable. The WSL user is unprivileged; no sudo install was attempted. Prefer a maintained Linux host or the future Pi, initially with offline processing of the private benign reference PCAP. Follow [official stable installation instructions](https://docs.suricata.io/en/suricata-8.0.3/install.html) and [EVE schema](https://docs.suricata.io/en/suricata-8.0.3/output/eve/eve-json-format.html).

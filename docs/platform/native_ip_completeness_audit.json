@@ -1,0 +1,28 @@
+{
+  "source_sha256": "b07d062a2f08da9730f98203f8183f21e3fcb722c9b1421a6e6602bd9c5b23c4",
+  "counts": {
+    "records": 40788,
+    "wire_exceeds_stored": 40788,
+    "ipv4_headers": 40736,
+    "ip_header_checksum_valid": 40632,
+    "declared_ip_datagram_fully_stored": 40707,
+    "wire_gap_but_ip_complete": 40707,
+    "other_protocol_not_transport_verified": 19,
+    "tcp_checksum_valid": 40401,
+    "tcp_checksum_invalid": 215,
+    "udp_checksum_valid": 44,
+    "ip_header_checksum_invalid": 104,
+    "not_ipv4": 46,
+    "fragmented_not_transport_verified": 28,
+    "declared_ip_datagram_not_fully_stored": 29,
+    "invalid_ip_header": 5,
+    "short_ip_header": 1
+  },
+  "wire_minus_stored_histogram": {
+    "48": 19896,
+    "44": 20532,
+    "52": 345,
+    "25": 15
+  },
+  "scope": "Independent stored-IPv4-byte and checksum audit. A complete valid datagram can coexist with a link-layer wire-length discrepancy. Checksums do not verify labels, source authenticity, chronology or capture completeness. No source correction, admission change, labels or model scores."
+}
