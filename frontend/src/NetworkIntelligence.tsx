@@ -89,6 +89,7 @@ export default function NetworkIntelligence({
   const [view, setView] = useState("Observations");
   const [summary, setSummary] = useState<Summary>();
   const [rows, setRows] = useState<Row[]>([]);
+  const [rowsContext, setRowsContext] = useState("");
   const [capabilities, setCapabilities] = useState<Row>();
   const [sensors, setSensors] = useState<Row[]>([]);
   const [detail, setDetail] = useState<unknown>();
@@ -157,6 +158,7 @@ export default function NetworkIntelligence({
           sensorRows.filter((row) => (row.source_mode ?? "live") === mode),
         );
         setRows(Array.isArray(result) ? result : [result as Row]);
+        setRowsContext(`${mode}/${view}`);
       } catch (e) {
         if (current) setError(String(e));
       } finally {
@@ -328,6 +330,7 @@ export default function NetworkIntelligence({
         </pre>
       )}
       {view !== "System health" &&
+        rowsContext === `${mode}/${view}` &&
         rows.map((row, i) => (
           <article key={String(row.id ?? i)} className="panel">
             {view === "Coverage" && <CoverageView row={row} />}

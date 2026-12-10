@@ -21,3 +21,8 @@ Already implemented: authenticated enrollment/ingestion, 64-event/128-KiB reques
 ## December 9 network milestone update
 
 Packet/flow reference extraction, a TShark provider, EVE-schema ingestion, a causal fanout heuristic, passive assets, evidence-linked incidents and a source-scoped console are implemented. Training now runs in an owned process tree with sampled budgets and cancellation. This replaces the earlier not-started status for those engineering foundations; live capture, historical exporter parity, real Suricata operation, durable offline buffering, sustained-load reliability and actual Pi testing remain open. See [the measured checkpoint](MILESTONE_2026-12-09.md).
+
+
+## December 10 measured update
+
+[Multi-resolution results](MULTIRESOLUTION_2026-12-10.md) supersede the earlier not-started status for actual loopback capture and bounded window/coverage integration. Prioritize one verified CTU-SME-11 label-mapping pilot, remaining collector saturation, longer operational soak and physical Pi testing. Resolution-priority delivery preserves aggregate summaries in the small lab while raw detail can be lost; one repeat lost ten collector packets. No native training, durable spool, hard OS worker isolation or production qualification is implied.

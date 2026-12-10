@@ -59,9 +59,38 @@ test("network intelligence keeps provenance and unavailable detectors explicit",
   await expect(
     page.getByText('"profile": "autoshield_native16_v1"', { exact: false }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Coverage", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Observation coverage, not measured security coverage",
+    }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "test-results/network-live-coverage.png",
+    fullPage: true,
+  });
   await page
     .getByLabel("Telemetry provenance")
     .selectOption("reference_fixture");
+  await page
+    .getByRole("button", { name: "Window profile", exact: true })
+    .click();
+  await expect(
+    page.getByText('"profile": "autoshield_window12_v1"', { exact: false }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Coverage", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Observation coverage, not measured security coverage",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Actual ML inference attempts: 0", { exact: false }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "test-results/network-coverage.png",
+    fullPage: true,
+  });
   await page
     .getByRole("button", { name: "Feature compatibility", exact: true })
     .click();

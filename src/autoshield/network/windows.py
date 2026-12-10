@@ -101,6 +101,7 @@ class WindowEngine:
         self.diversity_cap = diversity_cap
         self.start = observation_start_ns
         self.watermark = 0
+        self.finished = False
         self.capacity_closed_through = -1
         self.buckets = {}
         self.counters = Counter(
@@ -166,6 +167,10 @@ class WindowEngine:
         return [self.export(self.buckets.pop(k), "watermark") for k in keys]
 
     def observe(self, packet, new_flows=0, flow_evictions=0):
+        if self.finished:
+            raise RuntimeError(
+                "Capture boundary finalized; start a new window engine/session"
+            )
         self.counters["input_packets"] += 1
         output = self.advance(packet.time_ns)
         if (
@@ -242,10 +247,13 @@ class WindowEngine:
         return output
 
     def finish(self):
+        if self.finished:
+            return []
         rows = [
             self.export(self.buckets[k], "capture_end") for k in sorted(self.buckets)
         ]
         self.buckets.clear()
+        self.finished = True
         return rows
 
 

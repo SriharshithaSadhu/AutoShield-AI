@@ -1,5 +1,13 @@
 # Edge and Raspberry Pi preparation
 
+## Board, power and microSD only
+
+Initial setup can be headless over Wi-Fi **if the actual Pi model has usable Wi-Fi**. Following [official setup guidance](https://www.raspberrypi.com/documentation/computers/getting-started.html), use Raspberry Pi Imager on the central computer to configure the correct board/OS, a unique hostname/user, Wi-Fi SSID/country and SSH public-key access before writing the intended microSD. Verify the selected physical card before writing; this repository does not flash storage. No Ethernet cable, monitor, case or cooling is assumed. A board without Wi-Fi needs an additional supported connection method.
+
+Place the uncased board on a stable nonconductive surface. Discover its model/architecture/RAM and reachable address; verify the SSH host key through a trusted local setup. Use verified HTTPS for enrollment, keeping the operator credential central. Begin with a short low-rate telemetry-only workload and record both `vcgencmd measure_temp` and `vcgencmd get_throttled` when available, plus before/after timestamps and OS thermal readings. Stop an overheating or throttled trial and report it; do not run a long stress workload without cooling. Wi-Fi observes the host/interface's permitted traffic, not the whole LAN.
+
+The window agent supports `--flow-state-cap`, `--delivery-policy` and explicit protocol-specific capture-port filters. Start conservatively and measure actual memory, drop counters and temperatures before raising capacity. Default priority delivery has 320 queue slots plus 32 pending records; bounded collector buffering is separate. Window profile v1 uses one-second windows and two-second lateness, so no one-second alert deadline is promised. Physical Pi throughput, thermal stability, capture permissions and shutdown remain unmeasured.
+
 No Raspberry Pi measurement has been made. Model, RAM, OS, Python and network topology are deliberately discovered rather than assumed. The current Windows measurements are explicitly desktop records.
 
 ## Lightweight telemetry agent

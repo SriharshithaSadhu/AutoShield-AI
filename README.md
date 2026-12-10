@@ -1,5 +1,7 @@
 # AutoShield AI
 
+**Latest engineering milestone:** [Multi-resolution observation, resource pressure and measured delivery tradeoffs](docs/platform/MULTIRESOLUTION_2026-12-10.md). Bounded packet/window/flow paths now expose eligibility and losses independently. See the report's graphs and raw trials; live ML qualification remains pending.
+
 ## AutoML and live telemetry application
 
 A local **React/TypeScript + FastAPI** console connects historical replay to native detection, SQL persistence, authenticated APIs, WebSocket updates, feedback and audit records. A content-addressed model registry evaluates typed evidence, requires explicit approval for eligible profile changes, pins running jobs to their model version and supports transactional rollback. No detector is qualified for live deployment.

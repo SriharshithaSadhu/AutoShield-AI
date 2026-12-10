@@ -24,6 +24,9 @@ def test_window_closure_is_causal_and_late_data_cannot_rewrite_it():
     assert engine.observe(packet(1.2)) == []
     assert engine.counters["late_packets"] == 1 and first["packet_count"] == 1
     assert all(row["partial"] for row in engine.finish())
+    assert engine.finish() == []
+    with pytest.raises(RuntimeError):
+        engine.observe(packet(2.2))
 
 
 def test_bounded_diversity_and_capacity_do_not_recreate_evicted_window():
@@ -129,3 +132,29 @@ def test_resolution_priority_reserves_window_capacity_at_equal_total_budget():
         fifo.put_nowait(window)
     priority.put_nowait(window)
     assert priority.get_nowait() == window
+
+
+def test_authenticated_refresh_hint_preserves_window_mode(tmp_path):
+    app = create_app("sqlite:///" + str(tmp_path / "hint.db"), TOKEN)
+    with TestClient(app) as client:
+        source = enroll(client)
+        with client.websocket_connect("/api/events") as ws:
+            ws.send_json({"token": TOKEN})
+            assert ws.receive_json()["type"] == "overview"
+            assert ws.receive_json()["type"] == "network_changed"
+            engine = WindowEngine("hint", observation_start_ns=0)
+            engine.observe(packet(1.1))
+            event = wrap_window(
+                engine.advance(4000000000)[0], "fixture0", "hint", "reference_fixture"
+            )
+            assert send(client, source, [event]).status_code == 200
+            assert ws.receive_json()["type"] == "overview"
+            hint = ws.receive_json()
+            assert hint["type"] == "network_changed"
+            assert hint["modes"] == ["reference_fixture"]
+            assert hint["server_sent_wall_ns"] > 0
+        coverage = client.get(
+            "/api/network/coverage?mode=reference_fixture", headers=AUTH
+        ).json()
+        assert coverage["retained_observations_by_resolution"]["window_summary"] == 1
+        assert coverage["actual_ml_inference_attempts"] == 0

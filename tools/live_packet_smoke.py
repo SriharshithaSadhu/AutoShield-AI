@@ -493,7 +493,22 @@ def main():
             "workload_seconds": args.workload_seconds,
             "window_attempt_threshold_per_s": 50,
             "total_queue_record_budget": 320,
-            "workload_revision": "v2_unpaced_benign_burst_adaptive_sender",
+            "workload_revision": "v3_unpaced_benign_burst_adaptive_collector_and_sender",
+        }
+        report["packet_accounting"] = {
+            "reference_packets": len(native),
+            "live_parsed_packets": result["collector"]["parsed_packets"],
+            "live_vs_reference_count_matches": len(native)
+            == result["collector"]["parsed_packets"],
+            "collector_queue_drops": result["collector"]["queue_dropped"],
+            "processed_flow_input_packets": result["flow_counters"]["packets"],
+            "processed_window_input_packets": result["window_counters"][
+                "input_packets"
+            ],
+            "retained_packet_details": report["live_summary"][
+                "retained_observation_counts"
+            ].get("packet_metadata", 0),
+            "scope": "Distinct capture sessions can disagree; do not infer zero kernel loss. Raw-detail delivery loss is separate from collector loss and aggregation coverage.",
         }
         report["scenario_events"] = scenario_events
         report["workload_errors"] = burst_errors

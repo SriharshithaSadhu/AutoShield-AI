@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "python_tests": {
+    "passed": 79,
+    "warnings": 12,
+    "seconds": 31.18
+  },
+  "playwright": {
+    "passed": 6,
+    "seconds": 42.5
+  },
+  "frontend_build": "passed; existing large chunk warning",
+  "native16_and_flow_engine_files": "unchanged from 744448a",
+  "historical_ledger_entries_unchanged": 601,
+  "protected_rows_scored": 0,
+  "native_models_trained": 0,
+  "physical_pi_tested": false,
+  "suricata_real_execution": false,
+  "limitations": [
+    "Short bounded benign loopback trials, not attack evaluation or long soak",
+    "Priority repeat lost 10 collector packets",
+    "Kernel capture drops unknown",
+    "No qualified native live classifier"
+  ]
+}

@@ -146,6 +146,41 @@ def run(
     )
     peak_occupancy = 0
     process = psutil.Process()
+    cpu_started = sum(process.cpu_times()[:2])
+    resource_stop = threading.Event()
+    resources = {
+        "sampled_peak_agent_rss_bytes": process.memory_info().rss,
+        "sampled_peak_capture_tree_rss_bytes": None,
+        "sampled_capture_cpu_s": None,
+    }
+
+    def sample_resources():
+        while not resource_stop.wait(0.2):
+            resources["sampled_peak_agent_rss_bytes"] = max(
+                resources["sampled_peak_agent_rss_bytes"], process.memory_info().rss
+            )
+            if provider and provider.process and provider.process.poll() is None:
+                try:
+                    root = psutil.Process(provider.process.pid)
+                    members = [root] + root.children(recursive=True)
+                    rss = cpu = 0
+                    for member in members:
+                        try:
+                            rss += member.memory_info().rss
+                            cpu += sum(member.cpu_times()[:2])
+                        except psutil.NoSuchProcess:
+                            pass
+                    resources["sampled_peak_capture_tree_rss_bytes"] = max(
+                        resources["sampled_peak_capture_tree_rss_bytes"] or 0, rss
+                    )
+                    resources["sampled_capture_cpu_s"] = max(
+                        resources["sampled_capture_cpu_s"] or 0, cpu
+                    )
+                except psutil.Error:
+                    pass
+
+    resource_thread = threading.Thread(target=sample_resources, daemon=True)
+    resource_thread.start()
     counters = {
         "observed_events": 0,
         "queue_dropped": 0,
@@ -246,7 +281,8 @@ def run(
                                 "Capture process exited; check permissions and local TShark installation"
                             )
                         break
-                    stop.wait(0.05)
+                    if provider.health()["queue_depth"] == 0:
+                        stop.wait(0.05)
         except (ValueError, OSError, RuntimeError) as exc:
             counters["collection_errors"] += 1
             last_error = str(exc)[:200]
@@ -355,6 +391,8 @@ def run(
                     break
                 if buffer.empty() and not pending or time.perf_counter() > deadline:
                     break
+        resource_stop.set()
+        resource_thread.join(timeout=1)
     return {
         "provider": "native_pcap_v1" if pcap else "tshark_fields_v1",
         "capture_filter": None if pcap else provider.capture_filter,
@@ -380,6 +418,11 @@ def run(
         "last_error": last_error,
         "wall_s": time.perf_counter() - started,
         "rss_bytes": process.memory_info().rss,
+        "resources": {
+            **resources,
+            "process_cpu_delta_s": sum(process.cpu_times()[:2]) - cpu_started,
+            "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements.",
+        },
         "scope": "Header metadata and first-observed-direction flow segments. Offline/reference input is not live capture; no ML or verified attack labels.",
     }
 

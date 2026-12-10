@@ -56,6 +56,7 @@ def report(S, mode):
             c = h.get("collector_counters", {})
             reasons = []
             for condition, reason in [
+                (c.get("queue_dropped", 0) > 0, "collector_packet_queue_loss"),
                 (h.get("queue_dropped", 0) > 0, "agent_delivery_queue_loss"),
                 (h.get("collection_errors", 0) > 0, "collection_error"),
                 (c.get("parse_errors", 0) > 0, "packet_parse_loss"),

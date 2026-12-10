@@ -28,3 +28,8 @@ suricata --build-info
 ```
 
 Package installation may configure a service: review/stop automatic capture before choosing an authorized interface. Do not enable a live service on all interfaces. Record package version, configuration hash, ruleset origin/license/hash and checksum/offload policy. First run offline: `suricata -r PRIVATE_CONTROLLED.pcap -S REVIEWED_TEST.rules -l PRIVATE_OUTPUT_DIRECTORY --runmode single`. Validate genuine EVE output with the existing allowlist adapter; rules matching an intentionally benign test payload prove engine execution only. They are not attacks or training labels. This command has not been executed locally because the engine is absent. Rule/configuration validity and actual permissions remain installation-specific acceptance gates.
+
+
+## December 10 decision
+
+Select only CTU-SME-11 for the next bounded source/session label-membership audit. No new download or training was performed. Background remains unresolved and neither Zeek-flow labels nor scenario filenames are transferred automatically to native windows/flows. Native declarations require verified extraction, label membership and frozen disjoint partitions before execution. Windows and unprivileged Ubuntu WSL still have no Suricata/Zeek executable; real engine validation remains pending operator setup.

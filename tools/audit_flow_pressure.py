@@ -197,6 +197,14 @@ if __name__ == "__main__":
         },
         "runs": runs,
         "no_training_or_admission_changes": True,
+        "window_features_identical_across_caps": (
+            len({r["window_feature_sha256"] for r in runs}) == 1
+            if a.with_windows
+            else None
+        ),
+        "packet_accounting_passed_all_caps": all(
+            r["packet_accounting_matches"] for r in runs
+        ),
     }
     if a.output:
         a.output.parent.mkdir(parents=True, exist_ok=True)

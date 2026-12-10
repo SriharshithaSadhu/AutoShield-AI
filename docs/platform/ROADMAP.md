@@ -1,5 +1,7 @@
 # Unified research and product roadmap
 
+Latest: [December 10 multi-resolution checkpoint](MULTIRESOLUTION_2026-12-10.md). Window intelligence, separate eligibility/loss accounting and pressure findings are integrated and locally tested. Native ML qualification, genuine signature-engine execution and physical Pi measurements remain blocked.
+
 Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> Tested -> Experimentally validated**. A passing software test does not promote a detector to experimental validation. Status is per capability, not a blanket label for the whole system.
 
 | Capability | Current status | Acceptance evidence / next gate |
