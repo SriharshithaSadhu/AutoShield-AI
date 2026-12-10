@@ -17,8 +17,16 @@ class SearchRequest(BaseModel):
     algorithm: Literal["fixed_reference_bank", "mopso", "random"] = (
         "fixed_reference_bank"
     )
-    dataset: Literal["nf_ton_iot_v3_development"] = "nf_ton_iot_v3_development"
-    telemetry_profile: Literal["nf_physical14"] = "nf_physical14"
+    dataset: Literal["nf_ton_iot_v3_development", "registered_native"] = (
+        "nf_ton_iot_v3_development"
+    )
+    telemetry_profile: Literal[
+        "nf_physical14",
+        "autoshield_native16_v1",
+        "autoshield_window12_v1",
+        "future_prefix",
+    ] = "nf_physical14"
+    native_dataset_id: str | None = Field(default=None, pattern="^[a-f0-9]{64}$")
     candidate_budget: int = Field(default=2, ge=2, le=16)
     fit_rows: int = Field(default=5000, ge=500, le=10000)
     validation_rows: int = Field(default=2000, ge=500, le=5000)
@@ -28,12 +36,25 @@ class SearchRequest(BaseModel):
     classifiers: list[Literal["lightgbm", "extra_trees"]] = Field(
         default_factory=lambda: ["lightgbm", "extra_trees"], min_length=1, max_length=2
     )
-    feature_min: int = Field(default=4, ge=1, le=14)
-    feature_max: int = Field(default=14, ge=1, le=14)
+    feature_min: int = Field(default=4, ge=1, le=64)
+    feature_max: int = Field(default=14, ge=1, le=64)
     constraints: SearchLimits = Field(default_factory=SearchLimits)
 
     @model_validator(mode="after")
     def valid_space(self):
+        if self.telemetry_profile == "nf_physical14":
+            if (
+                self.dataset != "nf_ton_iot_v3_development"
+                or self.native_dataset_id is not None
+                or self.feature_max > 14
+            ):
+                raise ValueError(
+                    "Historical NF adapter only accepts its audited 14-feature dataset"
+                )
+        elif self.dataset != "registered_native" or self.native_dataset_id is None:
+            raise ValueError(
+                "Native representations require a separately registered dataset identity; never reuse the NF adapter"
+            )
         if self.feature_min > self.feature_max or len(set(self.classifiers)) != len(
             self.classifiers
         ):

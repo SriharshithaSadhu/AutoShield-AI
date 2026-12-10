@@ -14,6 +14,10 @@ def main():
             if job is None or job.state != "queued":
                 return
             algorithm = job.request.get("algorithm", "fixed_reference_bank")
+            if job.request.get("telemetry_profile", "nf_physical14") != "nf_physical14":
+                raise ValueError(
+                    "No native dataset adapter verified; historical NF worker cannot execute this profile"
+                )
         if algorithm == "fixed_reference_bank":
             from .search import run_search as run
         else:

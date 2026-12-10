@@ -2,7 +2,7 @@
 
 from typing import Protocol
 from sqlalchemy import select
-import uuid, time
+import uuid, time, os
 from .store import NetworkEvent, Detection, Incident, ObservedAsset, Relationship
 
 
@@ -98,11 +98,101 @@ class SuricataSignature:
         }
 
 
-PROVIDERS = (RemoteFanout(), SuricataSignature())
+class WindowAttemptBurst:
+    detector_id = "window_connection_attempt_burst"
+    version = "1"
+
+    def inspect(self, s, event):
+        if event.telemetry_type != "window_summary":
+            return None
+        d = event.data["data"]
+        if d["partial"]:
+            return None
+        threshold = int(os.getenv("AUTOSHIELD_WINDOW_ATTEMPT_THRESHOLD", "50"))
+        if not 1 <= threshold <= 100000:
+            raise ValueError("Invalid operator window threshold")
+        rate = d["syn_without_ack"] / (d["span_ns"] / 1e9)
+        if rate < threshold:
+            return None
+        return {
+            "detector_id": self.detector_id,
+            "detector_version": self.version,
+            "evidence_source": "window_summary",
+            "category": "observed_connection_attempt_burst",
+            "severity": "informational",
+            "severity_semantics": "Unverified rate heuristic, not maliciousness or calibrated probability",
+            "supporting_observations": [event.observation_id]
+            + d["supporting_packet_ids"],
+            "sensor_id": event.sensor_id,
+            "timestamp_ns": event.event_ns,
+            "qualification": "experimental_heuristic",
+            "verification_status": "unverified",
+            "scope": "sensor_interface_global",
+            "threshold_syn_without_ack_per_s": threshold,
+            "observed_syn_without_ack_per_s": rate,
+            "explanation": f'Observed {d["syn_without_ack"]} TCP SYN-without-ACK packets in {d["span_ns"]/1e9:g}s, threshold {threshold}/s. These are attempt indicators, not unique connections. Legitimate parallel activity can trigger this.',
+            "quality_packets": d["quality_packets"],
+            "unknown_tcp_flags": d["unknown_tcp_flags"],
+            "ground_truth_label": None,
+        }
+
+
+class WindowFlowPressure:
+    detector_id = "window_flow_state_pressure"
+    version = "1"
+
+    def inspect(self, s, event):
+        if (
+            event.telemetry_type != "window_summary"
+            or event.data["data"]["flow_evictions"] == 0
+        ):
+            return None
+        d = event.data["data"]
+        return {
+            "detector_id": self.detector_id,
+            "detector_version": self.version,
+            "evidence_source": "window_summary",
+            "category": "operational_flow_state_pressure",
+            "severity": "operational_warning",
+            "severity_semantics": "Monitoring degradation, not a security classification",
+            "supporting_observations": [event.observation_id]
+            + d["supporting_packet_ids"],
+            "sensor_id": event.sensor_id,
+            "timestamp_ns": event.event_ns,
+            "qualification": "operational_condition",
+            "verification_status": "observed_counter_not_attack_label",
+            "scope": "sensor_interface_global",
+            "explanation": f'Flow state capacity caused {d["flow_evictions"]} evictions in this observed window; {d["new_flow_segments"]} new flow segments. Completed-flow coverage is degraded; this does not imply malicious traffic.',
+            "window_partial": d["partial"],
+            "ground_truth_label": None,
+        }
+
+
+PROVIDERS = (
+    RemoteFanout(),
+    SuricataSignature(),
+    WindowAttemptBurst(),
+    WindowFlowPressure(),
+)
 
 
 def provider_status():
     return [
+        dict(
+            id="window_connection_attempt_burst",
+            version="1",
+            available=True,
+            status="experimental heuristic; complete windows only",
+            threshold_syn_without_ack_per_s=int(
+                os.getenv("AUTOSHIELD_WINDOW_ATTEMPT_THRESHOLD", "50")
+            ),
+        ),
+        dict(
+            id="window_flow_state_pressure",
+            version="1",
+            available=True,
+            status="operational warning, not security classification",
+        ),
         dict(
             id="remote_ip_fanout",
             version="1",
@@ -204,6 +294,19 @@ def enrich(s, event):
         if finding is None:
             continue
         finding["first_decision_time_ns"] = time.time_ns()
+        finding["first_event_time_reference"] = (
+            (
+                "window_last_observed_packet"
+                if event.data["data"]["partial"]
+                else "window_end"
+            )
+            if event.telemetry_type == "window_summary"
+            else (
+                "packet_capture_time"
+                if event.telemetry_type == "packet_metadata"
+                else "external_or_socket_observation_time"
+            )
+        )
         finding["decision_time_scope"] = (
             "Server wall clock after provider decision, before transaction commit; not alert delivery time"
         )
@@ -217,7 +320,7 @@ def enrich(s, event):
                 Detection.mode == event.mode,
                 Detection.provider == provider.detector_id,
                 Detection.source_kind == event.telemetry_type,
-                Detection.source == event.source,
+                Detection.source == (event.source or "unknown"),
                 Detection.category == finding["category"],
                 Detection.last_ns >= event.event_ns - 60_000_000_000,
                 Detection.last_ns <= event.event_ns,
@@ -231,6 +334,9 @@ def enrich(s, event):
                 **finding,
                 "first_decision_time_ns": previous.evidence.get(
                     "first_decision_time_ns", finding["first_decision_time_ns"]
+                ),
+                "first_event_time_reference": previous.evidence.get(
+                    "first_event_time_reference", finding["first_event_time_reference"]
                 ),
                 "supporting_observations": list(
                     dict.fromkeys(

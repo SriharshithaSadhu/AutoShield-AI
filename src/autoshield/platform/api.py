@@ -426,6 +426,11 @@ def create_app(
 
     @app.post("/api/searches", status_code=202, dependencies=[Depends(authorized)])
     def start_search(body: SearchRequest, tasks: BackgroundTasks):
+        if body.telemetry_profile != "nf_physical14":
+            raise HTTPException(
+                409,
+                "Native representation contract exists, but no verified labeled dataset/adapter is registered for training. No native job was queued.",
+            )
         if not search_available():
             raise HTTPException(
                 409,
@@ -622,6 +627,35 @@ def create_app(
                 await ws.send_json(
                     {"type": "overview", "data": await asyncio.to_thread(overview)}
                 )
+                from .store import NetworkEvent
+
+                def network_watermarks():
+                    with S() as s:
+                        return dict(
+                            s.execute(
+                                select(
+                                    NetworkEvent.mode, func.max(NetworkEvent.id)
+                                ).group_by(NetworkEvent.mode)
+                            ).all()
+                        )
+
+                watermarks = await asyncio.to_thread(network_watermarks)
+                if watermarks != getattr(ws, "network_watermarks", None):
+                    import time
+
+                    before = getattr(ws, "network_watermarks", {})
+                    await ws.send_json(
+                        {
+                            "type": "network_changed",
+                            "modes": [
+                                m for m in watermarks if watermarks[m] != before.get(m)
+                            ],
+                            "last_observation_by_mode": watermarks,
+                            "server_sent_wall_ns": time.time_ns(),
+                            "scope": "Coalesced refresh hint, not a durable per-alert delivery queue",
+                        }
+                    )
+                    ws.network_watermarks = watermarks
                 await asyncio.sleep(1)
         except (WebSocketDisconnect, asyncio.TimeoutError, RuntimeError, ValueError):
             pass

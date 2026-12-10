@@ -39,6 +39,9 @@ class NetworkHealth(BaseModel):
     collecting: bool
     observed_events: int = Field(ge=0)
     queue_dropped: int = Field(ge=0)
+    packet_queue_dropped: int = Field(default=0, ge=0)
+    summary_queue_dropped: int = Field(default=0, ge=0)
+    window_queue_dropped: int = Field(default=0, ge=0)
     delivery_errors: int = Field(ge=0)
     queue_depth: int = Field(ge=0, le=1024)
     collection_errors: int = Field(ge=0)
@@ -49,6 +52,10 @@ class NetworkHealth(BaseModel):
 
     collector_counters: dict[str, int] = Field(default_factory=dict, max_length=32)
     flow_counters: dict[str, int] = Field(default_factory=dict, max_length=32)
+    window_counters: dict[str, int] = Field(default_factory=dict, max_length=32)
+    flow_state_capacity: int = Field(default=1024, ge=1, le=16384)
+    peak_flow_occupancy: int = Field(default=0, ge=0, le=16384)
+    delivery_policy: Literal["unreported", "fifo", "resolution_priority"] = "unreported"
     queue_wait_p95_ms: float | None = Field(default=None, ge=0)
     serialization_p95_ms: float | None = Field(default=None, ge=0)
     http_roundtrip_p95_ms: float | None = Field(default=None, ge=0)
@@ -199,6 +206,80 @@ def enforce_retention(s):
 
 
 def install_network_api(app, S, authorized):
+    from .representations import NativeDatasetDeclaration
+
+    @app.get("/api/network/representations", dependencies=[Depends(authorized)])
+    def representation_catalog():
+        from .representations import catalog
+
+        return catalog()
+
+    @app.post(
+        "/api/network/native-datasets/check-declaration",
+        dependencies=[Depends(authorized)],
+    )
+    def check_native_declaration(body: NativeDatasetDeclaration):
+        from .representations import readiness
+
+        return readiness(body)
+
+    @app.get("/api/network/coverage", dependencies=[Depends(authorized)])
+    def detection_coverage(mode: Mode = "live"):
+        from .coverage import report
+
+        return report(S, mode)
+
+    @app.get("/api/network/window-delivery/{sid}", dependencies=[Depends(authorized)])
+    def window_delivery(
+        sid: uuid.UUID, expected_windows: int = Query(ge=0, le=1000000)
+    ):
+        count = packets = partial = 0
+        latencies = []
+        with S() as s:
+            for row in s.scalars(
+                select(NetworkEvent)
+                .where(
+                    NetworkEvent.sensor_id == str(sid),
+                    NetworkEvent.telemetry_type == "window_summary",
+                )
+                .execution_options(yield_per=128)
+            ):
+                d = row.data["data"]
+                count += 1
+                packets += d["packet_count"]
+                partial += d["partial"]
+                dt = datetime.fromisoformat(row.received_at.replace("Z", "+00:00"))
+                epoch = dt - datetime(1970, 1, 1, tzinfo=timezone.utc)
+                receipt = (
+                    epoch.days * 86400 + epoch.seconds
+                ) * 1000000000 + epoch.microseconds * 1000
+                if not d["partial"]:
+                    latencies.append((receipt - d["end_ns"]) / 1e6)
+        latencies.sort()
+        k = (len(latencies) - 1) * 0.95 if latencies else 0
+        i = int(k)
+        return {
+            "retained_windows": count,
+            "expected_exported_windows": expected_windows,
+            "complete_delivery_of_exported_windows": count == expected_windows,
+            "summarized_ip_packets": packets,
+            "partial_windows": partial,
+            "complete_window_end_to_receipt_p95_ms": (
+                latencies[i]
+                + (latencies[min(i + 1, len(latencies) - 1)] - latencies[i]) * (k - i)
+                if latencies
+                else None
+            ),
+            "negative_clock_differences": sum(v < 0 for v in latencies),
+            "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness.",
+        }
+
+    @app.get("/api/network/window-profile", dependencies=[Depends(authorized)])
+    def window_profile():
+        from autoshield.network.windows import contract
+
+        return contract()
+
     @app.get("/api/network/native-profile", dependencies=[Depends(authorized)])
     def native_profile():
         from autoshield.network.native import contract
@@ -260,6 +341,7 @@ def install_network_api(app, S, authorized):
                 "signature_alert",
                 "behavioral_observation",
                 "sensor_health",
+                "window_summary",
             ],
             "visibility": "Agent-declared capture provenance is not device attestation. No current historical exporter equivalence or live IDS qualification.",
         }
@@ -333,6 +415,7 @@ def install_network_api(app, S, authorized):
                 allowed = {spec.provider, "sensor_health_v1"}
                 if spec.provider in ["native_pcap_v1", "tshark_fields_v1"]:
                     allowed.add("autoshield_flow_v1")
+                    allowed.add("autoshield_window_v1")
                 if (
                     data["provenance"]["mode"] != spec.mode
                     or data["interface"] != sensor.interface
@@ -362,6 +445,11 @@ def install_network_api(app, S, authorized):
                     raise HTTPException(422, "Flow extractor provider mismatch")
                 if kind == "sensor_health" and provider != "sensor_health_v1":
                     raise HTTPException(422, "Health provider mismatch")
+                if kind == "window_summary" and (
+                    provider != "autoshield_window_v1"
+                    or spec.provider not in ["native_pcap_v1", "tshark_fields_v1"]
+                ):
+                    raise HTTPException(422, "Window provider mismatch")
                 if data["telemetry_type"] in ["host_socket", "behavioral_observation"]:
                     raise HTTPException(
                         422,

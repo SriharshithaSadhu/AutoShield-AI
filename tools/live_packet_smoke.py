@@ -19,6 +19,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--authorize-loopback", action="store_true", required=True)
     p.add_argument(
+        "--workload-seconds",
+        type=int,
+        default=0,
+        help="0..60 seconds of owned benign connection workload plus one 60-connection burst",
+    )
+    p.add_argument("--flow-state-cap", type=int, default=1024)
+    p.add_argument(
+        "--delivery-policy",
+        choices=["fifo", "resolution_priority"],
+        default="resolution_priority",
+    )
+    p.add_argument(
         "--fanout-control",
         action="store_true",
         help="Owned listeners on 20 loopback IPs only; benign intentional fanout, not attacks",
@@ -29,6 +41,8 @@ def main():
         default=ROOT / "docs/platform/live_packet_validation.json",
     )
     args = p.parse_args()
+    if not 0 <= args.workload_seconds <= 60 or not 1 <= args.flow_state_cap <= 16384:
+        p.error("Invalid bounded workload/state settings")
     binary = tshark_binary()
     if not binary:
         raise RuntimeError("Install TShark before this explicitly authorized test")
@@ -55,6 +69,30 @@ def main():
     ports = [tcp.getsockname()[1], udp.getsockname()[1]] + (
         [chosen] if listeners else []
     )
+    burst = None
+    burst_stop = threading.Event()
+    burst_thread = None
+    burst_errors = []
+    scenario_events = []
+    if args.workload_seconds:
+        burst = socket.socket()
+        burst.bind(("127.0.0.1", 0))
+        burst.listen(128)
+        burst.settimeout(0.2)
+        ports.append(burst.getsockname()[1])
+
+        def serve_burst():
+            while not burst_stop.is_set():
+                try:
+                    peer, _ = burst.accept()
+                    peer.close()
+                except socket.timeout:
+                    continue
+                except OSError:
+                    break
+
+        burst_thread = threading.Thread(target=serve_burst)
+        burst_thread.start()
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         apiport = s.getsockname()[1]
@@ -99,6 +137,11 @@ def main():
         stderr=api_log,
     )
     capture = None
+    probe_stop = threading.Event()
+    probe_thread = None
+    probe_events = []
+    probe_errors = []
+    probe_hints = []
     worker = None
     result = {}
     errors = []
@@ -122,6 +165,51 @@ def main():
                 authorized_source=True,
             ),
         )
+
+        def notification_probe():
+            try:
+                from websockets.sync.client import connect
+
+                with connect(
+                    origin.replace("http://", "ws://") + "/api/events", max_size=131072
+                ) as ws:
+                    ws.send(json.dumps({"token": token}))
+                    seen = set()
+                    while not probe_stop.is_set():
+                        message = json.loads(ws.recv(timeout=3))
+                        if message.get("type") != "network_changed":
+                            continue
+                        probe_hints.append(
+                            (time.time_ns() - message["server_sent_wall_ns"]) / 1e6
+                        )
+                        for detection in api("network/detections"):
+                            if (
+                                detection["sensor_id"] != source["id"]
+                                or detection["id"] in seen
+                            ):
+                                continue
+                            seen.add(detection["id"])
+                            received = time.time_ns()
+                            decision = detection["evidence"].get(
+                                "first_decision_time_ns"
+                            )
+                            probe_events.append(
+                                {
+                                    "detection_id": detection["id"],
+                                    "category": detection["category"],
+                                    "source_kind": detection["source_kind"],
+                                    "decision_to_ws_hint_and_http_client_observation_ms": (
+                                        (received - decision) / 1e6
+                                        if decision
+                                        else None
+                                    ),
+                                }
+                            )
+            except Exception as exc:
+                probe_errors.append(type(exc).__name__)
+
+        probe_thread = threading.Thread(target=notification_probe)
+        probe_thread.start()
         bpf = (
             "host 127.0.0.1 and ((tcp and ("
             + " or ".join("port " + str(n) for n in [ports[0]] + ports[2:])
@@ -142,7 +230,7 @@ def main():
                 "-f",
                 bpf,
                 "-a",
-                "duration:15",
+                "duration:" + str(15 + args.workload_seconds),
                 "-F",
                 "pcap",
                 "-w",
@@ -160,9 +248,12 @@ def main():
                         source["id"],
                         source["sensor_token"],
                         INTERFACE,
-                        seconds=17,
+                        seconds=17 + args.workload_seconds,
                         authorized=True,
-                        capture_ports=ports,
+                        capture_tcp_ports=[ports[0]] + ports[2:],
+                        capture_udp_ports=[ports[1]],
+                        flow_state_cap=args.flow_state_cap,
+                        delivery_policy=args.delivery_policy,
                     )
                 )
             except Exception as exc:
@@ -186,6 +277,7 @@ def main():
         responder = threading.Thread(target=serve)
         responder.start()
         payload = b"AutoShield benign reference"
+        ordinary_start = time.time_ns()
         with socket.create_connection(("127.0.0.1", ports[0]), timeout=3) as client:
             for _ in range(10):
                 client.sendall(payload)
@@ -202,6 +294,17 @@ def main():
         time.sleep(0.5)
         benign_summary = api("network/summary")
         assert benign_summary["detections_retained"] == 0, benign_summary
+        scenario_events.append(
+            {
+                "scenario": "ordinary_owned_echo",
+                "start_ns": ordinary_start,
+                "end_ns": time.time_ns(),
+                "intent": "benign",
+                "expected_tcp_echoes": 10,
+                "expected_udp_echoes": 10,
+                "label_mapping": "Not assigned to exported units automatically",
+            }
+        )
         if listeners:
             for listener in listeners:
                 with socket.socket() as client:
@@ -211,7 +314,56 @@ def main():
                     peer, _ = listener.accept()
                     peer.close()
                 time.sleep(0.1)
-        capture.wait(timeout=20)
+        if burst:
+            # Fixed before capture: threshold remains the server default 50/s.
+            # Align the controlled burst away from a bucket boundary; no labels
+            # or detector outcomes influence the workload or thresholds.
+            delay = (1.1 - time.time() % 1) % 1
+            time.sleep(delay)
+            began = time.time_ns()
+            success = 0
+            for _ in range(60):
+                try:
+                    with socket.create_connection(burst.getsockname(), timeout=2):
+                        pass
+                    success += 1
+                except OSError as exc:
+                    burst_errors.append(type(exc).__name__)
+                # No artificial per-connect sleep: record achieved rates;
+                # Windows sleep granularity made v1's intended burst too slow.
+            scenario_events.append(
+                {
+                    "scenario": "intentional_benign_connection_burst",
+                    "start_ns": began,
+                    "end_ns": time.time_ns(),
+                    "requested_connections": 60,
+                    "successful_connect_calls": success,
+                    "intent": "benign positive control for a rate heuristic; not an attack",
+                }
+            )
+            began = time.time_ns()
+            deadline = time.monotonic() + args.workload_seconds
+            success = 0
+            while time.monotonic() < deadline:
+                tick = time.monotonic()
+                try:
+                    with socket.create_connection(burst.getsockname(), timeout=2):
+                        pass
+                    success += 1
+                except OSError as exc:
+                    burst_errors.append(type(exc).__name__)
+                time.sleep(max(0, 0.05 - (time.monotonic() - tick)))
+            scenario_events.append(
+                {
+                    "scenario": "sustained_benign_connections",
+                    "start_ns": began,
+                    "end_ns": time.time_ns(),
+                    "target_connections_per_s": 20,
+                    "successful_connect_calls": success,
+                    "intent": "benign resource-pressure control",
+                }
+            )
+        capture.wait(timeout=25 + args.workload_seconds)
         worker.join(25)
         assert not worker.is_alive() and not errors, errors
         assert capture.returncode == 0
@@ -303,10 +455,59 @@ def main():
         report["benign_control_summary"] = benign_summary
         report["intentional_benign_fanout_peers"] = len(listeners)
         report["detections"] = api("network/detections")
+        report["coverage"] = api("network/coverage")
+        report["window_delivery"] = api(
+            "network/window-delivery/"
+            + source["id"]
+            + "?expected_windows="
+            + str(result["window_counters"]["exported_windows"])
+        )
+        time.sleep(1.25)
+        probe_stop.set()
+        probe_thread.join(4)
+        report["notification_probe"] = {
+            "first_observed_detections": probe_events,
+            "all_final_detection_ids_seen": {
+                d["id"] for d in report["detections"]
+            }.issubset({d["detection_id"] for d in probe_events}),
+            "hint_frame_delays_ms": probe_hints,
+            "errors": probe_errors,
+            "scope": "Same-host authenticated WebSocket coalesced hint followed by HTTP evidence fetch; client timestamps include polling and request overhead. Not durable alert transport, pure WebSocket latency or browser rendering.",
+        }
+        report["decision_latency_by_resolution"] = [
+            {
+                "category": d["category"],
+                "source_kind": d["source_kind"],
+                "reference": d["evidence"].get("first_event_time_reference"),
+                "event_boundary_to_first_decision_ms": (
+                    d["evidence"]["first_decision_time_ns"] - d["first_ns"]
+                )
+                / 1e6,
+            }
+            for d in report["detections"]
+            if "first_decision_time_ns" in d["evidence"]
+        ]
+        report["configuration"] = {
+            "flow_state_cap": args.flow_state_cap,
+            "delivery_policy": args.delivery_policy,
+            "workload_seconds": args.workload_seconds,
+            "window_attempt_threshold_per_s": 50,
+            "total_queue_record_budget": 320,
+            "workload_revision": "v2_unpaced_benign_burst_adaptive_sender",
+        }
+        report["scenario_events"] = scenario_events
+        report["workload_errors"] = burst_errors
+        report["incident_evidence"] = [
+            api("network/incidents/" + r["id"]) for r in api("network/incidents")
+        ]
+        report["label_status"] = (
+            "All workloads intentionally benign; no automatic packet/flow/window ML labels or attack-diversity claim"
+        )
         report["trigger_packet_to_first_decision_ms"] = [
             (d["evidence"]["first_decision_time_ns"] - d["first_ns"]) / 1e6
             for d in report["detections"]
             if "first_decision_time_ns" in d["evidence"]
+            and d["source_kind"] == "packet_metadata"
         ]
         report["decision_latency_scope"] = (
             "Same-host packet capture timestamp that first met the rule to server decision timestamp; excludes transaction commit, WebSocket and browser. Not time from first suspicious packet or confirmed attack."
@@ -327,6 +528,14 @@ def main():
     finally:
         tcp.close()
         udp.close()
+        burst_stop.set()
+        if burst:
+            burst.close()
+        if burst_thread:
+            burst_thread.join(timeout=2)
+        probe_stop.set()
+        if probe_thread:
+            probe_thread.join(timeout=4)
         for listener in listeners:
             listener.close()
         if capture and capture.poll() is None:

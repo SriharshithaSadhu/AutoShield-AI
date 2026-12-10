@@ -81,7 +81,15 @@ def capture_inventory():
 
 
 class TsharkPacketProvider:
-    def __init__(self, interface, authorized=False, queue_cap=256, ports=()):
+    def __init__(
+        self,
+        interface,
+        authorized=False,
+        queue_cap=256,
+        ports=(),
+        tcp_ports=(),
+        udp_ports=(),
+    ):
         if (
             not interface
             or interface.startswith("-")
@@ -92,8 +100,11 @@ class TsharkPacketProvider:
         if not 1 <= queue_cap <= 1024:
             raise ValueError("Invalid packet queue limit")
         self.interface = interface
-        if len(ports) > 16 or any(
-            type(p) is not int or not 1 <= p <= 65535 for p in ports
+        if ports and (tcp_ports or udp_ports):
+            raise ValueError("Choose generic or protocol-scoped capture ports")
+        all_ports = tuple(ports) + tuple(tcp_ports) + tuple(udp_ports)
+        if len(all_ports) > 16 or any(
+            type(p) is not int or not 1 <= p <= 65535 for p in all_ports
         ):
             raise ValueError("At most 16 explicit capture ports in range 1..65535")
         self.capture_filter = "(ip or ip6)" + (
@@ -101,6 +112,20 @@ class TsharkPacketProvider:
             if ports
             else ""
         )
+        if tcp_ports or udp_ports:
+            parts = [
+                proto
+                + " and ("
+                + " or ".join("port " + str(p) for p in sorted(set(values)))
+                + ")"
+                for proto, values in [("tcp", tcp_ports), ("udp", udp_ports)]
+                if values
+            ]
+            self.capture_filter = (
+                "(ip or ip6) and ("
+                + " or ".join("(" + part + ")" for part in parts)
+                + ")"
+            )
         self.authorized = authorized
         self.queue = queue.Queue(queue_cap)
         self.stop_event = threading.Event()

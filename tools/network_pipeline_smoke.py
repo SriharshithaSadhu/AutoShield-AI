@@ -104,7 +104,7 @@ def main():
                 15,
             )
             assert (
-                fixture["accepted"] == 12 and fixture["remaining_events"] == 0
+                fixture["accepted"] == 15 and fixture["remaining_events"] == 0
             ), fixture
             assert api("network/summary?mode=live")["retained_observation_counts"] == {}
             measurements = []

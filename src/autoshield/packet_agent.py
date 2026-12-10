@@ -13,6 +13,49 @@ from .network.packets import read_pcap
 from .network.providers import TsharkPacketProvider
 from .network.flows import FlowEngine
 from .network.normalize import wrap_packet, wrap_flow
+from .network.windows import WindowEngine, wrap_window
+
+
+class TelemetryBuffer:
+    """Equal 320-record budget: FIFO or 16 window/48 flow/256 packet slots."""
+
+    def __init__(self, policy="resolution_priority"):
+        if policy not in ("fifo", "resolution_priority"):
+            raise ValueError("Unknown delivery policy")
+        self.policy = policy
+        self.queues = (
+            [queue.Queue(320)]
+            if policy == "fifo"
+            else [queue.Queue(16), queue.Queue(48), queue.Queue(256)]
+        )
+
+    def channel(self, item):
+        kind = item[0]["telemetry_type"]
+        return (
+            self.queues[0]
+            if self.policy == "fifo" or kind in ("window_summary", "sensor_health")
+            else self.queues[2] if kind == "packet_metadata" else self.queues[1]
+        )
+
+    def put(self, item, timeout):
+        self.channel(item).put(item, timeout=timeout)
+
+    def put_nowait(self, item):
+        self.channel(item).put_nowait(item)
+
+    def get_nowait(self):
+        for channel in self.queues:
+            try:
+                return channel.get_nowait()
+            except queue.Empty:
+                pass
+        raise queue.Empty()
+
+    def qsize(self):
+        return sum(q.qsize() for q in self.queues)
+
+    def empty(self):
+        return all(q.empty() for q in self.queues)
 
 
 def percentile(values):
@@ -36,8 +79,22 @@ def run(
     authorized=False,
     max_packets=10000,
     capture_ports=(),
+    flow_state_cap=1024,
+    enable_windows=True,
+    delivery_policy="resolution_priority",
+    capture_tcp_ports=(),
+    capture_udp_ports=(),
 ):
     server = validate_server(server)
+    if (
+        type(flow_state_cap) is not int
+        or not 1 <= flow_state_cap <= 16384
+        or delivery_policy not in ("fifo", "resolution_priority")
+        or type(enable_windows) is not bool
+    ):
+        raise ValueError(
+            "Invalid flow/window/delivery configuration before capture startup"
+        )
     uuid.UUID(sensor_id)
     if len(token) < 32:
         raise ValueError("A private per-sensor token is required")
@@ -60,7 +117,13 @@ def run(
         source = "pcap-sha256:" + h.hexdigest()
         provider = None
     else:
-        provider = TsharkPacketProvider(interface, authorized, ports=capture_ports)
+        provider = TsharkPacketProvider(
+            interface,
+            authorized,
+            ports=capture_ports,
+            tcp_ports=capture_tcp_ports,
+            udp_ports=capture_udp_ports,
+        )
         try:
             provider.start()
             if not provider.capture_announced.wait(timeout=8):
@@ -72,14 +135,23 @@ def run(
             provider.stop()
             raise
         source = provider.session
-    buffer = queue.Queue(256)
+    buffer = TelemetryBuffer(delivery_policy)
     stop = threading.Event()
     done = threading.Event()
-    flow = FlowEngine()
+    flow = FlowEngine(max_flows=flow_state_cap)
+    windows = (
+        WindowEngine(source, observation_start_ns=time.time_ns() if not pcap else None)
+        if enable_windows
+        else None
+    )
+    peak_occupancy = 0
     process = psutil.Process()
     counters = {
         "observed_events": 0,
         "queue_dropped": 0,
+        "packet_queue_dropped": 0,
+        "summary_queue_dropped": 0,
+        "window_queue_dropped": 0,
         "delivery_errors": 0,
         "collection_errors": 0,
     }
@@ -108,8 +180,18 @@ def run(
                 buffer.put_nowait((event, time.perf_counter()))
             except queue.Full:
                 counters["queue_dropped"] += 1
+                counters[
+                    (
+                        "packet_queue_dropped"
+                        if event["telemetry_type"] == "packet_metadata"
+                        else "summary_queue_dropped"
+                    )
+                ] += 1
+                if event["telemetry_type"] == "window_summary":
+                    counters["window_queue_dropped"] += 1
 
     def packet(p):
+        nonlocal peak_occupancy
         put(
             wrap_packet(
                 p,
@@ -119,8 +201,18 @@ def run(
                 "native_pcap_v1" if pcap else "tshark_fields_v1",
             )
         )
-        for exported in flow.observe(p):
+        before = len(flow.flows)
+        evictions = flow.counters["capacity_evictions"]
+        exports = flow.observe(p)
+        created = len(flow.flows) - before + len(exports)
+        peak_occupancy = max(peak_occupancy, before, len(flow.flows), int(created > 0))
+        for exported in exports:
             put(wrap_flow(exported, interface, source, mode))
+        if windows:
+            for row in windows.observe(
+                p, created, flow.counters["capacity_evictions"] - evictions
+            ):
+                put(wrap_window(row, interface, source, mode))
 
     def produce():
         nonlocal last_error
@@ -143,6 +235,9 @@ def run(
                         count += 1
                     for exported in flow.advance(time.time_ns()):
                         put(wrap_flow(exported, interface, source, mode))
+                    if windows:
+                        for row in windows.advance(time.time_ns()):
+                            put(wrap_window(row, interface, source, mode))
                     if count >= max_packets:
                         break
                     if not provider.health()["running"] and not batch:
@@ -158,6 +253,9 @@ def run(
         finally:
             for exported in flow.finish():
                 put(wrap_flow(exported, interface, source, mode))
+            if windows:
+                for row in windows.finish():
+                    put(wrap_window(row, interface, source, mode))
             done.set()
 
     worker = threading.Thread(target=produce, daemon=True)
@@ -186,6 +284,10 @@ def run(
                 else {"pcap_packets": flow.counters["packets"]}
             ),
             "flow_counters": dict(flow.counters),
+            "window_counters": dict(windows.counters) if windows else {},
+            "flow_state_capacity": flow_state_cap,
+            "delivery_policy": delivery_policy,
+            "peak_flow_occupancy": peak_occupancy,
             "queue_wait_p95_ms": percentile(waits),
             "serialization_p95_ms": percentile(serial),
             "http_roundtrip_p95_ms": percentile(http),
@@ -231,7 +333,11 @@ def run(
                 break
             if seconds is not None and time.perf_counter() - started > seconds + 10:
                 break
-            stop.wait(0.1 if pcap else 0.25)
+            stop.wait(
+                0.5
+                if pending
+                else 0.01 if not buffer.empty() else 0.1 if pcap else 0.25
+            )
     except KeyboardInterrupt:
         pass
     finally:
@@ -257,6 +363,10 @@ def run(
         "accepted": accepted,
         "duplicates": duplicates,
         "flow_counters": flow.counters,
+        "window_counters": dict(windows.counters) if windows else {},
+        "flow_state_capacity": flow_state_cap,
+        "delivery_policy": delivery_policy,
+        "peak_flow_occupancy": peak_occupancy,
         "collector": provider.health() if provider else {"provider": "native_pcap_v1"},
         "remaining_events": buffer.qsize() + len(pending),
         "collector_shutdown_complete": not worker.is_alive(),
@@ -292,6 +402,15 @@ def main():
     p.add_argument("--seconds", type=float)
     p.add_argument("--max-packets", type=int, default=10000)
     p.add_argument("--authorize-capture", action="store_true")
+    p.add_argument("--flow-state-cap", type=int, default=1024)
+    p.add_argument("--disable-windows", action="store_true")
+    p.add_argument(
+        "--delivery-policy",
+        choices=["fifo", "resolution_priority"],
+        default="resolution_priority",
+    )
+    p.add_argument("--tcp-capture-port", type=int, action="append", default=[])
+    p.add_argument("--udp-capture-port", type=int, action="append", default=[])
     p.add_argument(
         "--capture-port",
         type=int,
@@ -312,6 +431,11 @@ def main():
             a.authorize_capture,
             a.max_packets,
             a.capture_port,
+            a.flow_state_cap,
+            not a.disable_windows,
+            a.delivery_policy,
+            a.tcp_capture_port,
+            a.udp_capture_port,
         )
     except (ValueError, OSError, RuntimeError) as exc:
         p.error(str(exc))

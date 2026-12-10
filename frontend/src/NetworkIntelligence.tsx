@@ -2,6 +2,74 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "./components/ui/button";
 
 type Row = Record<string, unknown>;
+function CoverageView({ row }: { row: Row }) {
+  const features = row.feature_computability as Record<
+    string,
+    { numerator: number; denominator: number; unit: string }
+  >;
+  const sources = row.sensors as Row[];
+  return (
+    <div>
+      <h4>Observation coverage, not measured security coverage</h4>
+      <p>
+        Actual ML inference attempts: {String(row.actual_ml_inference_attempts)}
+        . Qualified live models: {String(row.qualified_live_models)}. Feature
+        availability does not establish attack recall.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Resolution</th>
+            <th>Retained observations</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(
+            row.retained_observations_by_resolution as Record<string, number>,
+          ).map(([name, count]) => (
+            <tr key={name}>
+              <td>{name}</td>
+              <td>{count}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        {Object.entries(features)
+          .map(
+            ([name, value]) =>
+              `${name}: ${value.numerator}/${value.denominator} ${value.unit} feature-computable`,
+          )
+          .join(" · ")}
+      </p>
+      {sources.map((source) => (
+        <article key={String(source.sensor_id)}>
+          <strong>
+            {String(source.name)} · {String(source.state)}
+          </strong>
+          <p>
+            {(source.degradation_reasons as string[]).join(" · ") ||
+              "No reported operational degradation; security qualification still unavailable."}
+          </p>
+          <p>
+            Flow capacity: {String(source.flow_state_capacity ?? "unknown")};
+            peak observed occupancy:{" "}
+            {String(source.peak_flow_occupancy ?? "unknown")}. Delivery losses:{" "}
+            {String(source.queue_dropped ?? "unknown")}; window losses:{" "}
+            {String(source.window_queue_dropped ?? "unknown")}; kernel capture
+            drops: {String(source.kernel_capture_drops ?? "unknown")}.
+          </p>
+        </article>
+      ))}
+      <details>
+        <summary>Coverage and exclusion evidence</summary>
+        <pre style={{ whiteSpace: "pre-wrap" }}>
+          {JSON.stringify(row, null, 2)}
+        </pre>
+      </details>
+    </div>
+  );
+}
 type Summary = {
   retained_observation_counts: Record<string, number>;
   protocol_observation_counts: Record<string, number>;
@@ -73,6 +141,8 @@ export default function NetworkIntelligence({
                 Incidents: "incidents",
                 "Feature compatibility": "feature-compatibility",
                 "Native profile": "native-profile",
+                "Window profile": "window-profile",
+                Coverage: "coverage",
                 "System health": "capabilities",
               }[view] ?? "observations") +
               query,
@@ -95,9 +165,19 @@ export default function NetworkIntelligence({
     }
     void refresh();
     const timer = setInterval(() => void refresh(), 5000);
+    function networkChanged(event: Event) {
+      if (
+        (event as CustomEvent<{ modes: string[] }>).detail?.modes?.includes(
+          mode,
+        )
+      )
+        void refresh();
+    }
+    window.addEventListener("autoshield-network-change", networkChanged);
     return () => {
       current = false;
       clearInterval(timer);
+      window.removeEventListener("autoshield-network-change", networkChanged);
     };
   }, [mode, view]);
   return (
@@ -208,6 +288,8 @@ export default function NetworkIntelligence({
           "Incidents",
           "Feature compatibility",
           "Native profile",
+          "Window profile",
+          "Coverage",
           "System health",
         ].map((v) => (
           <Button key={v} onClick={() => setView(v)} aria-pressed={view === v}>
@@ -248,6 +330,7 @@ export default function NetworkIntelligence({
       {view !== "System health" &&
         rows.map((row, i) => (
           <article key={String(row.id ?? i)} className="panel">
+            {view === "Coverage" && <CoverageView row={row} />}
             {view === "Detections" && (
               <div>
                 <h4>
@@ -283,7 +366,8 @@ export default function NetworkIntelligence({
                 Inspect supporting evidence
               </Button>
             )}
-            {view === "Observations" || view === "Detections" ? (
+            {view === "Coverage" ? null : view === "Observations" ||
+              view === "Detections" ? (
               <details>
                 <summary>
                   {String(

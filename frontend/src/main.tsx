@@ -259,13 +259,21 @@ function App() {
   }
   useEffect(() => {
     if (!token) return;
+    let active = true;
     void refresh();
     const ws = new WebSocket(
       `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/events`,
     );
     ws.onopen = () => ws.send(JSON.stringify({ token }));
     ws.onmessage = (e) => {
+      if (!active) return;
       const v = JSON.parse(e.data);
+      if (v.type === "network_changed")
+        window.dispatchEvent(
+          new CustomEvent("autoshield-network-change", {
+            detail: { modes: v.modes },
+          }),
+        );
       if (v.type === "overview") {
         setOverview(v.data);
         setConnected(true);
@@ -274,6 +282,7 @@ function App() {
     ws.onclose = () => setConnected(false);
     const timer = setInterval(() => void refresh(), 5000);
     return () => {
+      active = false;
       clearInterval(timer);
       ws.close();
       setConnected(false);
