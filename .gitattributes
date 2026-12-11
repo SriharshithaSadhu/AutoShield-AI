@@ -1,3 +1,4 @@
 * text=auto
 *.joblib -text
 *.png -text
+tools/checkpoints/*.txt -text
