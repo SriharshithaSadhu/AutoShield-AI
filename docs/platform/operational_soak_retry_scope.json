@@ -6,5 +6,49 @@
   "evidence_note": "No SYN-rate finding occurred; achieved window rate did not meet the unchanged threshold. Operational warnings persisted.",
   "capture_drop_limit": "Kernel drops unknown; zero parsed-queue loss does not imply lossless capture",
   "post_warmup_agent_rss_mib_min": 26.81640625,
-  "post_warmup_agent_rss_mib_max": 30.703125
+  "post_warmup_agent_rss_mib_max": 30.703125,
+  "raw_loss_increment_intervals": [
+    {
+      "sample_interval_s": [
+        40.046258600006695,
+        45.0581305000087
+      ],
+      "additional_raw_drops": 205
+    },
+    {
+      "sample_interval_s": [
+        160.29293080000207,
+        165.29326040000888
+      ],
+      "additional_raw_drops": 192
+    },
+    {
+      "sample_interval_s": [
+        280.5302801000071,
+        285.53431120001187
+      ],
+      "additional_raw_drops": 162
+    },
+    {
+      "sample_interval_s": [
+        400.70950240000093,
+        405.72125740000047
+      ],
+      "additional_raw_drops": 208
+    },
+    {
+      "sample_interval_s": [
+        520.9040555000101,
+        525.9128950000013
+      ],
+      "additional_raw_drops": 214
+    }
+  ],
+  "outage_bracket_raw_loss_counter": {
+    "before_elapsed_s": 235.43853420000232,
+    "after_elapsed_s": 250.47742800001288,
+    "before": 397,
+    "after": 397
+  },
+  "attribution_limit": "All observed increases align with scheduled bursts, not the sampled outage bracket. This temporal association motivates outbound/ingestion profiling; it is not a controlled causal isolation or explanation of prior collector overflow."
 }
