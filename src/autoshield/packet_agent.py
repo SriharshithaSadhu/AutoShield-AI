@@ -182,6 +182,10 @@ def run(
     resource_thread = threading.Thread(target=sample_resources, daemon=True)
     resource_thread.start()
     counters = {
+        "outbound_queue_high_water": 0,
+        "packet_processing_ns_total": 0,
+        "packet_processing_ns_max": 0,
+        "shutdown_unprocessed_packets": 0,
         "observed_events": 0,
         "queue_dropped": 0,
         "packet_queue_dropped": 0,
@@ -227,6 +231,7 @@ def run(
 
     def packet(p):
         nonlocal peak_occupancy
+        tick = time.perf_counter_ns()
         put(
             wrap_packet(
                 p,
@@ -248,6 +253,14 @@ def run(
                 p, created, flow.counters["capacity_evictions"] - evictions
             ):
                 put(wrap_window(row, interface, source, mode))
+        elapsed = time.perf_counter_ns() - tick
+        counters["packet_processing_ns_total"] += elapsed
+        counters["packet_processing_ns_max"] = max(
+            counters["packet_processing_ns_max"], elapsed
+        )
+        counters["outbound_queue_high_water"] = max(
+            counters["outbound_queue_high_water"], buffer.qsize()
+        )
 
     def produce():
         nonlocal last_error
@@ -287,6 +300,16 @@ def run(
             counters["collection_errors"] += 1
             last_error = str(exc)[:200]
         finally:
+            if provider:
+                # Stop the owned capture before final aggregation. Drain only
+                # already-parsed bounded queue records, respecting packet cap.
+                provider.stop()
+                for p, _ in provider.poll(maximum=provider.queue.maxsize):
+                    if count < max_packets:
+                        packet(p)
+                        count += 1
+                    else:
+                        counters["shutdown_unprocessed_packets"] += 1
             for exported in flow.finish():
                 put(wrap_flow(exported, interface, source, mode))
             if windows:

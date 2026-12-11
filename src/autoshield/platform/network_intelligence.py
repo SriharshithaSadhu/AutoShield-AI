@@ -2,12 +2,32 @@
 
 from typing import Protocol
 from sqlalchemy import select
-import uuid, time, os
+import uuid, time, os, json, hashlib
 from .store import NetworkEvent, Detection, Incident, ObservedAsset, Relationship
 
 
 def identity(text):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, text))
+
+
+def detector_policy():
+    policy = {
+        "id": "autoshield_detection_policy_v1",
+        "fanout_threshold": 20,
+        "fanout_history_seconds": 60,
+        "window_syn_without_ack_threshold_per_s": int(
+            os.getenv("AUTOSHIELD_WINDOW_ATTEMPT_THRESHOLD", "50")
+        ),
+        "informational": "Unverified heuristic observation; not an attack",
+        "operational_warning": "Monitoring resource condition; not a security verdict",
+        "signature": "External rule match; not analyst confirmation",
+        "automatic_grouping": "Evidence grouping only; requires analyst evidence for confirmation",
+        "qualified_ml": "Unavailable until model/profile qualification",
+    }
+    policy["sha256"] = hashlib.sha256(
+        json.dumps(policy, sort_keys=True).encode()
+    ).hexdigest()
+    return policy
 
 
 class DetectionProvider(Protocol):
@@ -293,6 +313,19 @@ def enrich(s, event):
         finding = provider.inspect(s, event)
         if finding is None:
             continue
+        policy = detector_policy()
+        finding["policy_id"] = policy["id"]
+        finding["policy_sha256"] = policy["sha256"]
+        finding["finding_class"] = (
+            "operational_resource_warning"
+            if finding["qualification"] == "operational_condition"
+            else (
+                "signature_finding"
+                if event.telemetry_type == "signature_alert"
+                else "informational_network_observation"
+            )
+        )
+        finding["incident_semantics"] = policy["automatic_grouping"]
         finding["first_decision_time_ns"] = time.time_ns()
         finding["first_event_time_reference"] = (
             (

@@ -1,0 +1,39 @@
+{
+  "contract": "autoshield_ctu_mapping_v1",
+  "purpose": "Extraction/membership verification only; not a frozen model evaluation protocol",
+  "source_sha256": "554d4323c8380b4487068ade64f388cbd9e8312e8293b8d62dde21fac7ca073f",
+  "implementation_sha256": "86da64f2bef4e8f33b1891b3f8284963e6c122d8e9968cfad32deac88d380af4",
+  "native_schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+  "window_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+  "rules": {
+    "bidirectional_tuple": true,
+    "interval_tolerance_ns": 1000,
+    "missing_duration": "unknown ownership until next same-tuple start; blocks confident matches",
+    "verification": "unique interval, first timestamp, exact directional packet/IP-byte totals, zero missed bytes, unique UID",
+    "retransmissions": "counted as observed; no invented deduplication",
+    "endpoint_identifiers": "membership only, never ML features"
+  },
+  "native_label_rule": "Every actually aggregated packet must map to the same counter-verified source connection; exact directional counts and whole boundaries; one segment per connection. Split/merged/unknown memberships rejected.",
+  "window_label_rule": {
+    "verified_benign_activity": "Every counted IP packet has unique counter-verified Benign source-connection membership",
+    "verified_malicious_activity": "Every counted IP packet has unique counter-verified Malicious source-connection membership",
+    "mixed": "Both known classes with no unknown/background contributions; retained as mixed, not silently binary",
+    "unknown": "Any unknown, background or ambiguous contribution, or no supported class",
+    "partial": "Labels do not override Window12 feature admission"
+  },
+  "fit_selection_calibration_final_partitions_established": false,
+  "training_permitted": false,
+  "required_operating_point": {
+    "min_recall": 0.5,
+    "max_fpr": 0.001,
+    "max_model_mib": 1.5,
+    "max_batch_p95_ms_per_row": 5
+  },
+  "statistical_limit_illustration": {
+    "all_available_native_benign": 1524,
+    "zero_fp_one_sided_95pct_iid_upper_bound": 0.001963772861554136,
+    "iid_zero_fp_benign_minimum_for_001fpr_95pct": 2995,
+    "assumption_warning": "IID binomial illustration only; these within-session dependent rows do not establish IID. Not a newly imposed qualification rule."
+  },
+  "sha256": "439aefa341108d96609350ef8b29ffec6046640de4b35bca3508ca098fbf80a9"
+}

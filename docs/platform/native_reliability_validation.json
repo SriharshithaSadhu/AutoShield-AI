@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "python_tests": 85,
+  "pytest_warnings": 12,
+  "pytest_seconds": 43.55,
+  "playwright_passed": 6,
+  "playwright_seconds": 54.2,
+  "frontend_build": "passed; existing large JavaScript chunk warning",
+  "preserved_historical_ledger_entries": 601,
+  "protected_observations_scored": 0,
+  "native_classifiers_fitted": 0,
+  "pi_hardware_tested": false,
+  "real_suricata_execution": false,
+  "native16_window12_flow_semantics": "unchanged from f29f028"
+}

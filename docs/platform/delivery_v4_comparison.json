@@ -1,0 +1,162 @@
+{
+  "protocol": "FIFO / priority / priority / FIFO, sequential after owned soak cleanup; same 12-second benign schedule, cap32, Window12 v1, 320 outbound +32 pending, collector256",
+  "trials": [
+    {
+      "order": 1,
+      "policy": "fifo",
+      "exit_code": 0,
+      "environment_before": {
+        "cpu_percent": 20.1,
+        "available_memory_bytes": 4813361152
+      },
+      "output": "delivery_v4_1_fifo.json",
+      "configuration": {
+        "flow_state_cap": 32,
+        "delivery_policy": "fifo",
+        "workload_seconds": 12,
+        "window_attempt_threshold_per_s": 50,
+        "total_queue_record_budget": 320,
+        "workload_revision": "v4_stage_diagnostics_immutable_metadata_same_workload"
+      },
+      "reference_packets": 1987,
+      "parsed_packets": 1987,
+      "collector_losses": 0,
+      "collector_high_water": 126,
+      "raw_delivery_losses": 149,
+      "summary_delivery_losses": 26,
+      "window_delivery_losses": 2,
+      "window_receipt_p95_ms": 5202.987300000001,
+      "windows_received": 15,
+      "windows_exported": 17,
+      "shutdown_queue_remaining": 0,
+      "shutdown_outbound_remaining": 0,
+      "evidence_missing": 8,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 42946560,
+        "sampled_peak_capture_tree_rss_bytes": 145461248,
+        "sampled_capture_cpu_s": 1.015625,
+        "process_cpu_delta_s": 3.609375,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "source_report_sha256": "fa9619348706bf0583f5bd2768a263707c40d128861bba534ddf642fe43421c5"
+    },
+    {
+      "order": 2,
+      "policy": "resolution_priority",
+      "exit_code": 0,
+      "environment_before": {
+        "cpu_percent": 42.8,
+        "available_memory_bytes": 4771033088
+      },
+      "output": "delivery_v4_2_resolution_priority.json",
+      "configuration": {
+        "flow_state_cap": 32,
+        "delivery_policy": "resolution_priority",
+        "workload_seconds": 12,
+        "window_attempt_threshold_per_s": 50,
+        "total_queue_record_budget": 320,
+        "workload_revision": "v4_stage_diagnostics_immutable_metadata_same_workload"
+      },
+      "reference_packets": 1970,
+      "parsed_packets": 1970,
+      "collector_losses": 0,
+      "collector_high_water": 240,
+      "raw_delivery_losses": 283,
+      "summary_delivery_losses": 0,
+      "window_delivery_losses": 0,
+      "window_receipt_p95_ms": 2400.314,
+      "windows_received": 17,
+      "windows_exported": 17,
+      "shutdown_queue_remaining": 0,
+      "shutdown_outbound_remaining": 0,
+      "evidence_missing": 0,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 43016192,
+        "sampled_peak_capture_tree_rss_bytes": 145534976,
+        "sampled_capture_cpu_s": 0.921875,
+        "process_cpu_delta_s": 3.828125,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "source_report_sha256": "df578d31bd98c34c7d953b0f8c0465f88cb42d6de52d197cc18c5634cb2dd779"
+    },
+    {
+      "order": 3,
+      "policy": "resolution_priority",
+      "exit_code": 0,
+      "environment_before": {
+        "cpu_percent": 56.4,
+        "available_memory_bytes": 4793548800
+      },
+      "output": "delivery_v4_3_resolution_priority.json",
+      "configuration": {
+        "flow_state_cap": 32,
+        "delivery_policy": "resolution_priority",
+        "workload_seconds": 12,
+        "window_attempt_threshold_per_s": 50,
+        "total_queue_record_budget": 320,
+        "workload_revision": "v4_stage_diagnostics_immutable_metadata_same_workload"
+      },
+      "reference_packets": 1976,
+      "parsed_packets": 1976,
+      "collector_losses": 0,
+      "collector_high_water": 149,
+      "raw_delivery_losses": 73,
+      "summary_delivery_losses": 0,
+      "window_delivery_losses": 0,
+      "window_receipt_p95_ms": 2294.59625,
+      "windows_received": 18,
+      "windows_exported": 18,
+      "shutdown_queue_remaining": 0,
+      "shutdown_outbound_remaining": 0,
+      "evidence_missing": 0,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 41992192,
+        "sampled_peak_capture_tree_rss_bytes": 145477632,
+        "sampled_capture_cpu_s": 0.9375,
+        "process_cpu_delta_s": 2.34375,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "source_report_sha256": "b73eb1b8e9ffee801367dc161753f9ab183412db86f58f2463d11cac28cdfc9c"
+    },
+    {
+      "order": 4,
+      "policy": "fifo",
+      "exit_code": 0,
+      "environment_before": {
+        "cpu_percent": 43.8,
+        "available_memory_bytes": 5070475264
+      },
+      "output": "delivery_v4_4_fifo.json",
+      "configuration": {
+        "flow_state_cap": 32,
+        "delivery_policy": "fifo",
+        "workload_seconds": 12,
+        "window_attempt_threshold_per_s": 50,
+        "total_queue_record_budget": 320,
+        "workload_revision": "v4_stage_diagnostics_immutable_metadata_same_workload"
+      },
+      "reference_packets": 1982,
+      "parsed_packets": 1982,
+      "collector_losses": 0,
+      "collector_high_water": 154,
+      "raw_delivery_losses": 39,
+      "summary_delivery_losses": 7,
+      "window_delivery_losses": 1,
+      "window_receipt_p95_ms": 4611.507,
+      "windows_received": 17,
+      "windows_exported": 18,
+      "shutdown_queue_remaining": 0,
+      "shutdown_outbound_remaining": 0,
+      "evidence_missing": 0,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 42369024,
+        "sampled_peak_capture_tree_rss_bytes": 145682432,
+        "sampled_capture_cpu_s": 0.75,
+        "process_cpu_delta_s": 3.765625,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "source_report_sha256": "db3e9424aed383926d00a0d0b59e25e7a921cbffa5fe609b54a69a01bd35e8bf"
+    }
+  ],
+  "scope": "Two trials per policy, variable achieved rates and background load; descriptive engineering comparisons, no statistical superiority or detection-accuracy claim"
+}

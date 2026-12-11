@@ -1,0 +1,13 @@
+{
+  "source_sha256": "d3164b387a6d409bee0037893749d33ca679b1995a706fe6017a40f6fa092909",
+  "target_seconds": 600,
+  "sample_count": 105,
+  "last_sample_elapsed_s": 520.9193761000006,
+  "reported_total_wall_s": 1105.7071703000001,
+  "unobserved_tail_wall_s": 584.7877941999996,
+  "continuous_600s_reliability_established": false,
+  "reason": "Large unobserved timing interval after last workload sample; producer and proxy requests timed out. Cause of scheduling gap not independently established.",
+  "known_shutdown_tail_packets": 2,
+  "remaining_outbound_records": 34,
+  "scope": "Post-hoc analysis of preserved unsuccessful trial, not a corrected or successful result"
+}

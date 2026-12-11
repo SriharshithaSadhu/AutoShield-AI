@@ -1,0 +1,10 @@
+{
+  "measurement_date": "2026-12-11",
+  "machine": "AMD64",
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.11",
+  "logical_cpus": 12,
+  "physical_cpus": 10,
+  "total_ram_bytes": 16806252544,
+  "scope": "Desktop engineering environment, not Raspberry Pi; background load is measured separately per trial"
+}

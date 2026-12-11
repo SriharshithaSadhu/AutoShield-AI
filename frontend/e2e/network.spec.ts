@@ -99,6 +99,10 @@ test("network intelligence keeps provenance and unavailable detectors explicit",
       exact: false,
     }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Native data", exact: true }).click();
+  await expect(
+    page.getByText('"training_permitted": false', { exact: false }),
+  ).toBeVisible();
   await page
     .getByRole("button", { name: "System health", exact: true })
     .click();

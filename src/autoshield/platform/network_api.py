@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 import hashlib, secrets, time, uuid
 from typing import Literal
 from fastapi import Depends, Header, HTTPException, Query
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
 from sqlalchemy import select, func, delete
 from .store import (
     Sensor,
@@ -60,7 +60,28 @@ class NetworkHealth(BaseModel):
     serialization_p95_ms: float | None = Field(default=None, ge=0)
     http_roundtrip_p95_ms: float | None = Field(default=None, ge=0)
     capture_finished: bool = False
+    outbound_queue_high_water: int = Field(default=0, ge=0, le=320)
+    packet_processing_ns_total: int = Field(default=0, ge=0)
+    packet_processing_ns_max: int = Field(default=0, ge=0)
+    shutdown_unprocessed_packets: int = Field(default=0, ge=0)
     last_error: str | None = Field(default=None, max_length=200)
+
+    @field_validator("collector_counters", "flow_counters", "window_counters")
+    @classmethod
+    def bounded_stage_counters(cls, values, info):
+        for name, value in values.items():
+            if (
+                not name.isascii()
+                or not name.replace("_", "").isalnum()
+                or len(name) > 64
+            ):
+                raise ValueError("Invalid stage-counter name")
+            exit_code = (
+                info.field_name == "collector_counters" and name == "process_exit_code"
+            )
+            if abs(value) > 2**63 - 1 or value < 0 and not exit_code:
+                raise ValueError("Invalid stage-counter value")
+        return values
 
 
 class Batch(BaseModel):
@@ -285,6 +306,44 @@ def install_network_api(app, S, authorized):
         from autoshield.network.native import contract
 
         return contract()
+
+    @app.get("/api/network/detector-policy", dependencies=[Depends(authorized)])
+    def detector_policy_evidence():
+        from .network_intelligence import detector_policy
+
+        return detector_policy()
+
+    @app.get("/api/network/benchmark-contract", dependencies=[Depends(authorized)])
+    def benchmark_contract():
+        from .benchmark_contract import BenchmarkConfiguration
+
+        return BenchmarkConfiguration.model_json_schema()
+
+    @app.get("/api/network/native-mapping-status", dependencies=[Depends(authorized)])
+    def native_mapping_status():
+        from pathlib import Path
+        import json
+
+        root = Path(__file__).resolve().parents[3]
+        report = root / "docs/platform/ctu_session_mapping.json"
+        if not report.exists():
+            return {"status": "no_mapping_audit", "training_permitted": False}
+        data = json.loads(report.read_text(encoding="utf-8"))
+        implementation = root / "tools/audit_ctu_native_session.py"
+        return {
+            "status": "mapping_only_not_admitted",
+            "training_permitted": False,
+            "source_session": data["source_session"],
+            "mapping": data["verified_membership"],
+            "native16": data["native16"],
+            "window12": data["window12"],
+            "partition_decision": data["partition_decision"],
+            "implementation_matches": implementation.exists()
+            and hashlib.sha256(implementation.read_bytes()).hexdigest()
+            == data["implementation_sha256"],
+            "source_sha256": data["files"]["pcap"]["sha256"],
+            "scope": "Saved audit evidence, not a registered training dataset or live qualification",
+        }
 
     @app.get(
         "/api/network/native-features/{observation_id}",

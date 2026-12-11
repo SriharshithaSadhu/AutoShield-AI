@@ -1,0 +1,30 @@
+[
+  {
+    "schema_version": "autoshield_system_benchmark_v1",
+    "hardware_evidence_sha256": "5a660de3a51c9566f595b61799c5c93cdac5e0ad4dc7ff80a3f10d0688184e06",
+    "workload_evidence_sha256": "793f187f13ae0fff780383fea39b83764d6ac6abcc409047613bb84a96213916",
+    "flow_state_capacity": 32,
+    "window_profile": "autoshield_window12_v1",
+    "window_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+    "collector_queue_capacity": 256,
+    "outbound_queue_slots": 320,
+    "pending_slots": 32,
+    "delivery_policy": "fifo",
+    "units": "Separate packet/flow/window accounting; latency reference required",
+    "qualification": "Engineering measurement, not detection accuracy"
+  },
+  {
+    "schema_version": "autoshield_system_benchmark_v1",
+    "hardware_evidence_sha256": "5a660de3a51c9566f595b61799c5c93cdac5e0ad4dc7ff80a3f10d0688184e06",
+    "workload_evidence_sha256": "793f187f13ae0fff780383fea39b83764d6ac6abcc409047613bb84a96213916",
+    "flow_state_capacity": 32,
+    "window_profile": "autoshield_window12_v1",
+    "window_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+    "collector_queue_capacity": 256,
+    "outbound_queue_slots": 320,
+    "pending_slots": 32,
+    "delivery_policy": "resolution_priority",
+    "units": "Separate packet/flow/window accounting; latency reference required",
+    "qualification": "Engineering measurement, not detection accuracy"
+  }
+]

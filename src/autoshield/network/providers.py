@@ -132,7 +132,19 @@ class TsharkPacketProvider:
         self.capture_announced = threading.Event()
         self.process = None
         self.session = str(uuid.uuid4())
-        self.counters = {"parsed_packets": 0, "parse_errors": 0, "queue_dropped": 0}
+        self.counters = {
+            "parsed_packets": 0,
+            "parse_errors": 0,
+            "queue_dropped": 0,
+            "stdout_rows": 0,
+            "stdout_bytes": 0,
+            "parse_ns_total": 0,
+            "parse_ns_max": 0,
+            "queue_high_water": 0,
+            "polled_packets": 0,
+            "queue_residence_ns_total": 0,
+            "queue_residence_ns_max": 0,
+        }
         self.errors = deque(maxlen=8)
 
     def start(self):
@@ -178,6 +190,9 @@ class TsharkPacketProvider:
                 line = self.process.stdout.readline(8193)
                 if not line:
                     break
+                self.counters["stdout_rows"] += 1
+                self.counters["stdout_bytes"] += len(line.encode("utf-8"))
+                parse_started = time.perf_counter_ns()
                 try:
                     if len(line) > 8192:
                         raise ValueError("Oversized metadata row")
@@ -185,10 +200,19 @@ class TsharkPacketProvider:
                     self.counters["parsed_packets"] += 1
                     try:
                         self.queue.put_nowait((packet, time.perf_counter_ns()))
+                        self.counters["queue_high_water"] = max(
+                            self.counters["queue_high_water"], self.queue.qsize()
+                        )
                     except queue.Full:
                         self.counters["queue_dropped"] += 1
                 except (ValueError, TypeError, ArithmeticError):
                     self.counters["parse_errors"] += 1
+                finally:
+                    elapsed = time.perf_counter_ns() - parse_started
+                    self.counters["parse_ns_total"] += elapsed
+                    self.counters["parse_ns_max"] = max(
+                        self.counters["parse_ns_max"], elapsed
+                    )
 
         def stderr():
             while not self.stop_event.is_set():
@@ -208,7 +232,14 @@ class TsharkPacketProvider:
         result = []
         for _ in range(maximum):
             try:
-                result.append(self.queue.get_nowait())
+                item = self.queue.get_nowait()
+                result.append(item)
+                elapsed = time.perf_counter_ns() - item[1]
+                self.counters["polled_packets"] += 1
+                self.counters["queue_residence_ns_total"] += elapsed
+                self.counters["queue_residence_ns_max"] = max(
+                    self.counters["queue_residence_ns_max"], elapsed
+                )
             except queue.Empty:
                 break
         return result
@@ -217,6 +248,7 @@ class TsharkPacketProvider:
         return {
             **self.counters,
             "queue_depth": self.queue.qsize(),
+            "queue_capacity": self.queue.maxsize,
             "running": bool(self.process and self.process.poll() is None),
             "process_exit_code": self.process.poll() if self.process else None,
             "kernel_packet_drops": None,

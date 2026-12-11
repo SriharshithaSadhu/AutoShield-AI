@@ -2,6 +2,8 @@
 
 ## Board, power and microSD only
 
+**Preserve the existing MicroSD first.** Identify its contents with the owner and make a verified backup where needed. Do not format, reimage or overwrite it without explicit authorization. The setup instructions below are preparation, not permission to flash a card.
+
 Initial setup can be headless over Wi-Fi **if the actual Pi model has usable Wi-Fi**. Following [official setup guidance](https://www.raspberrypi.com/documentation/computers/getting-started.html), use Raspberry Pi Imager on the central computer to configure the correct board/OS, a unique hostname/user, Wi-Fi SSID/country and SSH public-key access before writing the intended microSD. Verify the selected physical card before writing; this repository does not flash storage. No Ethernet cable, monitor, case or cooling is assumed. A board without Wi-Fi needs an additional supported connection method.
 
 Place the uncased board on a stable nonconductive surface. Discover its model/architecture/RAM and reachable address; verify the SSH host key through a trusted local setup. Use verified HTTPS for enrollment, keeping the operator credential central. Begin with a short low-rate telemetry-only workload and record both `vcgencmd measure_temp` and `vcgencmd get_throttled` when available, plus before/after timestamps and OS thermal readings. Stop an overheating or throttled trial and report it; do not run a long stress workload without cooling. Wi-Fi observes the host/interface's permitted traffic, not the whole LAN.

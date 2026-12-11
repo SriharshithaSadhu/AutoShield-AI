@@ -214,6 +214,8 @@ def run_moo_search(jid, S, directory: Path, artifacts: Path):
                             {"metric": name, "value": observed, "limit": limit}
                         )
                 feasibility = {
+                    "decision_threshold": 0.5,
+                    "scope": "Selection-period constraints at threshold 0.5 only; not feasibility of the later calibrated operating point or deployment qualification",
                     "feasible": not violations,
                     "violations": violations,
                     "normalized_violations": normalized,
@@ -402,6 +404,8 @@ def run_moo_search(jid, S, directory: Path, artifacts: Path):
             selection_rows=len(selection["y"]),
             calibration_rows=len(calibration["y"]),
             calibration_threshold=threshold,
+            selection_feasibility_threshold=0.5,
+            operating_point_scope="Diagnostic metrics use the separate calibrated threshold; selection feasibility must not be transferred across thresholds",
             calibration_method="Maximum separate benign score; strict score > threshold",
             diagnostic=measured,
             deployment_state="NO QUALIFIED CANDIDATE",

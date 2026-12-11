@@ -39,6 +39,8 @@ This opens a real benign loopback TCP connection owned by the test, observes it 
 
 ## Capture dependency path
 
+Current status (December 10): the historical absence statement below describes the initial discovery only. TShark 5.0.0 and Npcap 1.89 are now installed and authorized loopback capture is tested. Suricata and Zeek remain unavailable in Windows and the checked unprivileged Ubuntu WSL environment. No Wi-Fi/LAN capture is authorized by those loopback tests.
+
 `python tools/audit_sensor_environment.py` performs read-only discovery. On this host, TShark/dumpcap, Npcap, Zeek and Suricata are absent. No driver was installed. For future authorized Windows packet capture, manually install official Wireshark/TShark and Npcap after reviewing the [TShark documentation](https://www.wireshark.org/docs/man-pages/tshark) and [Npcap guide/license conditions](https://npcap.com/guide/), then verify installation with `tshark --version` and `tshark -D`. Those commands inventory the tool/interfaces; do not start a capture on an unapproved interface.
 
 On an authorized Linux lab sensor, Zeek is the next exporter to evaluate, not an already integrated dependency. Verify `zeek --version` and use its [official conn.log definitions](https://docs.zeek.org/en/v7.1.1/logs/conn.html). Byte layers, direction, timeout and duration semantics require packet-level reference checks before any historical model connection. Zeek metadata and later Suricata signatures must remain distinct evidence sources, not automatic ground-truth training labels.

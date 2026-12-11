@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "autoshield_system_benchmark_v1",
+      "default": "autoshield_system_benchmark_v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "hardware_evidence_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Hardware Evidence Sha256",
+      "type": "string"
+    },
+    "workload_evidence_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Workload Evidence Sha256",
+      "type": "string"
+    },
+    "flow_state_capacity": {
+      "maximum": 16384,
+      "minimum": 1,
+      "title": "Flow State Capacity",
+      "type": "integer"
+    },
+    "window_profile": {
+      "const": "autoshield_window12_v1",
+      "default": "autoshield_window12_v1",
+      "title": "Window Profile",
+      "type": "string"
+    },
+    "window_schema_sha256": {
+      "const": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+      "default": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+      "title": "Window Schema Sha256",
+      "type": "string"
+    },
+    "collector_queue_capacity": {
+      "const": 256,
+      "default": 256,
+      "title": "Collector Queue Capacity",
+      "type": "integer"
+    },
+    "outbound_queue_slots": {
+      "const": 320,
+      "default": 320,
+      "title": "Outbound Queue Slots",
+      "type": "integer"
+    },
+    "pending_slots": {
+      "const": 32,
+      "default": 32,
+      "title": "Pending Slots",
+      "type": "integer"
+    },
+    "delivery_policy": {
+      "enum": [
+        "fifo",
+        "resolution_priority"
+      ],
+      "title": "Delivery Policy",
+      "type": "string"
+    },
+    "units": {
+      "const": "Separate packet/flow/window accounting; latency reference required",
+      "default": "Separate packet/flow/window accounting; latency reference required",
+      "title": "Units",
+      "type": "string"
+    },
+    "qualification": {
+      "const": "Engineering measurement, not detection accuracy",
+      "default": "Engineering measurement, not detection accuracy",
+      "title": "Qualification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "hardware_evidence_sha256",
+    "workload_evidence_sha256",
+    "flow_state_capacity",
+    "delivery_policy"
+  ],
+  "title": "BenchmarkConfiguration",
+  "type": "object"
+}

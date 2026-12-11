@@ -1,0 +1,12 @@
+{
+  "id": "autoshield_detection_policy_v1",
+  "fanout_threshold": 20,
+  "fanout_history_seconds": 60,
+  "window_syn_without_ack_threshold_per_s": 50,
+  "informational": "Unverified heuristic observation; not an attack",
+  "operational_warning": "Monitoring resource condition; not a security verdict",
+  "signature": "External rule match; not analyst confirmation",
+  "automatic_grouping": "Evidence grouping only; requires analyst evidence for confirmation",
+  "qualified_ml": "Unavailable until model/profile qualification",
+  "sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed"
+}

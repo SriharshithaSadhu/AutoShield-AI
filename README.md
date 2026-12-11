@@ -1,5 +1,7 @@
 # AutoShield AI
 
+**Latest checkpoint:** [Native label-mapping audit and operational reliability](docs/platform/NATIVE_RELIABILITY_2026-12-11.md)—one verified source session, explicit training blockers, shutdown repair, and measured monitoring/recovery. The report links graphs, code and successful/unsuccessful trials. No native live model is qualified.
+
 **Latest engineering milestone:** [Multi-resolution observation, resource pressure and measured delivery tradeoffs](docs/platform/MULTIRESOLUTION_2026-12-10.md). Bounded packet/window/flow paths now expose eligibility and losses independently. See the report's graphs and raw trials; live ML qualification remains pending.
 
 ## AutoML and live telemetry application

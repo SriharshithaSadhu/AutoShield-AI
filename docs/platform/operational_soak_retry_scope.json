@@ -1,0 +1,10 @@
+{
+  "source_sha256": "ace731bb3236e438a9264dd619f1f6e53148110c2f24e3f5332d1e17702f7a45",
+  "saved_api_rss_series_scope": "Windows venv launcher RSS, not API worker RSS; excluded from API resource claims/plots",
+  "future_runner_correction": "Samples launcher and owned recursive API process-tree RSS separately; aggregate RSS not unique physical RAM",
+  "maximum_complete_window_syn_without_ack_per_s": 32.0,
+  "evidence_note": "No SYN-rate finding occurred; achieved window rate did not meet the unchanged threshold. Operational warnings persisted.",
+  "capture_drop_limit": "Kernel drops unknown; zero parsed-queue loss does not imply lossless capture",
+  "post_warmup_agent_rss_mib_min": 26.81640625,
+  "post_warmup_agent_rss_mib_max": 30.703125
+}

@@ -4,7 +4,7 @@ Only header metadata leaves this module. It never persists packet bytes.
 PCAPNG, IP reassembly and encrypted transport interpretation are unsupported.
 """
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from pathlib import Path
 from decimal import Decimal
 import ipaddress, struct, uuid
@@ -27,7 +27,9 @@ class Packet:
     quality: tuple[str, ...] = ()
 
     def metadata(self):
-        return asdict(self)
+        # All fields are immutable primitives/tuples. Avoid recursive deepcopy
+        # on every captured packet while returning a separate mutable envelope.
+        return {name: getattr(self, name) for name in self.__dataclass_fields__}
 
     @property
     def flow_eligible(self):

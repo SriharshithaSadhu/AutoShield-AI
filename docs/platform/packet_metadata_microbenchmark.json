@@ -1,0 +1,7 @@
+{
+  "iterations": 20000,
+  "before_deepcopy_ms": 621.967,
+  "immutable_field_copy_ms": 52.6541,
+  "output_equality_checked": true,
+  "scope": "Single real packet microbenchmark concurrent with authorized soak; not end-to-end throughput, no Pi or security accuracy claim"
+}

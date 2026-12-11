@@ -1,5 +1,7 @@
 # Prioritized product improvements
 
+Latest measured status: [December 11 qualification and reliability](NATIVE_RELIABILITY_2026-12-11.md). Prioritize a defensible disjoint-session native protocol and measured ingestion costs. Do not start native fitting on the current one-session partial mapping, or replace observed losses with larger arbitrary buffers.
+
 Estimates below are planning sizes, not completion promises. Existing historical evidence and protected evaluation boundaries remain fixed.
 
 | Priority | Problem and next improvement | Dependencies / cost | Acceptance gate |

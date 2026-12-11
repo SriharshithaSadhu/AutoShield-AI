@@ -1,5 +1,7 @@
 # Unified research and product roadmap
 
+December 11: [Native qualification and reliability evidence](NATIVE_RELIABILITY_2026-12-11.md). One CTU-SME-11 session has conservative packet/whole-connection/window membership audits; it is not an admitted training dataset. The shutdown tail is repaired and guarded by a regression test. Timing gaps, raw-detail losses and unavailable physical/signature-engine validation remain explicit.
+
 Latest: [December 10 multi-resolution checkpoint](MULTIRESOLUTION_2026-12-10.md). Window intelligence, separate eligibility/loss accounting and pressure findings are integrated and locally tested. Native ML qualification, genuine signature-engine execution and physical Pi measurements remain blocked.
 
 Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> Tested -> Experimentally validated**. A passing software test does not promote a detector to experimental validation. Status is per capability, not a blanket label for the whole system.

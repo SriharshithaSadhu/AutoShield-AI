@@ -143,6 +143,7 @@ export default function NetworkIntelligence({
                 "Feature compatibility": "feature-compatibility",
                 "Native profile": "native-profile",
                 "Window profile": "window-profile",
+                "Native data": "native-mapping-status",
                 Coverage: "coverage",
                 "System health": "capabilities",
               }[view] ?? "observations") +
@@ -291,6 +292,7 @@ export default function NetworkIntelligence({
           "Feature compatibility",
           "Native profile",
           "Window profile",
+          "Native data",
           "Coverage",
           "System health",
         ].map((v) => (
@@ -321,6 +323,13 @@ export default function NetworkIntelligence({
         <p>
           Behavior rules are experimental heuristics. Signature matches carry
           external rule priority, not a calibrated attack probability.
+        </p>
+      )}
+      {view === "Incidents" && (
+        <p>
+          Automatically grouped evidence is unconfirmed. Informational
+          observations and operational warnings are preserved; analyst
+          confirmation requires a recorded review.
         </p>
       )}
       <h3>{view}</h3>

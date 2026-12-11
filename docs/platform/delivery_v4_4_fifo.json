@@ -1,0 +1,4707 @@
+{
+  "checked_at": "2026-12-11T05:02:57.220125+00:00",
+  "mode": "actual_authorized_loopback",
+  "interface": "\\Device\\NPF_Loopback",
+  "visibility": "Only controlled TCP/UDP ports on this host; no Wi-Fi or LAN-wide visibility",
+  "tshark_version": "TShark (Wireshark) 5.0.0 (v5.0.0-0-gf4f95f36ce2f).",
+  "expected_application_exchanges": {
+    "tcp_echoes": 10,
+    "udp_echoes": 10,
+    "payload_bytes_per_message": 27
+  },
+  "reference_packets": 1982,
+  "reference_filter": "host 127.0.0.1 and ((tcp and (port 57474 or port 57475 or port 57476)) or (udp and port 60097))",
+  "capture_reported_packets": 1982,
+  "native_tshark_differences": [],
+  "difference_count": 0,
+  "reference_flow_equivalence": true,
+  "reference_flow_count": 276,
+  "agent": {
+    "provider": "tshark_fields_v1",
+    "capture_filter": "(ip or ip6) and ((tcp and (port 57474 or port 57475 or port 57476)) or (udp and (port 60097)))",
+    "mode": "live",
+    "outbound_queue_high_water": 320,
+    "packet_processing_ns_total": 158257500,
+    "packet_processing_ns_max": 6406000,
+    "shutdown_unprocessed_packets": 0,
+    "observed_events": 2276,
+    "queue_dropped": 46,
+    "packet_queue_dropped": 39,
+    "summary_queue_dropped": 7,
+    "window_queue_dropped": 1,
+    "delivery_errors": 0,
+    "collection_errors": 0,
+    "accepted": 2230,
+    "duplicates": 0,
+    "flow_counters": {
+      "packets": 1982,
+      "unsupported": 0,
+      "late_packets": 0,
+      "out_of_order": 0,
+      "duplicates": 0,
+      "capacity_evictions": 243,
+      "exports": 276
+    },
+    "window_counters": {
+      "input_packets": 1982,
+      "accepted_ip_packets": 1982,
+      "rejected_ip_metadata": 0,
+      "late_packets": 0,
+      "capacity_rejected_packets": 0,
+      "capacity_partial_windows": 0,
+      "exported_windows": 18,
+      "peak_open_windows": 3
+    },
+    "flow_state_capacity": 32,
+    "delivery_policy": "fifo",
+    "peak_flow_occupancy": 32,
+    "collector": {
+      "parsed_packets": 1982,
+      "parse_errors": 0,
+      "queue_dropped": 0,
+      "stdout_rows": 1982,
+      "stdout_bytes": 189109,
+      "parse_ns_total": 201467300,
+      "parse_ns_max": 536700,
+      "queue_high_water": 154,
+      "polled_packets": 1982,
+      "queue_residence_ns_total": 68646000700,
+      "queue_residence_ns_max": 75170500,
+      "queue_depth": 0,
+      "queue_capacity": 256,
+      "running": false,
+      "process_exit_code": 1,
+      "kernel_packet_drops": null,
+      "diagnostics": [
+        "Capturing on 'Adapter for loopback traffic capture'"
+      ],
+      "stop_requested": true,
+      "scope": "Metadata output only; collection completeness and capture permissions are not certified."
+    },
+    "remaining_events": 0,
+    "collector_shutdown_complete": true,
+    "queue_wait_p95_ms": 2594.988699998794,
+    "serialization_p95_ms": 0.8103750005830079,
+    "http_roundtrip_p95_ms": 296.74629500223074,
+    "server_processing_p95_ms": 284.51810500264384,
+    "detection_and_asset_p95_ms": 205.54924000607562,
+    "timing_scope": "Bounded last-256 samples; HTTP includes server work. No browser/WebSocket delivery measurement or pure transport isolation.",
+    "fatal_delivery_error": null,
+    "last_error": null,
+    "wall_s": 29.221723399998154,
+    "rss_bytes": 42283008,
+    "resources": {
+      "sampled_peak_agent_rss_bytes": 42369024,
+      "sampled_peak_capture_tree_rss_bytes": 145682432,
+      "sampled_capture_cpu_s": 0.75,
+      "process_cpu_delta_s": 3.765625,
+      "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+    },
+    "scope": "Header metadata and first-observed-direction flow segments. Offline/reference input is not live capture; no ML or verified attack labels."
+  },
+  "live_summary": {
+    "mode": "live",
+    "retained_observation_counts": {
+      "active_flow": 237,
+      "completed_flow": 33,
+      "packet_metadata": 1943,
+      "window_summary": 17
+    },
+    "protocol_observation_counts": {
+      "TCP": 2192,
+      "UDP": 21
+    },
+    "receipts_per_second_last_60s": 37.166666666666664,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 21,
+    "detections_retained": 3,
+    "incidents_retained": 3,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "reference_sha256": "0784383a298a4ab0440c54cbb682e29de04bb41a5c8ddf4c4d5dd501e52cc9f9",
+  "raw_reference_retention": "Private local verification file only, fixed benign payload; not committed",
+  "attack_detection_accuracy": null,
+  "historical_compatibility": "Still blocked; native/TShark parity does not establish CSE/NF parity",
+  "benign_control_summary": {
+    "mode": "live",
+    "retained_observation_counts": {
+      "packet_metadata": 8
+    },
+    "protocol_observation_counts": {
+      "TCP": 8
+    },
+    "receipts_per_second_last_60s": 0.6,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 1,
+    "detections_retained": 0,
+    "incidents_retained": 0,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "intentional_benign_fanout_peers": 20,
+  "detections": [
+    {
+      "id": "9896fa56-3f43-52d8-8655-08fce70056ad",
+      "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+      "interface": "\\Device\\NPF_Loopback",
+      "mode": "live",
+      "provider": "window_flow_state_pressure",
+      "source_kind": "window_summary",
+      "category": "operational_flow_state_pressure",
+      "source": "unknown",
+      "first_ns": 1796965356000000000,
+      "last_ns": 1796965368000000000,
+      "evidence": {
+        "detector_id": "window_flow_state_pressure",
+        "detector_version": "1",
+        "evidence_source": "window_summary",
+        "category": "operational_flow_state_pressure",
+        "severity": "operational_warning",
+        "severity_semantics": "Monitoring degradation, not a security classification",
+        "supporting_observations": [
+          "5159d6e5-e219-5b33-bb11-38aaf967274e",
+          "fc28977e-baf8-55d6-91ab-cdfd74716577",
+          "08c84ae0-45f8-563c-bd6b-e2937ee05702",
+          "10600474-1fb5-507d-9987-2b7294ff5a98",
+          "72c2ac47-ab62-5655-a349-1f62080e0785",
+          "1ff12cc6-b361-5495-9765-c082be76ef6c",
+          "02d6e089-9063-500f-a0a2-da30ec8ce01d",
+          "c70c7cb5-b41a-5838-b283-f4d0a97b2b92",
+          "59ad9f1a-ef2a-52a2-a730-12b4c5f3006a",
+          "43100f21-10dc-5f38-aec6-a1da79276eb2",
+          "1535c7aa-0225-5a89-b78e-fc50030e76f5",
+          "c0903b52-df08-59f5-9cda-42b55a65be82",
+          "192fb062-73f1-5624-b9f2-5eaaeac62a34",
+          "51d70ebc-201b-56ed-804c-ff37f9c643fa",
+          "57fe9283-029d-50c9-b7be-97e642181b64",
+          "fb378b5d-09ad-5bd6-a0e9-162baf00eb76",
+          "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+          "e0797b7e-614e-5a29-b724-bb07f0bb1b51",
+          "473884bb-b93d-51f9-93d5-36dc70b32be6",
+          "a8f15353-e4d6-5293-9986-4b76702eeb9e",
+          "d6018ab5-57b8-5ad4-ab28-5ed059312e83",
+          "bc15b66c-8b84-5246-acc8-92f626b8681f",
+          "abbee6d8-0fb8-558e-8c1c-b54a1308baf7",
+          "07e4b143-d574-5633-9f87-5034c2c85e6f",
+          "a0df4543-0c9c-590b-af3d-65ae976dbc2b",
+          "bdc64641-6a9f-581f-b9f0-28f1941b63b8",
+          "42ce1377-1d7a-5123-8786-a930d97b2a44",
+          "189db5e5-57b9-5aa6-b2bf-f7a72a96ac7b",
+          "631c640e-051c-5e07-be9b-d0b1353f1d65",
+          "bfe84f30-1b5f-5b6f-aa6a-a9dffa1d97fe",
+          "3347ba01-834b-51aa-ac70-daab31dec898",
+          "d965f5ab-d864-5858-bdd2-577747219d15"
+        ],
+        "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+        "timestamp_ns": 1796965368000000000,
+        "qualification": "operational_condition",
+        "verification_status": "observed_counter_not_attack_label",
+        "scope": "sensor_interface_global",
+        "explanation": "Flow state capacity caused 10 evictions in this observed window; 10 new flow segments. Completed-flow coverage is degraded; this does not imply malicious traffic.",
+        "window_partial": false,
+        "ground_truth_label": null,
+        "policy_id": "autoshield_detection_policy_v1",
+        "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+        "finding_class": "operational_resource_warning",
+        "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+        "first_decision_time_ns": 1796965359709265300,
+        "first_event_time_reference": "window_end",
+        "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time",
+        "repeated_supporting_events": 13
+      }
+    },
+    {
+      "id": "bf953d74-4318-54a5-b829-6955909737b5",
+      "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+      "interface": "\\Device\\NPF_Loopback",
+      "mode": "live",
+      "provider": "remote_ip_fanout",
+      "source_kind": "packet_metadata",
+      "category": "observed_remote_ip_fanout",
+      "source": "127.0.0.1",
+      "first_ns": 1796965353887338000,
+      "last_ns": 1796965367557608200,
+      "evidence": {
+        "detector_id": "remote_ip_fanout",
+        "detector_version": "1",
+        "evidence_source": "packet_metadata",
+        "category": "observed_remote_ip_fanout",
+        "severity": "informational",
+        "severity_semantics": "Investigation cue, not a calibrated risk or confirmed attack",
+        "supporting_observations": [
+          "7f78047f-7473-59f0-9db5-1781cafdf6d9",
+          "33ed8e51-93fd-5d58-b9f1-e054ffc290bd",
+          "d30468e5-ccc8-5283-b0b7-220b5d2c9fd1",
+          "777f5add-b0c4-58c4-9b45-30ec0b3d25b8",
+          "7a4c8c06-e292-52e5-8c0b-d265e4048cbd",
+          "cde07a98-9951-51ab-92b2-9ce06adb0fc9",
+          "356621ef-6bdc-55ab-ac23-3ac90dcbf5f4",
+          "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+          "4fc57bf8-68d9-57bd-83fb-594368f32009",
+          "07e4b143-d574-5633-9f87-5034c2c85e6f",
+          "fc3b6fb1-a563-5c52-8459-bcc286504682",
+          "3347ba01-834b-51aa-ac70-daab31dec898",
+          "07044166-51ec-5d54-9ce9-9fa67d4afac3",
+          "4073d282-0fb3-5860-8118-3d33f85eb762",
+          "f660a809-0f30-5dcc-830b-b1009ec84327",
+          "d0d7d276-145a-53f4-8ca3-3f95ccd38e9e",
+          "d6c3c586-9ce0-5381-93a5-2fc1e9d97a07",
+          "fbc46b52-281d-539b-b48b-6e3e4a91ad6d",
+          "271e76b8-f395-5a6d-8ca7-5948a497f828",
+          "f1544118-407b-57a8-8b4c-9c86be04fe09",
+          "1dd3d330-91fd-5dee-82e9-f5fb169b4e59",
+          "0d3a09fa-02b5-567b-bd5c-6a871c5fd6b9",
+          "d024c240-0074-5e36-9df1-fa7a1a500228",
+          "427c60f5-4e09-584c-a59c-73d15029289e",
+          "cbf216a5-0599-57e1-9154-99798967120d",
+          "50207472-a5c2-5bc2-b584-df91935f7a40",
+          "9dcfa6e5-bc52-5f15-9adf-d83049f12185",
+          "f0dd7448-7611-506c-938b-6036e2de4676",
+          "f59e1fa4-0ee5-58b5-bb72-356b036ada52",
+          "5476a4cf-bbcd-5c87-8deb-0bea491bafa5",
+          "93a4290d-c5f6-5a97-a1d9-43a3ad740352",
+          "ce901192-3b73-55fd-9486-1876c3d16a3e"
+        ],
+        "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+        "timestamp_ns": 1796965367557608200,
+        "qualification": "experimental_heuristic",
+        "verification_status": "unverified",
+        "explanation": "At least 21 distinct remote IPs in retained causal observations within 60 seconds; threshold 20. Shared services and benign parallel activity can trigger this.",
+        "observed_distinct_peer_lower_bound": 21,
+        "history_sample_capped": false,
+        "ground_truth_label": null,
+        "policy_id": "autoshield_detection_policy_v1",
+        "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+        "finding_class": "informational_network_observation",
+        "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+        "first_decision_time_ns": 1796965354604437900,
+        "first_event_time_reference": "packet_capture_time",
+        "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time",
+        "repeated_supporting_events": 250
+      }
+    },
+    {
+      "id": "fa15437d-89a1-5ae6-bb0e-1ded99e583d5",
+      "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+      "interface": "\\Device\\NPF_Loopback",
+      "mode": "live",
+      "provider": "window_connection_attempt_burst",
+      "source_kind": "window_summary",
+      "category": "observed_connection_attempt_burst",
+      "source": "unknown",
+      "first_ns": 1796965356000000000,
+      "last_ns": 1796965356000000000,
+      "evidence": {
+        "detector_id": "window_connection_attempt_burst",
+        "detector_version": "1",
+        "evidence_source": "window_summary",
+        "category": "observed_connection_attempt_burst",
+        "severity": "informational",
+        "severity_semantics": "Unverified rate heuristic, not maliciousness or calibrated probability",
+        "supporting_observations": [
+          "44bf6bcd-4473-5b97-8ac3-b617056a65cf",
+          "f3b2396d-135b-5c9c-8fc3-bfc1fdba0a72",
+          "d925e493-3659-5298-9288-63dacd78785c",
+          "c8a30c85-d19d-5598-8f4f-0770c2d4c02f",
+          "c5acae3b-52f8-5ef9-989c-4d294f875eab",
+          "45c90464-e517-5dec-9093-6586edd116eb",
+          "b0941867-2c64-53e4-b345-bfad6b07b778",
+          "fb4825c3-f419-51c0-b20e-1b2b3469e8d6",
+          "73efe07f-66f8-5dbd-8ead-e2bff9c1fe53",
+          "4e9504f0-2926-558a-b6a2-b88604fe3112",
+          "8c25b4c7-4fbb-581b-8b44-f9c681966877",
+          "5bfaeeed-e780-57ba-9a8e-0f103336f9eb",
+          "94df5dd6-826c-5673-b09a-5687b06544ab",
+          "deb8634f-f030-59a9-9ca8-96e9eff8ec01",
+          "e912f166-4d23-5650-bbcc-7e1d70bd76d3",
+          "0482dfdb-d0b7-51ef-9aef-dd29862df26b",
+          "19c5f504-6a67-511f-bcf8-77ad114f01c5"
+        ],
+        "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+        "timestamp_ns": 1796965356000000000,
+        "qualification": "experimental_heuristic",
+        "verification_status": "unverified",
+        "scope": "sensor_interface_global",
+        "threshold_syn_without_ack_per_s": 50,
+        "observed_syn_without_ack_per_s": 67.0,
+        "explanation": "Observed 67 TCP SYN-without-ACK packets in 1s, threshold 50/s. These are attempt indicators, not unique connections. Legitimate parallel activity can trigger this.",
+        "quality_packets": 0,
+        "unknown_tcp_flags": 0,
+        "ground_truth_label": null,
+        "policy_id": "autoshield_detection_policy_v1",
+        "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+        "finding_class": "informational_network_observation",
+        "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+        "first_decision_time_ns": 1796965359706262400,
+        "first_event_time_reference": "window_end",
+        "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time"
+      }
+    }
+  ],
+  "coverage": {
+    "mode": "live",
+    "retained_observations_by_resolution": {
+      "active_flow": 237,
+      "completed_flow": 33,
+      "packet_metadata": 1943,
+      "window_summary": 17
+    },
+    "feature_computability": {
+      "native16": {
+        "numerator": 33,
+        "denominator": 270,
+        "unit": "retained exported flow segments"
+      },
+      "window12": {
+        "numerator": 17,
+        "denominator": 17,
+        "unit": "retained window summaries"
+      }
+    },
+    "exclusion_reasons": {
+      "native16: Native16 v1 requires completed segments": 237
+    },
+    "windows_reporting_flow_evictions": 13,
+    "actual_ml_inference_attempts": 0,
+    "qualified_live_models": 0,
+    "model_unavailability_reason": "No qualified model for packet, native completed-flow or window representation",
+    "sensors": [
+      {
+        "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+        "name": "Actual authorized benign loopback packet test",
+        "provider": "tshark_fields_v1",
+        "interface": "\\Device\\NPF_Loopback",
+        "mode": "live",
+        "state": "degraded",
+        "degradation_reasons": [
+          "agent_delivery_queue_loss",
+          "flow_state_pressure"
+        ],
+        "agent_declared_flow": {
+          "packets": 1982,
+          "unsupported": 0,
+          "late_packets": 0,
+          "out_of_order": 0,
+          "duplicates": 0,
+          "capacity_evictions": 243,
+          "exports": 276
+        },
+        "agent_declared_window": {
+          "input_packets": 1982,
+          "accepted_ip_packets": 1982,
+          "rejected_ip_metadata": 0,
+          "late_packets": 0,
+          "capacity_rejected_packets": 0,
+          "capacity_partial_windows": 0,
+          "exported_windows": 18,
+          "peak_open_windows": 3
+        },
+        "collector": {
+          "parsed_packets": 1982,
+          "parse_errors": 0,
+          "queue_dropped": 0,
+          "stdout_rows": 1982,
+          "stdout_bytes": 189109,
+          "parse_ns_total": 201467300,
+          "parse_ns_max": 536700,
+          "queue_high_water": 154,
+          "polled_packets": 1982,
+          "queue_residence_ns_total": 68646000700,
+          "queue_residence_ns_max": 75170500,
+          "queue_depth": 0,
+          "queue_capacity": 256,
+          "process_exit_code": 1
+        },
+        "outbound_queue_high_water": 320,
+        "packet_processing_ns_total": 158257500,
+        "packet_processing_ns_max": 6406000,
+        "queue_dropped": 46,
+        "packet_queue_dropped": 39,
+        "summary_queue_dropped": 7,
+        "window_queue_dropped": 1,
+        "delivery_policy": "fifo",
+        "delivery_errors": 0,
+        "kernel_capture_drops": null,
+        "flow_state_capacity": 32,
+        "peak_flow_occupancy": 32,
+        "heartbeat_age_s": 1.1803,
+        "collecting": false
+      }
+    ],
+    "network_safe_verdict": null,
+    "scope": "Retained evidence and latest agent-declared counters; different units never pooled. Computable features are not security coverage, training readiness or inference. Kernel/transport losses may be unknown; stale counters are not current capture rates."
+  },
+  "window_delivery": {
+    "retained_windows": 17,
+    "expected_exported_windows": 18,
+    "complete_delivery_of_exported_windows": false,
+    "summarized_ip_packets": 1926,
+    "partial_windows": 0,
+    "complete_window_end_to_receipt_p95_ms": 4611.507,
+    "negative_clock_differences": 0,
+    "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+  },
+  "notification_probe": {
+    "first_observed_detections": [
+      {
+        "detection_id": "bf953d74-4318-54a5-b829-6955909737b5",
+        "category": "observed_remote_ip_fanout",
+        "source_kind": "packet_metadata",
+        "decision_to_ws_hint_and_http_client_observation_ms": 679.6918
+      },
+      {
+        "detection_id": "fa15437d-89a1-5ae6-bb0e-1ded99e583d5",
+        "category": "observed_connection_attempt_burst",
+        "source_kind": "window_summary",
+        "decision_to_ws_hint_and_http_client_observation_ms": 697.0518
+      },
+      {
+        "detection_id": "9896fa56-3f43-52d8-8655-08fce70056ad",
+        "category": "operational_flow_state_pressure",
+        "source_kind": "window_summary",
+        "decision_to_ws_hint_and_http_client_observation_ms": 694.0489
+      }
+    ],
+    "all_final_detection_ids_seen": true,
+    "hint_frame_delays_ms": [
+      0.997,
+      0.9946,
+      0.0,
+      0.9903,
+      6.9951,
+      0.0,
+      0.0,
+      1.1132,
+      2.1226,
+      0.9834,
+      3.002,
+      1.0901,
+      0.9971,
+      0.9949,
+      0.9929,
+      0.9991,
+      1.0128,
+      1.9984,
+      0.0,
+      0.0,
+      0.0,
+      2.0122
+    ],
+    "errors": [],
+    "scope": "Same-host authenticated WebSocket coalesced hint followed by HTTP evidence fetch; client timestamps include polling and request overhead. Not durable alert transport, pure WebSocket latency or browser rendering."
+  },
+  "decision_latency_by_resolution": [
+    {
+      "category": "operational_flow_state_pressure",
+      "source_kind": "window_summary",
+      "reference": "window_end",
+      "event_boundary_to_first_decision_ms": 3709.2653
+    },
+    {
+      "category": "observed_remote_ip_fanout",
+      "source_kind": "packet_metadata",
+      "reference": "packet_capture_time",
+      "event_boundary_to_first_decision_ms": 717.0999
+    },
+    {
+      "category": "observed_connection_attempt_burst",
+      "source_kind": "window_summary",
+      "reference": "window_end",
+      "event_boundary_to_first_decision_ms": 3706.2624
+    }
+  ],
+  "configuration": {
+    "flow_state_cap": 32,
+    "delivery_policy": "fifo",
+    "workload_seconds": 12,
+    "window_attempt_threshold_per_s": 50,
+    "total_queue_record_budget": 320,
+    "workload_revision": "v4_stage_diagnostics_immutable_metadata_same_workload"
+  },
+  "packet_accounting": {
+    "reference_packets": 1982,
+    "live_parsed_packets": 1982,
+    "live_vs_reference_count_matches": true,
+    "collector_queue_drops": 0,
+    "processed_flow_input_packets": 1982,
+    "processed_window_input_packets": 1982,
+    "retained_packet_details": 1943,
+    "scope": "Distinct capture sessions can disagree; do not infer zero kernel loss. Raw-detail delivery loss is separate from collector loss and aggregation coverage."
+  },
+  "scenario_events": [
+    {
+      "scenario": "ordinary_owned_echo",
+      "start_ns": 1796965350867580100,
+      "end_ns": 1796965351771308000,
+      "intent": "benign",
+      "expected_tcp_echoes": 10,
+      "expected_udp_echoes": 10,
+      "label_mapping": "Not assigned to exported units automatically"
+    },
+    {
+      "scenario": "intentional_benign_connection_burst",
+      "start_ns": 1796965355101454400,
+      "end_ns": 1796965355589215100,
+      "requested_connections": 60,
+      "successful_connect_calls": 60,
+      "intent": "benign positive control for a rate heuristic; not an attack"
+    },
+    {
+      "scenario": "sustained_benign_connections",
+      "start_ns": 1796965355589215100,
+      "end_ns": 1796965367620564000,
+      "target_connections_per_s": 20,
+      "successful_connect_calls": 194,
+      "intent": "benign resource-pressure control"
+    }
+  ],
+  "workload_errors": [],
+  "incident_evidence": [
+    {
+      "incident": {
+        "id": "129f0b1e-0fc9-5c34-8331-654a44a73e3a",
+        "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+        "mode": "live",
+        "category": "operational_flow_state_pressure",
+        "source": "unknown",
+        "first_ns": 1796965356000000000,
+        "last_ns": 1796965368000000000,
+        "detection_ids": [
+          "9896fa56-3f43-52d8-8655-08fce70056ad"
+        ],
+        "review": {}
+      },
+      "detections": [
+        {
+          "id": "9896fa56-3f43-52d8-8655-08fce70056ad",
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "provider": "window_flow_state_pressure",
+          "source_kind": "window_summary",
+          "category": "operational_flow_state_pressure",
+          "source": "unknown",
+          "first_ns": 1796965356000000000,
+          "last_ns": 1796965368000000000,
+          "evidence": {
+            "detector_id": "window_flow_state_pressure",
+            "detector_version": "1",
+            "evidence_source": "window_summary",
+            "category": "operational_flow_state_pressure",
+            "severity": "operational_warning",
+            "severity_semantics": "Monitoring degradation, not a security classification",
+            "supporting_observations": [
+              "5159d6e5-e219-5b33-bb11-38aaf967274e",
+              "fc28977e-baf8-55d6-91ab-cdfd74716577",
+              "08c84ae0-45f8-563c-bd6b-e2937ee05702",
+              "10600474-1fb5-507d-9987-2b7294ff5a98",
+              "72c2ac47-ab62-5655-a349-1f62080e0785",
+              "1ff12cc6-b361-5495-9765-c082be76ef6c",
+              "02d6e089-9063-500f-a0a2-da30ec8ce01d",
+              "c70c7cb5-b41a-5838-b283-f4d0a97b2b92",
+              "59ad9f1a-ef2a-52a2-a730-12b4c5f3006a",
+              "43100f21-10dc-5f38-aec6-a1da79276eb2",
+              "1535c7aa-0225-5a89-b78e-fc50030e76f5",
+              "c0903b52-df08-59f5-9cda-42b55a65be82",
+              "192fb062-73f1-5624-b9f2-5eaaeac62a34",
+              "51d70ebc-201b-56ed-804c-ff37f9c643fa",
+              "57fe9283-029d-50c9-b7be-97e642181b64",
+              "fb378b5d-09ad-5bd6-a0e9-162baf00eb76",
+              "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+              "e0797b7e-614e-5a29-b724-bb07f0bb1b51",
+              "473884bb-b93d-51f9-93d5-36dc70b32be6",
+              "a8f15353-e4d6-5293-9986-4b76702eeb9e",
+              "d6018ab5-57b8-5ad4-ab28-5ed059312e83",
+              "bc15b66c-8b84-5246-acc8-92f626b8681f",
+              "abbee6d8-0fb8-558e-8c1c-b54a1308baf7",
+              "07e4b143-d574-5633-9f87-5034c2c85e6f",
+              "a0df4543-0c9c-590b-af3d-65ae976dbc2b",
+              "bdc64641-6a9f-581f-b9f0-28f1941b63b8",
+              "42ce1377-1d7a-5123-8786-a930d97b2a44",
+              "189db5e5-57b9-5aa6-b2bf-f7a72a96ac7b",
+              "631c640e-051c-5e07-be9b-d0b1353f1d65",
+              "bfe84f30-1b5f-5b6f-aa6a-a9dffa1d97fe",
+              "3347ba01-834b-51aa-ac70-daab31dec898",
+              "d965f5ab-d864-5858-bdd2-577747219d15"
+            ],
+            "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+            "timestamp_ns": 1796965368000000000,
+            "qualification": "operational_condition",
+            "verification_status": "observed_counter_not_attack_label",
+            "scope": "sensor_interface_global",
+            "explanation": "Flow state capacity caused 10 evictions in this observed window; 10 new flow segments. Completed-flow coverage is degraded; this does not imply malicious traffic.",
+            "window_partial": false,
+            "ground_truth_label": null,
+            "policy_id": "autoshield_detection_policy_v1",
+            "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+            "finding_class": "operational_resource_warning",
+            "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+            "first_decision_time_ns": 1796965359709265300,
+            "first_event_time_reference": "window_end",
+            "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time",
+            "repeated_supporting_events": 13
+          }
+        }
+      ],
+      "supporting_observations": [
+        {
+          "id": 1996,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "02d6e089-9063-500f-a0a2-da30ec8ce01d",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366092059600,
+          "received_at": "2026-12-11T05:02:48.791237+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "02d6e089-9063-500f-a0a2-da30ec8ce01d",
+            "event_time_ns": 1796965366092059600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "02d6e089-9063-500f-a0a2-da30ec8ce01d",
+              "time_ns": 1796965366092059600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49730,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2124,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "07e4b143-d574-5633-9f87-5034c2c85e6f",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367085899200,
+          "received_at": "2026-12-11T05:02:50.048245+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "07e4b143-d574-5633-9f87-5034c2c85e6f",
+            "event_time_ns": 1796965367085899200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "07e4b143-d574-5633-9f87-5034c2c85e6f",
+              "time_ns": 1796965367085899200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49750,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1992,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "08c84ae0-45f8-563c-bd6b-e2937ee05702",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366029460200,
+          "received_at": "2026-12-11T05:02:48.781615+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "08c84ae0-45f8-563c-bd6b-e2937ee05702",
+            "event_time_ns": 1796965366029460200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "08c84ae0-45f8-563c-bd6b-e2937ee05702",
+              "time_ns": 1796965366029460200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49729,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1993,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "10600474-1fb5-507d-9987-2b7294ff5a98",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366029472800,
+          "received_at": "2026-12-11T05:02:48.783620+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49729,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "10600474-1fb5-507d-9987-2b7294ff5a98",
+            "event_time_ns": 1796965366029472800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "10600474-1fb5-507d-9987-2b7294ff5a98",
+              "time_ns": 1796965366029472800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49729,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2001,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "1535c7aa-0225-5a89-b78e-fc50030e76f5",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366092489600,
+          "received_at": "2026-12-11T05:02:48.821951+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "1535c7aa-0225-5a89-b78e-fc50030e76f5",
+            "event_time_ns": 1796965366092489600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "1535c7aa-0225-5a89-b78e-fc50030e76f5",
+              "time_ns": 1796965366092489600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49730,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2129,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "189db5e5-57b9-5aa6-b2bf-f7a72a96ac7b",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367086109900,
+          "received_at": "2026-12-11T05:02:50.073247+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49750,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "189db5e5-57b9-5aa6-b2bf-f7a72a96ac7b",
+            "event_time_ns": 1796965367086109900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "189db5e5-57b9-5aa6-b2bf-f7a72a96ac7b",
+              "time_ns": 1796965367086109900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49750,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2003,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "192fb062-73f1-5624-b9f2-5eaaeac62a34",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366107851100,
+          "received_at": "2026-12-11T05:02:48.831960+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49730,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "192fb062-73f1-5624-b9f2-5eaaeac62a34",
+            "event_time_ns": 1796965366107851100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "192fb062-73f1-5624-b9f2-5eaaeac62a34",
+              "time_ns": 1796965366107851100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49730,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1995,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "1ff12cc6-b361-5495-9765-c082be76ef6c",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366029604400,
+          "received_at": "2026-12-11T05:02:48.789237+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "1ff12cc6-b361-5495-9765-c082be76ef6c",
+            "event_time_ns": 1796965366029604400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "1ff12cc6-b361-5495-9765-c082be76ef6c",
+              "time_ns": 1796965366029604400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49729,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2132,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "3347ba01-834b-51aa-ac70-daab31dec898",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367147468500,
+          "received_at": "2026-12-11T05:02:50.113859+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "3347ba01-834b-51aa-ac70-daab31dec898",
+            "event_time_ns": 1796965367147468500,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "3347ba01-834b-51aa-ac70-daab31dec898",
+              "time_ns": 1796965367147468500,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49752,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2128,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "42ce1377-1d7a-5123-8786-a930d97b2a44",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367086098100,
+          "received_at": "2026-12-11T05:02:50.070247+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "42ce1377-1d7a-5123-8786-a930d97b2a44",
+            "event_time_ns": 1796965367086098100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "42ce1377-1d7a-5123-8786-a930d97b2a44",
+              "time_ns": 1796965367086098100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49750,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2000,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "43100f21-10dc-5f38-aec6-a1da79276eb2",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366092466300,
+          "received_at": "2026-12-11T05:02:48.817426+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49730,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "43100f21-10dc-5f38-aec6-a1da79276eb2",
+            "event_time_ns": 1796965366092466300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "43100f21-10dc-5f38-aec6-a1da79276eb2",
+              "time_ns": 1796965366092466300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49730,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2119,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "473884bb-b93d-51f9-93d5-36dc70b32be6",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367023757000,
+          "received_at": "2026-12-11T05:02:50.038246+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "473884bb-b93d-51f9-93d5-36dc70b32be6",
+            "event_time_ns": 1796965367023757000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "473884bb-b93d-51f9-93d5-36dc70b32be6",
+              "time_ns": 1796965367023757000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49749,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1990,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "5159d6e5-e219-5b33-bb11-38aaf967274e",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366029352400,
+          "received_at": "2026-12-11T05:02:48.775615+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49729,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "5159d6e5-e219-5b33-bb11-38aaf967274e",
+            "event_time_ns": 1796965366029352400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "5159d6e5-e219-5b33-bb11-38aaf967274e",
+              "time_ns": 1796965366029352400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49729,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2004,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "51d70ebc-201b-56ed-804c-ff37f9c643fa",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366155879100,
+          "received_at": "2026-12-11T05:02:48.890950+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "51d70ebc-201b-56ed-804c-ff37f9c643fa",
+            "event_time_ns": 1796965366155879100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "51d70ebc-201b-56ed-804c-ff37f9c643fa",
+              "time_ns": 1796965366155879100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49731,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2006,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "57fe9283-029d-50c9-b7be-97e642181b64",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366156009900,
+          "received_at": "2026-12-11T05:02:48.940496+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49731,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "57fe9283-029d-50c9-b7be-97e642181b64",
+            "event_time_ns": 1796965366156009900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "57fe9283-029d-50c9-b7be-97e642181b64",
+              "time_ns": 1796965366156009900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49731,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1999,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "59ad9f1a-ef2a-52a2-a730-12b4c5f3006a",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366092244900,
+          "received_at": "2026-12-11T05:02:48.814426+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "59ad9f1a-ef2a-52a2-a730-12b4c5f3006a",
+            "event_time_ns": 1796965366092244900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "59ad9f1a-ef2a-52a2-a730-12b4c5f3006a",
+              "time_ns": 1796965366092244900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49730,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2130,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "631c640e-051c-5e07-be9b-d0b1353f1d65",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367086196900,
+          "received_at": "2026-12-11T05:02:50.075247+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49750,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "631c640e-051c-5e07-be9b-d0b1353f1d65",
+            "event_time_ns": 1796965367086196900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "631c640e-051c-5e07-be9b-d0b1353f1d65",
+              "time_ns": 1796965367086196900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49750,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1994,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "72c2ac47-ab62-5655-a349-1f62080e0785",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366029570600,
+          "received_at": "2026-12-11T05:02:48.786228+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49729,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "72c2ac47-ab62-5655-a349-1f62080e0785",
+            "event_time_ns": 1796965366029570600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "72c2ac47-ab62-5655-a349-1f62080e0785",
+              "time_ns": 1796965366029570600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49729,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2126,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "a0df4543-0c9c-590b-af3d-65ae976dbc2b",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367085997800,
+          "received_at": "2026-12-11T05:02:50.065249+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49750,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "a0df4543-0c9c-590b-af3d-65ae976dbc2b",
+            "event_time_ns": 1796965367085997800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "a0df4543-0c9c-590b-af3d-65ae976dbc2b",
+              "time_ns": 1796965367085997800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49750,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2120,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "a8f15353-e4d6-5293-9986-4b76702eeb9e",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367024016600,
+          "received_at": "2026-12-11T05:02:50.040245+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49749,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "a8f15353-e4d6-5293-9986-4b76702eeb9e",
+            "event_time_ns": 1796965367024016600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "a8f15353-e4d6-5293-9986-4b76702eeb9e",
+              "time_ns": 1796965367024016600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49749,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2123,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "abbee6d8-0fb8-558e-8c1c-b54a1308baf7",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367037268200,
+          "received_at": "2026-12-11T05:02:50.046249+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49749,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "abbee6d8-0fb8-558e-8c1c-b54a1308baf7",
+            "event_time_ns": 1796965367037268200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "abbee6d8-0fb8-558e-8c1c-b54a1308baf7",
+              "time_ns": 1796965367037268200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49749,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2116,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367023564900,
+          "received_at": "2026-12-11T05:02:50.017369+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+            "event_time_ns": 1796965367023564900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+              "time_ns": 1796965367023564900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49749,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2122,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "bc15b66c-8b84-5246-acc8-92f626b8681f",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367037181900,
+          "received_at": "2026-12-11T05:02:50.044247+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "bc15b66c-8b84-5246-acc8-92f626b8681f",
+            "event_time_ns": 1796965367037181900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "bc15b66c-8b84-5246-acc8-92f626b8681f",
+              "time_ns": 1796965367037181900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49749,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2127,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "bdc64641-6a9f-581f-b9f0-28f1941b63b8",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367086023900,
+          "received_at": "2026-12-11T05:02:50.068247+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "bdc64641-6a9f-581f-b9f0-28f1941b63b8",
+            "event_time_ns": 1796965367086023900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "bdc64641-6a9f-581f-b9f0-28f1941b63b8",
+              "time_ns": 1796965367086023900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49750,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2131,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "bfe84f30-1b5f-5b6f-aa6a-a9dffa1d97fe",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367086235100,
+          "received_at": "2026-12-11T05:02:50.080075+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "bfe84f30-1b5f-5b6f-aa6a-a9dffa1d97fe",
+            "event_time_ns": 1796965367086235100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "bfe84f30-1b5f-5b6f-aa6a-a9dffa1d97fe",
+              "time_ns": 1796965367086235100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49750,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2002,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "c0903b52-df08-59f5-9cda-42b55a65be82",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366107747100,
+          "received_at": "2026-12-11T05:02:48.826962+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "c0903b52-df08-59f5-9cda-42b55a65be82",
+            "event_time_ns": 1796965366107747100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "c0903b52-df08-59f5-9cda-42b55a65be82",
+              "time_ns": 1796965366107747100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49730,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1998,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "c70c7cb5-b41a-5838-b283-f4d0a97b2b92",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366092211400,
+          "received_at": "2026-12-11T05:02:48.811418+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49730,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "c70c7cb5-b41a-5838-b283-f4d0a97b2b92",
+            "event_time_ns": 1796965366092211400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "c70c7cb5-b41a-5838-b283-f4d0a97b2b92",
+              "time_ns": 1796965366092211400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49730,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2121,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "d6018ab5-57b8-5ad4-ab28-5ed059312e83",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367024045000,
+          "received_at": "2026-12-11T05:02:50.042247+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "d6018ab5-57b8-5ad4-ab28-5ed059312e83",
+            "event_time_ns": 1796965367024045000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "d6018ab5-57b8-5ad4-ab28-5ed059312e83",
+              "time_ns": 1796965367024045000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49749,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2134,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "d965f5ab-d864-5858-bdd2-577747219d15",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367147679200,
+          "received_at": "2026-12-11T05:02:50.136372+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49752,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "d965f5ab-d864-5858-bdd2-577747219d15",
+            "event_time_ns": 1796965367147679200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "d965f5ab-d864-5858-bdd2-577747219d15",
+              "time_ns": 1796965367147679200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49752,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2118,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "e0797b7e-614e-5a29-b724-bb07f0bb1b51",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367023716200,
+          "received_at": "2026-12-11T05:02:50.035247+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 49749,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "e0797b7e-614e-5a29-b724-bb07f0bb1b51",
+            "event_time_ns": 1796965367023716200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "e0797b7e-614e-5a29-b724-bb07f0bb1b51",
+              "time_ns": 1796965367023716200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 49749,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2205,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "fb378b5d-09ad-5bd6-a0e9-162baf00eb76",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "window_summary",
+          "event_ns": 1796965368000000000,
+          "received_at": "2026-12-11T05:02:50.663535+00:00",
+          "source": null,
+          "destination": null,
+          "protocol": null,
+          "destination_port": null,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "fb378b5d-09ad-5bd6-a0e9-162baf00eb76",
+            "event_time_ns": 1796965368000000000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "autoshield_window_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP metadata only; aggregate scope, capped diversity, packet loss may be unknown."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "window_summary",
+            "data": {
+              "window_id": "fb378b5d-09ad-5bd6-a0e9-162baf00eb76",
+              "start_ns": 1796965367000000000,
+              "end_ns": 1796965368000000000,
+              "first_packet_ns": 1796965367023564900,
+              "last_packet_ns": 1796965367573294000,
+              "event_time_ns": 1796965368000000000,
+              "span_ns": 1000000000,
+              "lateness_ns": 2000000000,
+              "diversity_cap": 128,
+              "max_open_windows": 8,
+              "partial": false,
+              "termination": "watermark",
+              "left_censored": false,
+              "packet_count": 70,
+              "ip_bytes": 3040,
+              "tcp_packets": 70,
+              "udp_packets": 0,
+              "syn_without_ack": 10,
+              "ack_packets": 60,
+              "fin_packets": 20,
+              "rst_packets": 0,
+              "unknown_tcp_flags": 0,
+              "quality_packets": 0,
+              "distinct_sources_lower_bound": 1,
+              "distinct_destinations_lower_bound": 1,
+              "distinct_destination_ports_lower_bound": 11,
+              "diversity_overflow_observations": 0,
+              "new_flow_segments": 10,
+              "flow_evictions": 10,
+              "supporting_packet_ids": [
+                "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+                "e0797b7e-614e-5a29-b724-bb07f0bb1b51",
+                "473884bb-b93d-51f9-93d5-36dc70b32be6",
+                "a8f15353-e4d6-5293-9986-4b76702eeb9e",
+                "d6018ab5-57b8-5ad4-ab28-5ed059312e83",
+                "bc15b66c-8b84-5246-acc8-92f626b8681f",
+                "abbee6d8-0fb8-558e-8c1c-b54a1308baf7",
+                "07e4b143-d574-5633-9f87-5034c2c85e6f",
+                "a0df4543-0c9c-590b-af3d-65ae976dbc2b",
+                "bdc64641-6a9f-581f-b9f0-28f1941b63b8",
+                "42ce1377-1d7a-5123-8786-a930d97b2a44",
+                "189db5e5-57b9-5aa6-b2bf-f7a72a96ac7b",
+                "631c640e-051c-5e07-be9b-d0b1353f1d65",
+                "bfe84f30-1b5f-5b6f-aa6a-a9dffa1d97fe",
+                "3347ba01-834b-51aa-ac70-daab31dec898",
+                "d965f5ab-d864-5858-bdd2-577747219d15"
+              ],
+              "late_packets_before_export": 0,
+              "extractor": "autoshield_window_v1",
+              "feature_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+              "scope": "sensor_interface_global"
+            }
+          }
+        },
+        {
+          "id": 1991,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "fc28977e-baf8-55d6-91ab-cdfd74716577",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366029387100,
+          "received_at": "2026-12-11T05:02:48.778617+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "fc28977e-baf8-55d6-91ab-cdfd74716577",
+            "event_time_ns": 1796965366029387100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "fc28977e-baf8-55d6-91ab-cdfd74716577",
+              "time_ns": 1796965366029387100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49729,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        }
+      ],
+      "missing_retained_observation_ids": []
+    },
+    {
+      "incident": {
+        "id": "2bc778ee-c286-5b09-a450-2f369679816d",
+        "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+        "mode": "live",
+        "category": "observed_remote_ip_fanout",
+        "source": "127.0.0.1",
+        "first_ns": 1796965353887338000,
+        "last_ns": 1796965367557608200,
+        "detection_ids": [
+          "bf953d74-4318-54a5-b829-6955909737b5"
+        ],
+        "review": {}
+      },
+      "detections": [
+        {
+          "id": "bf953d74-4318-54a5-b829-6955909737b5",
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "provider": "remote_ip_fanout",
+          "source_kind": "packet_metadata",
+          "category": "observed_remote_ip_fanout",
+          "source": "127.0.0.1",
+          "first_ns": 1796965353887338000,
+          "last_ns": 1796965367557608200,
+          "evidence": {
+            "detector_id": "remote_ip_fanout",
+            "detector_version": "1",
+            "evidence_source": "packet_metadata",
+            "category": "observed_remote_ip_fanout",
+            "severity": "informational",
+            "severity_semantics": "Investigation cue, not a calibrated risk or confirmed attack",
+            "supporting_observations": [
+              "7f78047f-7473-59f0-9db5-1781cafdf6d9",
+              "33ed8e51-93fd-5d58-b9f1-e054ffc290bd",
+              "d30468e5-ccc8-5283-b0b7-220b5d2c9fd1",
+              "777f5add-b0c4-58c4-9b45-30ec0b3d25b8",
+              "7a4c8c06-e292-52e5-8c0b-d265e4048cbd",
+              "cde07a98-9951-51ab-92b2-9ce06adb0fc9",
+              "356621ef-6bdc-55ab-ac23-3ac90dcbf5f4",
+              "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+              "4fc57bf8-68d9-57bd-83fb-594368f32009",
+              "07e4b143-d574-5633-9f87-5034c2c85e6f",
+              "fc3b6fb1-a563-5c52-8459-bcc286504682",
+              "3347ba01-834b-51aa-ac70-daab31dec898",
+              "07044166-51ec-5d54-9ce9-9fa67d4afac3",
+              "4073d282-0fb3-5860-8118-3d33f85eb762",
+              "f660a809-0f30-5dcc-830b-b1009ec84327",
+              "d0d7d276-145a-53f4-8ca3-3f95ccd38e9e",
+              "d6c3c586-9ce0-5381-93a5-2fc1e9d97a07",
+              "fbc46b52-281d-539b-b48b-6e3e4a91ad6d",
+              "271e76b8-f395-5a6d-8ca7-5948a497f828",
+              "f1544118-407b-57a8-8b4c-9c86be04fe09",
+              "1dd3d330-91fd-5dee-82e9-f5fb169b4e59",
+              "0d3a09fa-02b5-567b-bd5c-6a871c5fd6b9",
+              "d024c240-0074-5e36-9df1-fa7a1a500228",
+              "427c60f5-4e09-584c-a59c-73d15029289e",
+              "cbf216a5-0599-57e1-9154-99798967120d",
+              "50207472-a5c2-5bc2-b584-df91935f7a40",
+              "9dcfa6e5-bc52-5f15-9adf-d83049f12185",
+              "f0dd7448-7611-506c-938b-6036e2de4676",
+              "f59e1fa4-0ee5-58b5-bb72-356b036ada52",
+              "5476a4cf-bbcd-5c87-8deb-0bea491bafa5",
+              "93a4290d-c5f6-5a97-a1d9-43a3ad740352",
+              "ce901192-3b73-55fd-9486-1876c3d16a3e"
+            ],
+            "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+            "timestamp_ns": 1796965367557608200,
+            "qualification": "experimental_heuristic",
+            "verification_status": "unverified",
+            "explanation": "At least 21 distinct remote IPs in retained causal observations within 60 seconds; threshold 20. Shared services and benign parallel activity can trigger this.",
+            "observed_distinct_peer_lower_bound": 21,
+            "history_sample_capped": false,
+            "ground_truth_label": null,
+            "policy_id": "autoshield_detection_policy_v1",
+            "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+            "finding_class": "informational_network_observation",
+            "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+            "first_decision_time_ns": 1796965354604437900,
+            "first_event_time_reference": "packet_capture_time",
+            "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time",
+            "repeated_supporting_events": 250
+          }
+        }
+      ],
+      "supporting_observations": [
+        {
+          "id": 146,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "07044166-51ec-5d54-9ce9-9fa67d4afac3",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965353087402600,
+          "received_at": "2026-12-11T05:02:33.587543+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.13",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "07044166-51ec-5d54-9ce9-9fa67d4afac3",
+            "event_time_ns": 1796965353087402600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "07044166-51ec-5d54-9ce9-9fa67d4afac3",
+              "time_ns": 1796965353087402600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.13",
+              "protocol": 6,
+              "source_port": 57522,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2124,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "07e4b143-d574-5633-9f87-5034c2c85e6f",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367085899200,
+          "received_at": "2026-12-11T05:02:50.048245+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "07e4b143-d574-5633-9f87-5034c2c85e6f",
+            "event_time_ns": 1796965367085899200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "07e4b143-d574-5633-9f87-5034c2c85e6f",
+              "time_ns": 1796965367085899200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49750,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2164,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "0d3a09fa-02b5-567b-bd5c-6a871c5fd6b9",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367399994000,
+          "received_at": "2026-12-11T05:02:50.324913+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "0d3a09fa-02b5-567b-bd5c-6a871c5fd6b9",
+            "event_time_ns": 1796965367399994000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "0d3a09fa-02b5-567b-bd5c-6a871c5fd6b9",
+              "time_ns": 1796965367399994000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49757,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 110,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "1dd3d330-91fd-5dee-82e9-f5fb169b4e59",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352503943600,
+          "received_at": "2026-12-11T05:02:32.836567+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.8",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "1dd3d330-91fd-5dee-82e9-f5fb169b4e59",
+            "event_time_ns": 1796965352503943600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "1dd3d330-91fd-5dee-82e9-f5fb169b4e59",
+              "time_ns": 1796965352503943600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.8",
+              "protocol": 6,
+              "source_port": 57515,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2156,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "271e76b8-f395-5a6d-8ca7-5948a497f828",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367336765200,
+          "received_at": "2026-12-11T05:02:50.238129+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "271e76b8-f395-5a6d-8ca7-5948a497f828",
+            "event_time_ns": 1796965367336765200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "271e76b8-f395-5a6d-8ca7-5948a497f828",
+              "time_ns": 1796965367336765200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49755,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2132,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "3347ba01-834b-51aa-ac70-daab31dec898",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367147468500,
+          "received_at": "2026-12-11T05:02:50.113859+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "3347ba01-834b-51aa-ac70-daab31dec898",
+            "event_time_ns": 1796965367147468500,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "3347ba01-834b-51aa-ac70-daab31dec898",
+              "time_ns": 1796965367147468500,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49752,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2092,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "33ed8e51-93fd-5d58-b9f1-e054ffc290bd",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366832644800,
+          "received_at": "2026-12-11T05:02:49.708307+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "33ed8e51-93fd-5d58-b9f1-e054ffc290bd",
+            "event_time_ns": 1796965366832644800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "33ed8e51-93fd-5d58-b9f1-e054ffc290bd",
+              "time_ns": 1796965366832644800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49745,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 167,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "356621ef-6bdc-55ab-ac23-3ac90dcbf5f4",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965353431833300,
+          "received_at": "2026-12-11T05:02:33.989178+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.16",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "356621ef-6bdc-55ab-ac23-3ac90dcbf5f4",
+            "event_time_ns": 1796965353431833300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "356621ef-6bdc-55ab-ac23-3ac90dcbf5f4",
+              "time_ns": 1796965353431833300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.16",
+              "protocol": 6,
+              "source_port": 57527,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2140,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "4073d282-0fb3-5860-8118-3d33f85eb762",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367210657300,
+          "received_at": "2026-12-11T05:02:50.155491+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "4073d282-0fb3-5860-8118-3d33f85eb762",
+            "event_time_ns": 1796965367210657300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "4073d282-0fb3-5860-8118-3d33f85eb762",
+              "time_ns": 1796965367210657300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49753,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 103,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "427c60f5-4e09-584c-a59c-73d15029289e",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352393076800,
+          "received_at": "2026-12-11T05:02:32.805967+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.7",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "427c60f5-4e09-584c-a59c-73d15029289e",
+            "event_time_ns": 1796965352393076800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "427c60f5-4e09-584c-a59c-73d15029289e",
+              "time_ns": 1796965352393076800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.7",
+              "protocol": 6,
+              "source_port": 57514,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 160,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "4fc57bf8-68d9-57bd-83fb-594368f32009",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965353307772800,
+          "received_at": "2026-12-11T05:02:33.944168+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.15",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "4fc57bf8-68d9-57bd-83fb-594368f32009",
+            "event_time_ns": 1796965353307772800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "4fc57bf8-68d9-57bd-83fb-594368f32009",
+              "time_ns": 1796965353307772800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.15",
+              "protocol": 6,
+              "source_port": 57526,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 96,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "50207472-a5c2-5bc2-b584-df91935f7a40",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352252048900,
+          "received_at": "2026-12-11T05:02:32.704466+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.6",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "50207472-a5c2-5bc2-b584-df91935f7a40",
+            "event_time_ns": 1796965352252048900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "50207472-a5c2-5bc2-b584-df91935f7a40",
+              "time_ns": 1796965352252048900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.6",
+              "protocol": 6,
+              "source_port": 57513,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 75,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "5476a4cf-bbcd-5c87-8deb-0bea491bafa5",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965351905281300,
+          "received_at": "2026-12-11T05:02:32.306054+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.3",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "5476a4cf-bbcd-5c87-8deb-0bea491bafa5",
+            "event_time_ns": 1796965351905281300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "5476a4cf-bbcd-5c87-8deb-0bea491bafa5",
+              "time_ns": 1796965351905281300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.3",
+              "protocol": 6,
+              "source_port": 57507,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2100,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "777f5add-b0c4-58c4-9b45-30ec0b3d25b8",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366895789500,
+          "received_at": "2026-12-11T05:02:49.909923+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "777f5add-b0c4-58c4-9b45-30ec0b3d25b8",
+            "event_time_ns": 1796965366895789500,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "777f5add-b0c4-58c4-9b45-30ec0b3d25b8",
+              "time_ns": 1796965366895789500,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49746,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 174,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "7a4c8c06-e292-52e5-8c0b-d265e4048cbd",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965353558123000,
+          "received_at": "2026-12-11T05:02:34.018065+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.17",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "7a4c8c06-e292-52e5-8c0b-d265e4048cbd",
+            "event_time_ns": 1796965353558123000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "7a4c8c06-e292-52e5-8c0b-d265e4048cbd",
+              "time_ns": 1796965353558123000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.17",
+              "protocol": 6,
+              "source_port": 57529,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 188,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "7f78047f-7473-59f0-9db5-1781cafdf6d9",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965353779493500,
+          "received_at": "2026-12-11T05:02:34.255940+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.19",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "7f78047f-7473-59f0-9db5-1781cafdf6d9",
+            "event_time_ns": 1796965353779493500,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "7f78047f-7473-59f0-9db5-1781cafdf6d9",
+              "time_ns": 1796965353779493500,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.19",
+              "protocol": 6,
+              "source_port": 57532,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2188,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "93a4290d-c5f6-5a97-a1d9-43a3ad740352",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367557608200,
+          "received_at": "2026-12-11T05:02:50.490591+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "93a4290d-c5f6-5a97-a1d9-43a3ad740352",
+            "event_time_ns": 1796965367557608200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "93a4290d-c5f6-5a97-a1d9-43a3ad740352",
+              "time_ns": 1796965367557608200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49760,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 89,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "9dcfa6e5-bc52-5f15-9adf-d83049f12185",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352141622300,
+          "received_at": "2026-12-11T05:02:32.657257+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.5",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "9dcfa6e5-bc52-5f15-9adf-d83049f12185",
+            "event_time_ns": 1796965352141622300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "9dcfa6e5-bc52-5f15-9adf-d83049f12185",
+              "time_ns": 1796965352141622300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.5",
+              "protocol": 6,
+              "source_port": 57509,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2116,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367023564900,
+          "received_at": "2026-12-11T05:02:50.017369+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+            "event_time_ns": 1796965367023564900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "abfbbdb5-de1f-5a62-bf8b-e0aaa6dc328c",
+              "time_ns": 1796965367023564900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49749,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2172,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "cbf216a5-0599-57e1-9154-99798967120d",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367446717800,
+          "received_at": "2026-12-11T05:02:50.378290+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "cbf216a5-0599-57e1-9154-99798967120d",
+            "event_time_ns": 1796965367446717800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "cbf216a5-0599-57e1-9154-99798967120d",
+              "time_ns": 1796965367446717800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49758,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2108,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "cde07a98-9951-51ab-92b2-9ce06adb0fc9",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965366958943300,
+          "received_at": "2026-12-11T05:02:49.979378+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "cde07a98-9951-51ab-92b2-9ce06adb0fc9",
+            "event_time_ns": 1796965366958943300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "cde07a98-9951-51ab-92b2-9ce06adb0fc9",
+              "time_ns": 1796965366958943300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49748,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 68,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "ce901192-3b73-55fd-9486-1876c3d16a3e",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965351772234700,
+          "received_at": "2026-12-11T05:02:32.200107+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.2",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "ce901192-3b73-55fd-9486-1876c3d16a3e",
+            "event_time_ns": 1796965351772234700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "ce901192-3b73-55fd-9486-1876c3d16a3e",
+              "time_ns": 1796965351772234700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.2",
+              "protocol": 6,
+              "source_port": 57505,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 203,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "d024c240-0074-5e36-9df1-fa7a1a500228",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965354011357000,
+          "received_at": "2026-12-11T05:02:34.640926+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.21",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "d024c240-0074-5e36-9df1-fa7a1a500228",
+            "event_time_ns": 1796965354011357000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "d024c240-0074-5e36-9df1-fa7a1a500228",
+              "time_ns": 1796965354011357000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.21",
+              "protocol": 6,
+              "source_port": 57535,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2148,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "d0d7d276-145a-53f4-8ca3-3f95ccd38e9e",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367277643100,
+          "received_at": "2026-12-11T05:02:50.200492+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "d0d7d276-145a-53f4-8ca3-3f95ccd38e9e",
+            "event_time_ns": 1796965367277643100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "d0d7d276-145a-53f4-8ca3-3f95ccd38e9e",
+              "time_ns": 1796965367277643100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49754,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 181,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "d30468e5-ccc8-5283-b0b7-220b5d2c9fd1",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965353667720000,
+          "received_at": "2026-12-11T05:02:34.135708+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.18",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "d30468e5-ccc8-5283-b0b7-220b5d2c9fd1",
+            "event_time_ns": 1796965353667720000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "d30468e5-ccc8-5283-b0b7-220b5d2c9fd1",
+              "time_ns": 1796965353667720000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.18",
+              "protocol": 6,
+              "source_port": 57531,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 132,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "d6c3c586-9ce0-5381-93a5-2fc1e9d97a07",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352848174900,
+          "received_at": "2026-12-11T05:02:33.489694+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "d6c3c586-9ce0-5381-93a5-2fc1e9d97a07",
+            "event_time_ns": 1796965352848174900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "d6c3c586-9ce0-5381-93a5-2fc1e9d97a07",
+              "time_ns": 1796965352848174900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.11",
+              "protocol": 6,
+              "source_port": 57520,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 2180,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "f0dd7448-7611-506c-938b-6036e2de4676",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965367510257600,
+          "received_at": "2026-12-11T05:02:50.422521+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "f0dd7448-7611-506c-938b-6036e2de4676",
+            "event_time_ns": 1796965367510257600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "f0dd7448-7611-506c-938b-6036e2de4676",
+              "time_ns": 1796965367510257600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 49759,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 117,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "f1544118-407b-57a8-8b4c-9c86be04fe09",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352615013800,
+          "received_at": "2026-12-11T05:02:33.147232+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.9",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "f1544118-407b-57a8-8b4c-9c86be04fe09",
+            "event_time_ns": 1796965352615013800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "f1544118-407b-57a8-8b4c-9c86be04fe09",
+              "time_ns": 1796965352615013800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.9",
+              "protocol": 6,
+              "source_port": 57516,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 82,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "f59e1fa4-0ee5-58b5-bb72-356b036ada52",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352031603800,
+          "received_at": "2026-12-11T05:02:32.343075+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.4",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "f59e1fa4-0ee5-58b5-bb72-356b036ada52",
+            "event_time_ns": 1796965352031603800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "f59e1fa4-0ee5-58b5-bb72-356b036ada52",
+              "time_ns": 1796965352031603800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.4",
+              "protocol": 6,
+              "source_port": 57508,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 139,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "f660a809-0f30-5dcc-830b-b1009ec84327",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352961801500,
+          "received_at": "2026-12-11T05:02:33.527317+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.12",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "f660a809-0f30-5dcc-830b-b1009ec84327",
+            "event_time_ns": 1796965352961801500,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "f660a809-0f30-5dcc-830b-b1009ec84327",
+              "time_ns": 1796965352961801500,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.12",
+              "protocol": 6,
+              "source_port": 57521,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 124,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "fbc46b52-281d-539b-b48b-6e3e4a91ad6d",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965352723567500,
+          "received_at": "2026-12-11T05:02:33.172234+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.10",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "fbc46b52-281d-539b-b48b-6e3e4a91ad6d",
+            "event_time_ns": 1796965352723567500,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "fbc46b52-281d-539b-b48b-6e3e4a91ad6d",
+              "time_ns": 1796965352723567500,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.10",
+              "protocol": 6,
+              "source_port": 57518,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 153,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "fc3b6fb1-a563-5c52-8459-bcc286504682",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965353197616300,
+          "received_at": "2026-12-11T05:02:33.612928+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.14",
+          "protocol": "TCP",
+          "destination_port": 57475,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "fc3b6fb1-a563-5c52-8459-bcc286504682",
+            "event_time_ns": 1796965353197616300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "fc3b6fb1-a563-5c52-8459-bcc286504682",
+              "time_ns": 1796965353197616300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.14",
+              "protocol": 6,
+              "source_port": 57525,
+              "destination_port": 57475,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        }
+      ],
+      "missing_retained_observation_ids": []
+    },
+    {
+      "incident": {
+        "id": "93dc16b0-a59f-5a50-bc3f-4b72791f50b5",
+        "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+        "mode": "live",
+        "category": "observed_connection_attempt_burst",
+        "source": "unknown",
+        "first_ns": 1796965356000000000,
+        "last_ns": 1796965356000000000,
+        "detection_ids": [
+          "fa15437d-89a1-5ae6-bb0e-1ded99e583d5"
+        ],
+        "review": {}
+      },
+      "detections": [
+        {
+          "id": "fa15437d-89a1-5ae6-bb0e-1ded99e583d5",
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "provider": "window_connection_attempt_burst",
+          "source_kind": "window_summary",
+          "category": "observed_connection_attempt_burst",
+          "source": "unknown",
+          "first_ns": 1796965356000000000,
+          "last_ns": 1796965356000000000,
+          "evidence": {
+            "detector_id": "window_connection_attempt_burst",
+            "detector_version": "1",
+            "evidence_source": "window_summary",
+            "category": "observed_connection_attempt_burst",
+            "severity": "informational",
+            "severity_semantics": "Unverified rate heuristic, not maliciousness or calibrated probability",
+            "supporting_observations": [
+              "44bf6bcd-4473-5b97-8ac3-b617056a65cf",
+              "f3b2396d-135b-5c9c-8fc3-bfc1fdba0a72",
+              "d925e493-3659-5298-9288-63dacd78785c",
+              "c8a30c85-d19d-5598-8f4f-0770c2d4c02f",
+              "c5acae3b-52f8-5ef9-989c-4d294f875eab",
+              "45c90464-e517-5dec-9093-6586edd116eb",
+              "b0941867-2c64-53e4-b345-bfad6b07b778",
+              "fb4825c3-f419-51c0-b20e-1b2b3469e8d6",
+              "73efe07f-66f8-5dbd-8ead-e2bff9c1fe53",
+              "4e9504f0-2926-558a-b6a2-b88604fe3112",
+              "8c25b4c7-4fbb-581b-8b44-f9c681966877",
+              "5bfaeeed-e780-57ba-9a8e-0f103336f9eb",
+              "94df5dd6-826c-5673-b09a-5687b06544ab",
+              "deb8634f-f030-59a9-9ca8-96e9eff8ec01",
+              "e912f166-4d23-5650-bbcc-7e1d70bd76d3",
+              "0482dfdb-d0b7-51ef-9aef-dd29862df26b",
+              "19c5f504-6a67-511f-bcf8-77ad114f01c5"
+            ],
+            "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+            "timestamp_ns": 1796965356000000000,
+            "qualification": "experimental_heuristic",
+            "verification_status": "unverified",
+            "scope": "sensor_interface_global",
+            "threshold_syn_without_ack_per_s": 50,
+            "observed_syn_without_ack_per_s": 67.0,
+            "explanation": "Observed 67 TCP SYN-without-ACK packets in 1s, threshold 50/s. These are attempt indicators, not unique connections. Legitimate parallel activity can trigger this.",
+            "quality_packets": 0,
+            "unknown_tcp_flags": 0,
+            "ground_truth_label": null,
+            "policy_id": "autoshield_detection_policy_v1",
+            "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+            "finding_class": "informational_network_observation",
+            "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+            "first_decision_time_ns": 1796965359706262400,
+            "first_event_time_reference": "window_end",
+            "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time"
+          }
+        }
+      ],
+      "supporting_observations": [
+        {
+          "id": 226,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "0482dfdb-d0b7-51ef-9aef-dd29862df26b",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355135955200,
+          "received_at": "2026-12-11T05:02:35.453699+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "0482dfdb-d0b7-51ef-9aef-dd29862df26b",
+            "event_time_ns": 1796965355135955200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "0482dfdb-d0b7-51ef-9aef-dd29862df26b",
+              "time_ns": 1796965355135955200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57543,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 227,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "19c5f504-6a67-511f-bcf8-77ad114f01c5",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355136179600,
+          "received_at": "2026-12-11T05:02:35.460701+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57543,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "19c5f504-6a67-511f-bcf8-77ad114f01c5",
+            "event_time_ns": 1796965355136179600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "19c5f504-6a67-511f-bcf8-77ad114f01c5",
+              "time_ns": 1796965355136179600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 57543,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 893,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "44bf6bcd-4473-5b97-8ac3-b617056a65cf",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "window_summary",
+          "event_ns": 1796965356000000000,
+          "received_at": "2026-12-11T05:02:39.705265+00:00",
+          "source": null,
+          "destination": null,
+          "protocol": null,
+          "destination_port": null,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "44bf6bcd-4473-5b97-8ac3-b617056a65cf",
+            "event_time_ns": 1796965356000000000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "autoshield_window_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP metadata only; aggregate scope, capped diversity, packet loss may be unknown."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "window_summary",
+            "data": {
+              "window_id": "44bf6bcd-4473-5b97-8ac3-b617056a65cf",
+              "start_ns": 1796965355000000000,
+              "end_ns": 1796965356000000000,
+              "first_packet_ns": 1796965355102537600,
+              "last_packet_ns": 1796965355980935400,
+              "event_time_ns": 1796965356000000000,
+              "span_ns": 1000000000,
+              "lateness_ns": 2000000000,
+              "diversity_cap": 128,
+              "max_open_windows": 8,
+              "partial": false,
+              "termination": "watermark",
+              "left_censored": false,
+              "packet_count": 467,
+              "ip_bytes": 20288,
+              "tcp_packets": 467,
+              "udp_packets": 0,
+              "syn_without_ack": 67,
+              "ack_packets": 400,
+              "fin_packets": 134,
+              "rst_packets": 0,
+              "unknown_tcp_flags": 0,
+              "quality_packets": 0,
+              "distinct_sources_lower_bound": 1,
+              "distinct_destinations_lower_bound": 1,
+              "distinct_destination_ports_lower_bound": 68,
+              "diversity_overflow_observations": 0,
+              "new_flow_segments": 67,
+              "flow_evictions": 56,
+              "supporting_packet_ids": [
+                "f3b2396d-135b-5c9c-8fc3-bfc1fdba0a72",
+                "d925e493-3659-5298-9288-63dacd78785c",
+                "c8a30c85-d19d-5598-8f4f-0770c2d4c02f",
+                "c5acae3b-52f8-5ef9-989c-4d294f875eab",
+                "45c90464-e517-5dec-9093-6586edd116eb",
+                "b0941867-2c64-53e4-b345-bfad6b07b778",
+                "fb4825c3-f419-51c0-b20e-1b2b3469e8d6",
+                "73efe07f-66f8-5dbd-8ead-e2bff9c1fe53",
+                "4e9504f0-2926-558a-b6a2-b88604fe3112",
+                "8c25b4c7-4fbb-581b-8b44-f9c681966877",
+                "5bfaeeed-e780-57ba-9a8e-0f103336f9eb",
+                "94df5dd6-826c-5673-b09a-5687b06544ab",
+                "deb8634f-f030-59a9-9ca8-96e9eff8ec01",
+                "e912f166-4d23-5650-bbcc-7e1d70bd76d3",
+                "0482dfdb-d0b7-51ef-9aef-dd29862df26b",
+                "19c5f504-6a67-511f-bcf8-77ad114f01c5"
+              ],
+              "late_packets_before_export": 0,
+              "extractor": "autoshield_window_v1",
+              "feature_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+              "scope": "sensor_interface_global"
+            }
+          }
+        },
+        {
+          "id": 216,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "45c90464-e517-5dec-9093-6586edd116eb",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355103265400,
+          "received_at": "2026-12-11T05:02:35.386230+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "45c90464-e517-5dec-9093-6586edd116eb",
+            "event_time_ns": 1796965355103265400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "45c90464-e517-5dec-9093-6586edd116eb",
+              "time_ns": 1796965355103265400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57541,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 220,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "4e9504f0-2926-558a-b6a2-b88604fe3112",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355119459000,
+          "received_at": "2026-12-11T05:02:35.428703+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57542,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "4e9504f0-2926-558a-b6a2-b88604fe3112",
+            "event_time_ns": 1796965355119459000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "4e9504f0-2926-558a-b6a2-b88604fe3112",
+              "time_ns": 1796965355119459000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 57542,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 222,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "5bfaeeed-e780-57ba-9a8e-0f103336f9eb",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355119944700,
+          "received_at": "2026-12-11T05:02:35.438700+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57542,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "5bfaeeed-e780-57ba-9a8e-0f103336f9eb",
+            "event_time_ns": 1796965355119944700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "5bfaeeed-e780-57ba-9a8e-0f103336f9eb",
+              "time_ns": 1796965355119944700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 57542,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 219,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "73efe07f-66f8-5dbd-8ead-e2bff9c1fe53",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355119201000,
+          "received_at": "2026-12-11T05:02:35.414707+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "73efe07f-66f8-5dbd-8ead-e2bff9c1fe53",
+            "event_time_ns": 1796965355119201000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "73efe07f-66f8-5dbd-8ead-e2bff9c1fe53",
+              "time_ns": 1796965355119201000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57542,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 221,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "8c25b4c7-4fbb-581b-8b44-f9c681966877",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355119526400,
+          "received_at": "2026-12-11T05:02:35.433702+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "8c25b4c7-4fbb-581b-8b44-f9c681966877",
+            "event_time_ns": 1796965355119526400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "8c25b4c7-4fbb-581b-8b44-f9c681966877",
+              "time_ns": 1796965355119526400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57542,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 223,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "94df5dd6-826c-5673-b09a-5687b06544ab",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355119981900,
+          "received_at": "2026-12-11T05:02:35.441703+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "94df5dd6-826c-5673-b09a-5687b06544ab",
+            "event_time_ns": 1796965355119981900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "94df5dd6-826c-5673-b09a-5687b06544ab",
+              "time_ns": 1796965355119981900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57542,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 217,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "b0941867-2c64-53e4-b345-bfad6b07b778",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355117890100,
+          "received_at": "2026-12-11T05:02:35.393166+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "b0941867-2c64-53e4-b345-bfad6b07b778",
+            "event_time_ns": 1796965355117890100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "b0941867-2c64-53e4-b345-bfad6b07b778",
+              "time_ns": 1796965355117890100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57541,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 215,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "c5acae3b-52f8-5ef9-989c-4d294f875eab",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355103220200,
+          "received_at": "2026-12-11T05:02:35.380153+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57541,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "c5acae3b-52f8-5ef9-989c-4d294f875eab",
+            "event_time_ns": 1796965355103220200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "c5acae3b-52f8-5ef9-989c-4d294f875eab",
+              "time_ns": 1796965355103220200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 57541,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 214,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "c8a30c85-d19d-5598-8f4f-0770c2d4c02f",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355102844700,
+          "received_at": "2026-12-11T05:02:35.375204+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "c8a30c85-d19d-5598-8f4f-0770c2d4c02f",
+            "event_time_ns": 1796965355102844700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "c8a30c85-d19d-5598-8f4f-0770c2d4c02f",
+              "time_ns": 1796965355102844700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57541,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 213,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "d925e493-3659-5298-9288-63dacd78785c",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355102781300,
+          "received_at": "2026-12-11T05:02:35.369204+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57541,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "d925e493-3659-5298-9288-63dacd78785c",
+            "event_time_ns": 1796965355102781300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "d925e493-3659-5298-9288-63dacd78785c",
+              "time_ns": 1796965355102781300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 57541,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 224,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "deb8634f-f030-59a9-9ca8-96e9eff8ec01",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355134372400,
+          "received_at": "2026-12-11T05:02:35.445712+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "deb8634f-f030-59a9-9ca8-96e9eff8ec01",
+            "event_time_ns": 1796965355134372400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "deb8634f-f030-59a9-9ca8-96e9eff8ec01",
+              "time_ns": 1796965355134372400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57542,
+              "destination_port": 57476,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 225,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "e912f166-4d23-5650-bbcc-7e1d70bd76d3",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355134519900,
+          "received_at": "2026-12-11T05:02:35.451700+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57542,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "e912f166-4d23-5650-bbcc-7e1d70bd76d3",
+            "event_time_ns": 1796965355134519900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "e912f166-4d23-5650-bbcc-7e1d70bd76d3",
+              "time_ns": 1796965355134519900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 57542,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 212,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "f3b2396d-135b-5c9c-8fc3-bfc1fdba0a72",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355102537600,
+          "received_at": "2026-12-11T05:02:35.353191+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57476,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "f3b2396d-135b-5c9c-8fc3-bfc1fdba0a72",
+            "event_time_ns": 1796965355102537600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "f3b2396d-135b-5c9c-8fc3-bfc1fdba0a72",
+              "time_ns": 1796965355102537600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57541,
+              "destination_port": 57476,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 218,
+          "sensor_id": "f6a08a43-716c-4917-b258-5c594689c7ef",
+          "observation_id": "fb4825c3-f419-51c0-b20e-1b2b3469e8d6",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1796965355118048400,
+          "received_at": "2026-12-11T05:02:35.399700+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 57541,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "fb4825c3-f419-51c0-b20e-1b2b3469e8d6",
+            "event_time_ns": 1796965355118048400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "552f20f1-3d7b-488a-8bbe-3fce1f1e92f0",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "fb4825c3-f419-51c0-b20e-1b2b3469e8d6",
+              "time_ns": 1796965355118048400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 57476,
+              "destination_port": 57541,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        }
+      ],
+      "missing_retained_observation_ids": []
+    }
+  ],
+  "label_status": "All workloads intentionally benign; no automatic packet/flow/window ML labels or attack-diversity claim",
+  "trigger_packet_to_first_decision_ms": [
+    717.0999
+  ],
+  "decision_latency_scope": "Same-host packet capture timestamp that first met the rule to server decision timestamp; excludes transaction commit, WebSocket and browser. Not time from first suspicious packet or confirmed attack."
+}

@@ -493,7 +493,7 @@ def main():
             "workload_seconds": args.workload_seconds,
             "window_attempt_threshold_per_s": 50,
             "total_queue_record_budget": 320,
-            "workload_revision": "v3_unpaced_benign_burst_adaptive_collector_and_sender",
+            "workload_revision": "v4_stage_diagnostics_immutable_metadata_same_workload",
         }
         report["packet_accounting"] = {
             "reference_packets": len(native),
