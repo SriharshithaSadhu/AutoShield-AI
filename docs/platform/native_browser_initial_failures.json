@@ -1,0 +1,19 @@
+{
+  "scope": "Functional QA under loaded development host, not model or throughput experiment",
+  "initial_test_timeout_ms": 30000,
+  "job_expect_timeout_ms": 20000,
+  "failed_checks": [
+    "MOPSO completion wait timed out; job subsequently completed",
+    "CSE replay received409 while compute lock was held",
+    "NF replay submission failed while compute lock was held",
+    "Reference job functional wait failed in the cascading run",
+    "Native profile UI did not render within the five-second default expectation"
+  ],
+  "policy": "Preserved as failures; rerun only after jobs settle, with bounded configurable QA waits. No production resource/SLA or model threshold changes.",
+  "initial_passed_checks": 1,
+  "initial_failed_checks": 5,
+  "qa_edit_failure": {
+    "second_run_invalidated": true,
+    "cause": "Windows default decoding corrupted Unicode selectors during timeout edit; editing config mid-run also caused Vite page reload. Corrected without production model or detection changes."
+  }
+}

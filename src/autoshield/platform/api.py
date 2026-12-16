@@ -36,6 +36,14 @@ from typing import Literal
 from .lifecycle import Registry, LifecycleError, Conflict
 from .evidence_sources import bundled, search_candidates
 from .evidence import PROFILES
+from autoshield.network.events import FlowData
+
+
+class NativeOfflineRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    version_id: str = Field(min_length=1, max_length=100)
+    mode: Literal["offline_pcap"] = "offline_pcap"
+    flows: list[FlowData] = Field(min_length=1, max_length=32)
 
 
 class ReplayRequest(BaseModel):
@@ -113,8 +121,14 @@ def create_app(
     registry = Registry(S, artifact_path.parent / "registry")
 
     def refresh_registry():
+        from .native_registry import native_candidates
+
         registered, errors = [], []
-        for builder in [lambda: bundled(), lambda: search_candidates(S, artifact_path)]:
+        for builder in [
+            lambda: bundled(),
+            lambda: search_candidates(S, artifact_path),
+            native_candidates,
+        ]:
             try:
                 candidates = builder()
             except (ValueError, OSError, KeyError) as exc:
@@ -253,6 +267,52 @@ def create_app(
     @app.get("/api/models", dependencies=[Depends(authorized)])
     def models():
         return catalog()
+
+    @app.post("/api/native/offline-inference", dependencies=[Depends(authorized)])
+    def native_offline(body: NativeOfflineRequest):
+        import numpy as np
+        from autoshield.network.native import transform, contract
+
+        try:
+            snapshot = registry.experimental_snapshot(body.version_id)
+            if (
+                snapshot.evidence.feature_schema.representation
+                != "autoshield_native16_v1"
+            ):
+                raise ValueError("Only registered Native16 artifacts accepted")
+            x = np.asarray(
+                [transform(f.model_dump(mode="json")) for f in body.flows],
+                dtype=np.float64,
+            )
+            scores = snapshot.estimator.predict_proba(x)[:, 1]
+            threshold = snapshot.evidence.calibration["threshold"]
+            with S.begin() as s:
+                s.add(
+                    Audit(
+                        kind="native_offline_inference",
+                        detail={
+                            "mode": "offline_pcap",
+                            "version_id": snapshot.version_id,
+                            "artifact_sha256": snapshot.artifact_sha256,
+                            "rows": len(x),
+                            "qualified_alerts": 0,
+                        },
+                    )
+                )
+            return {
+                "mode": "experimental_offline",
+                "version_id": snapshot.version_id,
+                "artifact_sha256": snapshot.artifact_sha256,
+                "feature_schema_sha256": contract()["schema_sha256"],
+                "scores": scores.tolist(),
+                "threshold": threshold,
+                "decisions": (scores > threshold).tolist(),
+                "inference_attempts": len(x),
+                "qualified_production_alerts": 0,
+                "scope": "Unqualified offline predictions only; no live deployment or attack-accuracy assertion",
+            }
+        except (ValueError, LifecycleError) as exc:
+            raise HTTPException(409, str(exc))
 
     @app.get("/api/registry", dependencies=[Depends(authorized)])
     def versions():

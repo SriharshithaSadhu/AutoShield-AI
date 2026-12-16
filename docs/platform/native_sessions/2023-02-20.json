@@ -1,0 +1,472 @@
+{
+  "clock_alignment": {
+    "first_unique_interval_matches": 5999,
+    "first_match_minus_source_start_median_ns": 0,
+    "first_match_exactly_at_source_start": 5984,
+    "timestamp_regressions": 640,
+    "clock_adjustment_applied_ns": 0,
+    "limits": "Matching is not proof of common clock correctness. No offset fitted to labels; duration tails and reused tuples stay excluded."
+  },
+  "flow_engine_counters": {
+    "packets": 340534,
+    "unsupported": 10805,
+    "late_packets": 0,
+    "out_of_order": 1004,
+    "duplicates": 0,
+    "capacity_evictions": 0,
+    "exports": 12475
+  },
+  "window_engine_counters": {
+    "input_packets": 340534,
+    "accepted_ip_packets": 329733,
+    "rejected_ip_metadata": 10801,
+    "late_packets": 0,
+    "capacity_rejected_packets": 0,
+    "capacity_partial_windows": 0,
+    "exported_windows": 15042,
+    "peak_open_windows": 3
+  },
+  "counter_unverified_connection_reasons": {
+    "missing_duration": 3165,
+    "accounting_or_first_timestamp_mismatch": 1999,
+    "source_missed_bytes": 78
+  },
+  "source_frame_repeat_audit": {
+    "counts": {
+      "source_frames": 340534,
+      "adjacent_exact_timestamp_and_captured_byte_repeats": 86577,
+      "repeat_membership_unknown": 77797,
+      "repeat_protocol_None": 3934,
+      "repeat_declared_ip_bytes": 9887894,
+      "repeat_protocol_6": 74150,
+      "repeat_membership_verified_benign": 7979,
+      "repeat_protocol_17": 5641,
+      "repeat_protocol_1": 2851,
+      "repeat_membership_verified_malicious": 801,
+      "repeat_protocol_47": 1
+    },
+    "identical_adjacent_run_multiplicities": {
+      "2": 83676,
+      "1": 169544,
+      "3": 216,
+      "8": 89,
+      "5": 125,
+      "4": 128,
+      "6": 112,
+      "7": 67
+    },
+    "scope": "Adjacent full captured-byte and timestamp equality; not retransmission identification, no deduplication or causal attribution"
+  },
+  "inspected_connection_examples": {
+    "counter_verified": [
+      {
+        "uid": "CXhYLqlZUJPmeyWG8",
+        "ts": "1676851251.022263",
+        "duration": "0.000241",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          2,
+          80,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "80",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "S"
+      },
+      {
+        "uid": "Cd1XyU7HyoDTTK0Ol",
+        "ts": "1676851318.365010",
+        "duration": "0.002286",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-DNS",
+        "observed": [
+          2,
+          140,
+          2,
+          396
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "140",
+        "resp_pkts": "2",
+        "resp_ip_bytes": "396",
+        "history": "Dd"
+      },
+      {
+        "uid": "CpUaVm4C0wPhF6uuse",
+        "ts": "1676851318.379309",
+        "duration": "0.003196",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-DNS",
+        "observed": [
+          2,
+          140,
+          2,
+          396
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "140",
+        "resp_pkts": "2",
+        "resp_ip_bytes": "396",
+        "history": "Dd"
+      }
+    ],
+    "duration_present_but_counter_not_verified": [
+      {
+        "uid": "C0fXEUTAsbVoMBeW6",
+        "ts": "1676851318.383891",
+        "duration": "0.188917",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-Amazon",
+        "observed": [
+          10,
+          866,
+          8,
+          708
+        ],
+        "orig_pkts": "10",
+        "orig_ip_bytes": "866",
+        "resp_pkts": "10",
+        "resp_ip_bytes": "812",
+        "history": "ShADTadtfF"
+      },
+      {
+        "uid": "C7f2A74gH6fk5aEERh",
+        "ts": "1676851318.386896",
+        "duration": "0.213651",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-Amazon",
+        "observed": [
+          10,
+          1050,
+          8,
+          1262
+        ],
+        "orig_pkts": "10",
+        "orig_ip_bytes": "1050",
+        "resp_pkts": "10",
+        "resp_ip_bytes": "1366",
+        "history": "ShADTadtfF"
+      },
+      {
+        "uid": "C15k5d3QkEp95DlEdk",
+        "ts": "1676851319.376801",
+        "duration": "0.481533",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-Amazon",
+        "observed": [
+          28,
+          3256,
+          24,
+          11198
+        ],
+        "orig_pkts": "28",
+        "orig_ip_bytes": "3256",
+        "resp_pkts": "26",
+        "resp_ip_bytes": "11278",
+        "history": "ShADTadtfF"
+      }
+    ],
+    "missing_duration": [
+      {
+        "uid": "C6r7TG2insgCUY4oT7",
+        "ts": "1676851247.124157",
+        "duration": "-",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "80",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "S"
+      },
+      {
+        "uid": "CbXx0P2QnRLaWEtB4j",
+        "ts": "1676851274.204604",
+        "duration": "-",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "80",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "S"
+      },
+      {
+        "uid": "CQPOJa1H7aLTZixxO9",
+        "ts": "1676851278.911024",
+        "duration": "-",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "80",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "S"
+      }
+    ]
+  },
+  "source_session": "Echo / 2023-02-20",
+  "publisher": "https://zenodo.org/records/7958259",
+  "license": "CC-BY-4.0",
+  "files": {
+    "pcap": {
+      "name": "2023-02-20-00-00-03-192.168.1.50.pcap",
+      "sha256": "6676fc609895818a8e72eaabe26f8199fbfedcfb17ccaeffa9c30ffba8c41c1a"
+    },
+    "connections": {
+      "name": "conn.log.labeled",
+      "sha256": "cc3f0c6953126184cc25861ddc859c21f5ce2b21493e31ccb782ba1d262af383"
+    },
+    "label_config": {
+      "name": "labels.config",
+      "sha256": "36cdfb5914d1cdc0abea7f4b47340ed22638bfa5781be6fd7ce3a50213d72ced"
+    }
+  },
+  "implementation_sha256": "06f364ae68141585322165d14666cc8cc9dcc9050c91ed2e3e08c8f2c618a72f",
+  "matching_rules": {
+    "bidirectional_tuple": true,
+    "interval_tolerance_ns": 1000,
+    "missing_duration": "unknown ownership until next same-tuple start; blocks confident matches",
+    "verification": "unique interval, first timestamp, exact directional packet/IP-byte totals, zero missed bytes, unique UID",
+    "retransmissions": "counted as observed; no invented deduplication",
+    "endpoint_identifiers": "membership only, never ML features"
+  },
+  "packet_mapping": {
+    "total_observations": 340534,
+    "unmatched": 27096,
+    "unique_interval": 307060,
+    "unique_missing_duration": 6090,
+    "timestamp_regressions": 640,
+    "ambiguous": 288
+  },
+  "verified_membership": {
+    "unknown": 315468,
+    "verified_benign": 20537,
+    "verified_malicious": 4529
+  },
+  "connection_rows": 9192,
+  "connection_labels": {
+    "Malicious": 4760,
+    "Benign": 4432
+  },
+  "counter_verified_connections": {
+    "Malicious": 1564,
+    "Benign": 2386
+  },
+  "reused_tuple_groups": 137,
+  "source_exclusions": {
+    "non_tcp_udp_source_connection": 928
+  },
+  "quality_observations": {
+    "non_ip": 10801,
+    "icmp_grouping_without_echo_identifier": 11620,
+    "unsupported_transport": 4
+  },
+  "manual_inspection_samples": {
+    "unmatched": [
+      {
+        "packet_id": "ba47cf65-2fd9-518f-b84a-029b661ccd4c",
+        "timestamp_ns": 1676851208333052000,
+        "source_connection_uids": [],
+        "quality": [
+          "non_ip"
+        ]
+      },
+      {
+        "packet_id": "03b2bef9-7095-5ebb-b566-6d59f0a4003c",
+        "timestamp_ns": 1676851208333052000,
+        "source_connection_uids": [],
+        "quality": [
+          "non_ip"
+        ]
+      },
+      {
+        "packet_id": "435406c8-79a5-5fe6-b067-a9e6978de656",
+        "timestamp_ns": 1676851208335435000,
+        "source_connection_uids": [],
+        "quality": [
+          "non_ip"
+        ]
+      },
+      {
+        "packet_id": "bd8216b3-9e6d-5dc6-8a04-d7de36bf9d02",
+        "timestamp_ns": 1676851208335435000,
+        "source_connection_uids": [],
+        "quality": [
+          "non_ip"
+        ]
+      }
+    ],
+    "unique_interval": [
+      {
+        "packet_id": "43103e22-63fc-5ad1-acc1-12a333f099a8",
+        "timestamp_ns": 1676851233319051000,
+        "source_connection_uids": [
+          "CJDga14wkXTsUnzSpg"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "8717fd40-c10d-55d2-8a40-5f71f4445bcc",
+        "timestamp_ns": 1676851233319051000,
+        "source_connection_uids": [
+          "CJDga14wkXTsUnzSpg"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "d7795103-9675-5e9e-952e-4e6452795859",
+        "timestamp_ns": 1676851233321199000,
+        "source_connection_uids": [
+          "CJDga14wkXTsUnzSpg"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "e23f6acb-700e-5101-b088-3eb9334df123",
+        "timestamp_ns": 1676851233321199000,
+        "source_connection_uids": [
+          "CJDga14wkXTsUnzSpg"
+        ],
+        "quality": []
+      }
+    ],
+    "unique_missing_duration": [
+      {
+        "packet_id": "3774a4b1-fadc-52ca-90d9-c521a6cdee4f",
+        "timestamp_ns": 1676851247124157000,
+        "source_connection_uids": [
+          "C6r7TG2insgCUY4oT7"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "c2a1ba9a-1b59-54ed-993b-2c0acbd717ab",
+        "timestamp_ns": 1676851247124157000,
+        "source_connection_uids": [
+          "C6r7TG2insgCUY4oT7"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "26f7c39c-83eb-5ba7-9a7d-afb4c2e8d070",
+        "timestamp_ns": 1676851274204604000,
+        "source_connection_uids": [
+          "CbXx0P2QnRLaWEtB4j"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "2cc725ca-c427-52b4-962f-bb23aaf45835",
+        "timestamp_ns": 1676851274204604000,
+        "source_connection_uids": [
+          "CbXx0P2QnRLaWEtB4j"
+        ],
+        "quality": []
+      }
+    ],
+    "ambiguous": [
+      {
+        "packet_id": "aef10b2b-cedb-548f-ac2f-d27d1b91a5c4",
+        "timestamp_ns": 1676852189432975000,
+        "source_connection_uids": [
+          "CwUIrK1DnpMbZEZCB4",
+          "CJpotK2WnKvsRIA215"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "dcbcb0f0-deaa-597d-b088-0bcdb1d34b8c",
+        "timestamp_ns": 1676852189432975000,
+        "source_connection_uids": [
+          "CwUIrK1DnpMbZEZCB4",
+          "CJpotK2WnKvsRIA215"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "9538a6d8-2c8a-55d3-a98e-cdc4f85bcf19",
+        "timestamp_ns": 1676852193603024000,
+        "source_connection_uids": [
+          "C3oWaD3fKMyz7vRXEg",
+          "Cvzmo43PN9VYgVftt4"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "02990a77-f461-54c4-90ef-a97e3811b3c6",
+        "timestamp_ns": 1676852193603024000,
+        "source_connection_uids": [
+          "C3oWaD3fKMyz7vRXEg",
+          "Cvzmo43PN9VYgVftt4"
+        ],
+        "quality": []
+      }
+    ]
+  },
+  "native16": {
+    "feature_eligible": 10545,
+    "no_unique_whole_connection_correspondence": 7033,
+    "excluded: Quality-flagged segment requires separate review": 916,
+    "excluded: Native16 v1 requires completed segments": 1014,
+    "whole_connection_Malicious": 1233,
+    "whole_connection_Benign": 2279
+  },
+  "native_exported_segments": 12475,
+  "window12": {
+    "unknown": 12505,
+    "feature_ineligible": 2,
+    "verified_benign_activity": 1188,
+    "feature_eligible_verified_benign_activity": 1188,
+    "feature_eligible_unknown": 12503,
+    "verified_malicious_activity": 1307,
+    "feature_eligible_verified_malicious_activity": 1307,
+    "mixed": 42,
+    "feature_eligible_mixed": 42
+  },
+  "window_summaries": 15042,
+  "native_schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+  "extraction_configuration": {
+    "flow_cap": 1024,
+    "idle_s": 30,
+    "active_s": 120,
+    "reorder_s": 2,
+    "fin_grace_s": 2,
+    "window_seconds": 1,
+    "window_lateness_s": 2
+  },
+  "extractor_implementation_hashes": {
+    "packets.py": "2976478ebe7eb915793364c9e75a6d1ccce43b4033c428efb82cd03636a4da2e",
+    "flows.py": "f133959f71e71c08a36de2eb98a981cfba55001426195ebdfe6bb4f3eb2182e0",
+    "native.py": "e8b6c763d74f148dfde38a8c0c4b249efa7d7c5d9095edc371bd8f56e6458bb9",
+    "windows.py": "ce7dddf45b83516f5fdd74b49281363b2e1065fd8936831edbad6630ee751c25"
+  },
+  "native_membership_rule": "Every actually aggregated packet must map to the same counter-verified source connection; exact directional counts and whole boundaries; one segment per connection. Split/merged/unknown memberships rejected.",
+  "window_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+  "training_permitted": false,
+  "partition_decision": "Mapping/extraction verification only: exactly one capture session; no independent-session fit/selection/calibration/evaluation protocol established",
+  "label_limits": "Source expert connection assertions; exact counters do not independently prove packet malicious intent. Mixed windows not silently binary; unknown/background excluded. No classifier fit or protected scoring.",
+  "wall_s": 57.88251210001181
+}

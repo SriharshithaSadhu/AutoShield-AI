@@ -1,0 +1,16 @@
+{
+  "chosen_before_model_scores": true,
+  "sessions": {
+    "fit": "2023-02-20",
+    "selection": "2023-02-21",
+    "calibration": "2023-02-22",
+    "evaluation": "2023-02-26"
+  },
+  "rationale": "Earliest three local capture days for fit/selection/calibration, latest previously mapping-audited day for never-model-scored evaluation. Same source/device, not independent network. Excludes larger intervening captures to bound cost.",
+  "mapping_contract_sha256": "439aefa341108d96609350ef8b29ffec6046640de4b35bca3508ca098fbf80a9",
+  "source_mib_limit_per_session": 180,
+  "total_wall_budget_s": 900,
+  "downloads": 0,
+  "representation_primary": "autoshield_native16_v1",
+  "window_scope": "Eligibility audit only in first model pilot"
+}

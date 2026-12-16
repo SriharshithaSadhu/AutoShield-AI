@@ -24,10 +24,13 @@ class SensorBodyLimit:
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or not (
-            scope.get("path", "").startswith("/api/sensors/")
-            and (
-                scope["path"].endswith("/telemetry")
-                or scope["path"].endswith("/network-events")
+            scope.get("path", "") == "/api/native/offline-inference"
+            or (
+                scope.get("path", "").startswith("/api/sensors/")
+                and (
+                    scope["path"].endswith("/telemetry")
+                    or scope["path"].endswith("/network-events")
+                )
             )
         ):
             return await self.app(scope, receive, send)

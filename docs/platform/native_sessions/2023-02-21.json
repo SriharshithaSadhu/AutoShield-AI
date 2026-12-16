@@ -1,0 +1,472 @@
+{
+  "clock_alignment": {
+    "first_unique_interval_matches": 6459,
+    "first_match_minus_source_start_median_ns": 0,
+    "first_match_exactly_at_source_start": 6452,
+    "timestamp_regressions": 309,
+    "clock_adjustment_applied_ns": 0,
+    "limits": "Matching is not proof of common clock correctness. No offset fitted to labels; duration tails and reused tuples stay excluded."
+  },
+  "flow_engine_counters": {
+    "packets": 243296,
+    "unsupported": 11880,
+    "late_packets": 0,
+    "out_of_order": 452,
+    "duplicates": 0,
+    "capacity_evictions": 903,
+    "exports": 13956
+  },
+  "window_engine_counters": {
+    "input_packets": 243296,
+    "accepted_ip_packets": 231420,
+    "rejected_ip_metadata": 11876,
+    "late_packets": 0,
+    "capacity_rejected_packets": 0,
+    "capacity_partial_windows": 0,
+    "exported_windows": 15883,
+    "peak_open_windows": 3
+  },
+  "counter_unverified_connection_reasons": {
+    "missing_duration": 3842,
+    "accounting_or_first_timestamp_mismatch": 2044,
+    "source_missed_bytes": 25
+  },
+  "source_frame_repeat_audit": {
+    "counts": {
+      "source_frames": 243296,
+      "adjacent_exact_timestamp_and_captured_byte_repeats": 77365,
+      "repeat_membership_unknown": 68316,
+      "repeat_protocol_6": 63900,
+      "repeat_declared_ip_bytes": 8915257,
+      "repeat_protocol_17": 5414,
+      "repeat_protocol_None": 5211,
+      "repeat_membership_verified_benign": 8147,
+      "repeat_protocol_1": 2839,
+      "repeat_membership_verified_malicious": 902,
+      "repeat_protocol_47": 1
+    },
+    "identical_adjacent_run_multiplicities": {
+      "2": 73061,
+      "1": 91752,
+      "4": 241,
+      "3": 315,
+      "5": 204,
+      "8": 118,
+      "7": 109,
+      "6": 131
+    },
+    "scope": "Adjacent full captured-byte and timestamp equality; not retransmission identification, no deduplication or causal attribution"
+  },
+  "inspected_connection_examples": {
+    "counter_verified": [
+      {
+        "uid": "CNnTdt3pX2EI4HYRRl",
+        "ts": "1676937728.660695",
+        "duration": "0.000001",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          2,
+          80,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "80",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "S"
+      },
+      {
+        "uid": "CJ5Dq3g7ggjDqgTVl",
+        "ts": "1676937775.526789",
+        "duration": "0.000253",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-DNS",
+        "observed": [
+          2,
+          118,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "118",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "D"
+      },
+      {
+        "uid": "CbePm93NPn2v3f7phh",
+        "ts": "1676937793.525644",
+        "duration": "0.000001",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          2,
+          88,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "88",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "S"
+      }
+    ],
+    "duration_present_but_counter_not_verified": [
+      {
+        "uid": "C2O2MijimVWzILTY",
+        "ts": "1676937840.080999",
+        "duration": "0.193049",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-Amazon",
+        "observed": [
+          10,
+          866,
+          8,
+          708
+        ],
+        "orig_pkts": "10",
+        "orig_ip_bytes": "866",
+        "resp_pkts": "10",
+        "resp_ip_bytes": "812",
+        "history": "ShADTadtfF"
+      },
+      {
+        "uid": "CDlqmv4Nn75YVoid73",
+        "ts": "1676937841.076716",
+        "duration": "0.470497",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-Amazon",
+        "observed": [
+          26,
+          3152,
+          26,
+          11280
+        ],
+        "orig_pkts": "26",
+        "orig_ip_bytes": "3152",
+        "resp_pkts": "28",
+        "resp_ip_bytes": "11360",
+        "history": "ShADTadtfF"
+      },
+      {
+        "uid": "Co4mAF1qm2LOZIpuY9",
+        "ts": "1676937850.314362",
+        "duration": "0.018818",
+        "label": "Benign",
+        "detailedlabel": "From_benign-To_benign-Cloudfront",
+        "observed": [
+          10,
+          894,
+          8,
+          1418
+        ],
+        "orig_pkts": "10",
+        "orig_ip_bytes": "894",
+        "resp_pkts": "10",
+        "resp_ip_bytes": "1522",
+        "history": "ShADTadtfF"
+      }
+    ],
+    "missing_duration": [
+      {
+        "uid": "CM65Hw3mcXOu8zqEnh",
+        "ts": "1676937636.236446",
+        "duration": "-",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "120",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "S"
+      },
+      {
+        "uid": "CmtdPILmMqWl4XP3e",
+        "ts": "1676937624.575211",
+        "duration": "-",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "80",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "D"
+      },
+      {
+        "uid": "Clpil33p3abBJ6j9ed",
+        "ts": "1676937711.743101",
+        "duration": "-",
+        "label": "Malicious",
+        "detailedlabel": "From_malicious-To_benign-Discovery",
+        "observed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "orig_pkts": "2",
+        "orig_ip_bytes": "80",
+        "resp_pkts": "0",
+        "resp_ip_bytes": "0",
+        "history": "S"
+      }
+    ]
+  },
+  "source_session": "Echo / 2023-02-21",
+  "publisher": "https://zenodo.org/records/7958259",
+  "license": "CC-BY-4.0",
+  "files": {
+    "pcap": {
+      "name": "2023-02-21-00-00-10-192.168.1.50.pcap",
+      "sha256": "862cb917497811c161e9821cd2df3b31b6dd3d059cf880901b0419c796d11ca6"
+    },
+    "connections": {
+      "name": "conn.log.labeled",
+      "sha256": "27587d1874b3be54ca0c76d0f5d7945cc7855bc349d93a6a40ea8792446549e6"
+    },
+    "label_config": {
+      "name": "labels.config",
+      "sha256": "c8d31efbff633348dddba68f4935026af77bd77a13c0f2f07715a414e6b9a811"
+    }
+  },
+  "implementation_sha256": "06f364ae68141585322165d14666cc8cc9dcc9050c91ed2e3e08c8f2c618a72f",
+  "matching_rules": {
+    "bidirectional_tuple": true,
+    "interval_tolerance_ns": 1000,
+    "missing_duration": "unknown ownership until next same-tuple start; blocks confident matches",
+    "verification": "unique interval, first timestamp, exact directional packet/IP-byte totals, zero missed bytes, unique UID",
+    "retransmissions": "counted as observed; no invented deduplication",
+    "endpoint_identifiers": "membership only, never ML features"
+  },
+  "packet_mapping": {
+    "total_observations": 243296,
+    "unique_interval": 207438,
+    "unique_missing_duration": 7551,
+    "unmatched": 28152,
+    "ambiguous": 155,
+    "timestamp_regressions": 309
+  },
+  "verified_membership": {
+    "unknown": 215602,
+    "verified_benign": 22004,
+    "verified_malicious": 5690
+  },
+  "connection_rows": 10316,
+  "connection_labels": {
+    "Malicious": 5932,
+    "Benign": 4384
+  },
+  "counter_verified_connections": {
+    "Malicious": 2071,
+    "Benign": 2334
+  },
+  "reused_tuple_groups": 99,
+  "source_exclusions": {
+    "non_tcp_udp_source_connection": 917
+  },
+  "quality_observations": {
+    "non_ip": 11876,
+    "icmp_grouping_without_echo_identifier": 11574,
+    "unsupported_transport": 4
+  },
+  "manual_inspection_samples": {
+    "unique_interval": [
+      {
+        "packet_id": "ba47cf65-2fd9-518f-b84a-029b661ccd4c",
+        "timestamp_ns": 1676937610529595000,
+        "source_connection_uids": [
+          "CNxsfz48wjf2MpYXl2"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "03b2bef9-7095-5ebb-b566-6d59f0a4003c",
+        "timestamp_ns": 1676937610529595000,
+        "source_connection_uids": [
+          "CNxsfz48wjf2MpYXl2"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "435406c8-79a5-5fe6-b067-a9e6978de656",
+        "timestamp_ns": 1676937610547004000,
+        "source_connection_uids": [
+          "CNxsfz48wjf2MpYXl2"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "bd8216b3-9e6d-5dc6-8a04-d7de36bf9d02",
+        "timestamp_ns": 1676937610547004000,
+        "source_connection_uids": [
+          "CNxsfz48wjf2MpYXl2"
+        ],
+        "quality": []
+      }
+    ],
+    "unique_missing_duration": [
+      {
+        "packet_id": "1b66ad2b-4e04-5fac-be35-518b752fe37a",
+        "timestamp_ns": 1676937624575211000,
+        "source_connection_uids": [
+          "CmtdPILmMqWl4XP3e"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "96e770e7-60ee-59e0-bbc7-cc0dad24dcae",
+        "timestamp_ns": 1676937624575211000,
+        "source_connection_uids": [
+          "CmtdPILmMqWl4XP3e"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "3774a4b1-fadc-52ca-90d9-c521a6cdee4f",
+        "timestamp_ns": 1676937636236446000,
+        "source_connection_uids": [
+          "CM65Hw3mcXOu8zqEnh"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "c2a1ba9a-1b59-54ed-993b-2c0acbd717ab",
+        "timestamp_ns": 1676937636236446000,
+        "source_connection_uids": [
+          "CM65Hw3mcXOu8zqEnh"
+        ],
+        "quality": []
+      }
+    ],
+    "unmatched": [
+      {
+        "packet_id": "52b9ba42-aa34-5038-8c35-057d5c973437",
+        "timestamp_ns": 1676937641297620000,
+        "source_connection_uids": [],
+        "quality": [
+          "non_ip"
+        ]
+      },
+      {
+        "packet_id": "1f7a132a-1b75-5b6e-b984-8c34a922586e",
+        "timestamp_ns": 1676937641297620000,
+        "source_connection_uids": [],
+        "quality": [
+          "non_ip"
+        ]
+      },
+      {
+        "packet_id": "dd5d198b-4109-559a-9b49-66ced72714a0",
+        "timestamp_ns": 1676937641349387000,
+        "source_connection_uids": [],
+        "quality": [
+          "non_ip"
+        ]
+      },
+      {
+        "packet_id": "1b3cfd9b-4c3a-5096-b615-e53f77c97334",
+        "timestamp_ns": 1676937641349387000,
+        "source_connection_uids": [],
+        "quality": [
+          "non_ip"
+        ]
+      }
+    ],
+    "ambiguous": [
+      {
+        "packet_id": "a9428e06-707f-5447-822c-7c2e450526d1",
+        "timestamp_ns": 1676940432778254000,
+        "source_connection_uids": [
+          "CUFnXO2JQuz31cfZJ1",
+          "CPuGyO1g9pFHldaFAd"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "4a314bdf-c312-5348-a03d-4054020027e0",
+        "timestamp_ns": 1676940432778254000,
+        "source_connection_uids": [
+          "CUFnXO2JQuz31cfZJ1",
+          "CPuGyO1g9pFHldaFAd"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "da13dbfd-e21a-50cc-bc29-18f638206249",
+        "timestamp_ns": 1676940448818355000,
+        "source_connection_uids": [
+          "CPuGyO1g9pFHldaFAd",
+          "CLZVlyQLNTikdgkI1"
+        ],
+        "quality": []
+      },
+      {
+        "packet_id": "3188884e-0db2-55b1-af69-85ab31eda6d2",
+        "timestamp_ns": 1676940448818355000,
+        "source_connection_uids": [
+          "CPuGyO1g9pFHldaFAd",
+          "CLZVlyQLNTikdgkI1"
+        ],
+        "quality": []
+      }
+    ]
+  },
+  "native16": {
+    "feature_eligible": 10886,
+    "no_unique_whole_connection_correspondence": 7284,
+    "excluded: Native16 v1 requires completed segments": 2164,
+    "excluded: Quality-flagged segment requires separate review": 906,
+    "whole_connection_Malicious": 1375,
+    "whole_connection_Benign": 2227
+  },
+  "native_exported_segments": 13956,
+  "window12": {
+    "unknown": 13435,
+    "feature_ineligible": 2,
+    "feature_eligible_unknown": 13433,
+    "verified_benign_activity": 1251,
+    "feature_eligible_verified_benign_activity": 1251,
+    "verified_malicious_activity": 1165,
+    "feature_eligible_verified_malicious_activity": 1165,
+    "mixed": 32,
+    "feature_eligible_mixed": 32
+  },
+  "window_summaries": 15883,
+  "native_schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+  "extraction_configuration": {
+    "flow_cap": 1024,
+    "idle_s": 30,
+    "active_s": 120,
+    "reorder_s": 2,
+    "fin_grace_s": 2,
+    "window_seconds": 1,
+    "window_lateness_s": 2
+  },
+  "extractor_implementation_hashes": {
+    "packets.py": "2976478ebe7eb915793364c9e75a6d1ccce43b4033c428efb82cd03636a4da2e",
+    "flows.py": "f133959f71e71c08a36de2eb98a981cfba55001426195ebdfe6bb4f3eb2182e0",
+    "native.py": "e8b6c763d74f148dfde38a8c0c4b249efa7d7c5d9095edc371bd8f56e6458bb9",
+    "windows.py": "ce7dddf45b83516f5fdd74b49281363b2e1065fd8936831edbad6630ee751c25"
+  },
+  "native_membership_rule": "Every actually aggregated packet must map to the same counter-verified source connection; exact directional counts and whole boundaries; one segment per connection. Split/merged/unknown memberships rejected.",
+  "window_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+  "training_permitted": false,
+  "partition_decision": "Mapping/extraction verification only: exactly one capture session; no independent-session fit/selection/calibration/evaluation protocol established",
+  "label_limits": "Source expert connection assertions; exact counters do not independently prove packet malicious intent. Mixed windows not silently binary; unknown/background excluded. No classifier fit or protected scoring.",
+  "wall_s": 40.986802900006296
+}

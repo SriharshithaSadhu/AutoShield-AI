@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "pytest_full_passed": 89,
+  "pytest_full_seconds": 187.86,
+  "affected_scope_passed": 11,
+  "playwright_passed": 6,
+  "playwright_displayed_duration": "1.5m",
+  "functional_wait_limits_ms": {
+    "test": 180000,
+    "job": 120000,
+    "ui": 15000
+  },
+  "failed_qa_runs_preserved": true,
+  "frontend_build": "passed, existing large chunk warning",
+  "native_fits": 34,
+  "packaged_native_models": 6,
+  "qualified_native_models": 0,
+  "raw_flow_offline_api_predictions_checked": 192,
+  "protected_observations_scored": 0,
+  "historical_ledger_entries_unchanged": 601,
+  "real_suricata_execution": false,
+  "physical_pi_tested": false
+}

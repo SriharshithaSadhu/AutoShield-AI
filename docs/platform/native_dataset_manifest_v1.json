@@ -1,0 +1,36 @@
+{
+  "profile": "autoshield_native16_v1",
+  "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+  "protocol_sha256": "c5b7332f3bf6b53e14355d115a649e3e65285afd9f2057468f18a045bc8d087a",
+  "admitted_for_experimental_training": true,
+  "partitions": {
+    "fit": {
+      "file": "fit.jsonl",
+      "sha256": "4e9bc31375dd657c7b24c8813f5b186fa15ade9cc0575131168543bd6f39a781",
+      "source_sha256": "6676fc609895818a8e72eaabe26f8199fbfedcfb17ccaeffa9c30ffba8c41c1a",
+      "mapping_audit_sha256": "6da57a7858f4ca442d397f234a8efd8a8feb14bd1a5389fec6090bad0eff2cef",
+      "day": "2023-02-20"
+    },
+    "selection": {
+      "file": "selection.jsonl",
+      "sha256": "f09d6d0e5bf14323224d064e45cd4bab1f4728d0f86814005682c4fd5c9b0fd8",
+      "source_sha256": "862cb917497811c161e9821cd2df3b31b6dd3d059cf880901b0419c796d11ca6",
+      "mapping_audit_sha256": "ed5892b79729934ebf657a36d46e54441defa7e610c49e6975cc09a3ed9a79bc",
+      "day": "2023-02-21"
+    },
+    "calibration": {
+      "file": "calibration.jsonl",
+      "sha256": "1949a40ee8e77fd3005d3b82f8ae9dea5942e992a15e1e04f9a6c468dfeb45b6",
+      "source_sha256": "bddf65de2a349d05717cda50e10865fa172edd8fa225c2febe0c9631407f8bae",
+      "mapping_audit_sha256": "e7915311321ec2b24e6f9e005a9df1f1e43c581ea710863931a22846f6f8125c",
+      "day": "2023-02-22"
+    },
+    "evaluation": {
+      "file": "evaluation.jsonl",
+      "sha256": "f1a78793cd1ece3fd14c1a2a45aa0190cff1aa167c74196069dff49fc6c713e5",
+      "source_sha256": "554d4323c8380b4487068ade64f388cbd9e8312e8293b8d62dde21fac7ca073f",
+      "mapping_audit_sha256": "bdc71ba38db5a659bf230b7dbe43d6931374e1f2ad9ff7a3f10a375ddc3b7bc1",
+      "day": "2023-02-26"
+    }
+  }
+}

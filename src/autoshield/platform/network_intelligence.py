@@ -243,11 +243,19 @@ def provider_status():
 
 
 def enrich(s, event):
+    # SQLAlchemy's identity map uses weak references. Keep a bounded set of
+    # enriched entities alive within this transaction to avoid re-querying the
+    # same endpoint/relation for every packet. No cross-request cache.
+    entities = (
+        s.info.setdefault("enrichment_entities", {})
+        if os.getenv("AUTOSHIELD_BATCH_ENTITY_CACHE", "1") != "0"
+        else {}
+    )
     for address in {event.source, event.destination} - {None}:
         key = identity(
             f"asset:{event.sensor_id}:{event.interface}:{event.mode}:{address}"
         )
-        asset = s.get(ObservedAsset, key)
+        asset = entities.get((ObservedAsset, key)) or s.get(ObservedAsset, key)
         if asset is None:
             asset = ObservedAsset(
                 id=key,
@@ -261,6 +269,8 @@ def enrich(s, event):
                 evidence={},
             )
             s.add(asset)
+        if len(entities) < 192:
+            entities[(ObservedAsset, key)] = asset
         asset.first_ns = min(asset.first_ns, event.event_ns)
         asset.last_ns = max(asset.last_ns, event.event_ns)
         asset.count += 1
@@ -286,7 +296,7 @@ def enrich(s, event):
         key = identity(
             f"relation:{event.sensor_id}:{event.interface}:{event.mode}:{event.source}:{event.destination}:{event.protocol}:{event.destination_port}"
         )
-        relation = s.get(Relationship, key)
+        relation = entities.get((Relationship, key)) or s.get(Relationship, key)
         if relation is None:
             relation = Relationship(
                 id=key,
@@ -299,6 +309,8 @@ def enrich(s, event):
                 evidence={},
             )
             s.add(relation)
+        if len(entities) < 192:
+            entities[(Relationship, key)] = relation
         relation.last_ns = max(relation.last_ns, event.event_ns)
         relation.count += 1
         relation.evidence = {

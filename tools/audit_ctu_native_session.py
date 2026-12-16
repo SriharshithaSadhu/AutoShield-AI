@@ -35,6 +35,8 @@ def digest(path):
 def adjacent_frame_repeats(pcap, membership_path):
     """Exact adjacent captured-byte repeats, not inferred retransmissions."""
     counts = Counter()
+    multiplicities = Counter()
+    run_length = 0
     previous = None
     with (
         Path(pcap).open("rb") as raw,
@@ -55,11 +57,21 @@ def adjacent_frame_repeats(pcap, membership_path):
             member = json.loads(next(labels))
             counts["source_frames"] += 1
             if current == previous:
+                run_length += 1
                 counts["adjacent_exact_timestamp_and_captured_byte_repeats"] += 1
                 counts["repeat_membership_" + member["membership"]] += 1
+                counts["repeat_protocol_" + str(member.get("protocol"))] += 1
+                counts["repeat_declared_ip_bytes"] += member.get("ip_bytes") or 0
+            else:
+                if run_length:
+                    multiplicities[run_length] += 1
+                run_length = 1
             previous = current
+    if run_length:
+        multiplicities[run_length] += 1
     return {
         "counts": dict(counts),
+        "identical_adjacent_run_multiplicities": dict(multiplicities),
         "scope": "Adjacent full captured-byte and timestamp equality; not retransmission identification, no deduplication or causal attribution",
     }
 
@@ -136,9 +148,11 @@ def verified(d):
     )
 
 
-def run(pcap, conn, labels, private):
-    if pcap.stat().st_size > 100 * 1024**2:
-        raise ValueError("Bounded audit requires <=100 MiB source")
+def run(pcap, conn, labels, private, source_session=None, max_source_mib=100):
+    if not 1 <= max_source_mib <= 180 or pcap.stat().st_size > max_source_mib * 1024**2:
+        raise ValueError(
+            "Source exceeds declared bounded audit limit (maximum 180 MiB)"
+        )
     started = time.perf_counter()
     rows, index, excluded = load_connections(conn)
     private.mkdir(parents=True, exist_ok=False)
@@ -219,6 +233,8 @@ def run(pcap, conn, labels, private):
                         "time_ns": p.time_ns,
                         "connection_uids": [d["uid"] for d in matches],
                         "membership": label,
+                        "protocol": p.protocol,
+                        "ip_bytes": p.l3_bytes,
                     }
                 )
                 + "\n"
@@ -305,11 +321,27 @@ def run(pcap, conn, labels, private):
         else:
             native["no_unique_whole_connection_correspondence"] += 1
     use_counts = Counter(d["i"] for f, d in native_candidates)
+    labeled_native = []
     for f, d in native_candidates:
         if use_counts[d["i"]] != 1:
             native["reused_connection_mapping_excluded"] += 1
         else:
             native["whole_connection_" + d["label"]] += 1
+            if d["label"] in ("Benign", "Malicious"):
+                labeled_native.append(
+                    dict(
+                        id=f["flow_id"],
+                        connection_uid=d["uid"],
+                        first_ns=f["first_ns"],
+                        last_ns=f["last_ns"],
+                        family=d["detailedlabel"],
+                        y=int(d["label"] == "Malicious"),
+                        x=native_transform(f),
+                    )
+                )
+    with (private / "native16_labeled.jsonl").open("w", encoding="utf-8") as out:
+        for row in sorted(labeled_native, key=lambda r: (r["last_ns"], r["id"])):
+            out.write(json.dumps(row) + "\n")
     wc = Counter()
     with (private / "window_membership.jsonl").open("w", encoding="utf-8") as out:
         for w in summaries:
@@ -419,7 +451,8 @@ def run(pcap, conn, labels, private):
                 "missing_duration": lambda d: d["end"] is None,
             }.items()
         },
-        "source_session": "Echo / 2023-02-26; smallest local daily PCAP chosen by bytes before label inspection",
+        "source_session": source_session
+        or "Echo / 2023-02-26; smallest local daily PCAP chosen by bytes before label inspection",
         "publisher": "https://zenodo.org/records/7958259",
         "license": "CC-BY-4.0",
         "files": {
@@ -484,7 +517,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("pcap", "conn", "labels", "private", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--session")
+    p.add_argument("--max-source-mib", type=int, default=100)
     a = p.parse_args()
-    result = run(a.pcap, a.conn, a.labels, a.private)
+    result = run(a.pcap, a.conn, a.labels, a.private, a.session, a.max_source_mib)
     a.output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))

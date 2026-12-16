@@ -1,8 +1,10 @@
 # Unified research and product roadmap
 
+Current: [December 13 first native models and ingestion results](FIRST_NATIVE_2026-12-13.md). Four CTU sessions, 34 actual fits, six packaged unqualified models and versioned offline inference are tested. SQL replay costs improved; live load comparisons remain inconclusive. Browser training stays NF-only; native experiments use the frozen CLI adapter.
+
 December 11: [Native qualification and reliability evidence](NATIVE_RELIABILITY_2026-12-11.md). One CTU-SME-11 session has conservative packet/whole-connection/window membership audits; it is not an admitted training dataset. The shutdown tail is repaired and guarded by a regression test. Timing gaps, raw-detail losses and unavailable physical/signature-engine validation remain explicit.
 
-Latest: [December 10 multi-resolution checkpoint](MULTIRESOLUTION_2026-12-10.md). Window intelligence, separate eligibility/loss accounting and pressure findings are integrated and locally tested. Native ML qualification, genuine signature-engine execution and physical Pi measurements remain blocked.
+Earlier: [December 10 multi-resolution checkpoint](MULTIRESOLUTION_2026-12-10.md). Window intelligence, separate eligibility/loss accounting and pressure findings are integrated and locally tested. Native ML qualification, genuine signature-engine execution and physical Pi measurements remain blocked.
 
 Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> Tested -> Experimentally validated**. A passing software test does not promote a detector to experimental validation. Status is per capability, not a blanket label for the whole system.
 
@@ -26,7 +28,7 @@ Status vocabulary: **Not started -> In progress -> Implemented -> Integrated -> 
 | Sensor/model compatibility | Tested | Actual model schema checked against available fields and observation semantics; all current live combinations rejected; structural match never implies verification |
 | Packet metadata / bounded flow aggregation | Actual loopback TCP/UDP tested | 207 live packets, zero native/TShark reference mismatches, 21 completed and one partial segment; IPv6 remains reference tested. Historical exporter equivalence unverified |
 | Behavioral and signature providers | Actual local fanout control tested; signatures fixture tested | One finding/incident for intentional benign fanout, none in observed ordinary-control prefix; Suricata execution still unavailable, no attack-accuracy claim |
-| Native16 flow profile / preparation | Implemented, API and real-source extraction tested | Shared deterministic 16-feature transform; 21 eligible actual live segments; real-source pilot yielded zero admitted rows, labels unresolved; no native model trained |
+| Native16 flow profile / preparation | Implemented, API and real-source extraction tested | Shared deterministic 16-feature transform; 21 eligible actual live segments; real-source pilot yielded zero admitted rows, labels unresolved; first four-session native pilot now produces six actual models, all fail FPR; 192 offline API predictions match direct scores |
 | Complete benchmark event accounting | Tested beyond dashboard limits | 601-row regression test, all 235 baseline/372 concurrent observations counted; retention gaps invalidate completeness |
 | Passive assets / incident evidence | Tested | Scoped endpoints/relationships, deduplication and supporting evidence API; no inferred OS/ownership or calibrated risk |
 | Network intelligence console | Browser tested | Source-mode separation, feature compatibility and unavailable detectors visible; no live ML qualification |

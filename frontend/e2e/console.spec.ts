@@ -22,7 +22,9 @@ test("real MOPSO job exposes bounded candidates and Pareto projection", async ({
       name: "Candidate evidence · completed",
       exact: true,
     }),
-  ).toBeVisible({ timeout: 20000 });
+  ).toBeVisible({
+    timeout: Number(process.env.AUTOSHIELD_E2E_JOB_TIMEOUT_MS ?? "20000"),
+  });
   await expect(
     page.getByRole("img", {
       name: "Candidate quality and model size projection",
@@ -95,7 +97,9 @@ test("CSE historical profile replays without labels and shows scoped qualificati
   const run = await response.json();
   await expect(
     page.getByRole("row").filter({ hasText: run.id.slice(0, 8) }),
-  ).toContainText("completed", { timeout: 20000 });
+  ).toContainText("completed", {
+    timeout: Number(process.env.AUTOSHIELD_E2E_JOB_TIMEOUT_MS ?? "20000"),
+  });
   await page
     .getByRole("button", { name: "Model registry", exact: true })
     .click();
@@ -156,7 +160,9 @@ test("authenticated console shows evidence, executes real replay and records rej
   ).toBeVisible();
   await expect(
     page.getByRole("row").filter({ hasText: run.id.slice(0, 8) }),
-  ).toContainText("completed", { timeout: 20000 });
+  ).toContainText("completed", {
+    timeout: Number(process.env.AUTOSHIELD_E2E_JOB_TIMEOUT_MS ?? "20000"),
+  });
   await page
     .getByRole("button", { name: "Network replay", exact: true })
     .click();
@@ -240,7 +246,9 @@ test("bounded reference search exposes results without deployment approval", asy
       name: "Candidate evidence · completed",
       exact: true,
     }),
-  ).toBeVisible({ timeout: 20000 });
+  ).toBeVisible({
+    timeout: Number(process.env.AUTOSHIELD_E2E_JOB_TIMEOUT_MS ?? "20000"),
+  });
   await expect(
     page.getByRole("heading", {
       name: "Later development diagnostic",

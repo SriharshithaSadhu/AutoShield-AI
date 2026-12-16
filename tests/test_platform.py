@@ -182,7 +182,9 @@ def test_registry_contract_approval_and_profile_rejection(app):
     with TestClient(app) as c:
         assert c.get("/api/registry").status_code == 401
         data = c.get("/api/registry", headers=HEADERS).json()
-        assert len(data["versions"]) == 3 and not data["active"]
+        assert {"flow", "hybrid", "cse_march1"}.issubset(
+            {v["model_id"] for v in data["versions"]}
+        ) and not data["active"]
         cse = next(v for v in data["versions"] if v["model_id"] == "cse_march1")
         assert cse["assessments"]["desktop_live"]["eligible"] is False
         body = {

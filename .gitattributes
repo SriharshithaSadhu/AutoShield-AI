@@ -2,3 +2,7 @@
 *.joblib -text
 *.png -text
 tools/checkpoints/*.txt -text
+docs/platform/native_protocol_v1.json -text
+docs/platform/native_dataset_manifest_v1.json -text
+docs/platform/native_sessions/*.json -text
+models/native/*.json -text

@@ -1,0 +1,59 @@
+{
+  "constraints": {
+    "max_batch_p95_ms_per_row": 5,
+    "max_fpr": 0.001,
+    "max_model_mib": 1.5,
+    "min_recall": 0.5
+  },
+  "evaluation_history": "Day26 labels/membership audited before protocol; no model scores inspected. Not blind independent network validation.",
+  "exclusions": "Unknown/background, ambiguous/split/merged/partial/quality-ineligible segments excluded; subset metrics not whole-source attack recall",
+  "final_calibration": "Locked models only, maximum benign score of separate Feb22 session, strict >",
+  "final_evaluation": "Once all choices locked, score Feb26 labeled admitted subset; no threshold tuning",
+  "final_evaluation_independent_network": false,
+  "fit_policy": "First chronological 80% of fitting day trains estimator and MI ranking; last20% only benign scores set internal selection operating threshold",
+  "id": "native16_ctu_disjoint_days_v1",
+  "mapping_contract_sha256": "439aefa341108d96609350ef8b29ffec6046640de4b35bca3508ca098fbf80a9",
+  "models": [
+    "standardized_logistic_baseline",
+    "fixed_extra_trees",
+    "matched_random",
+    "existing_mopso"
+  ],
+  "promotion": "Never automatically qualify/promote; independent network/live arrival/resource qualification unavailable",
+  "repeats": "Original observations retained; no deduplication or sensitivity policy selected using final scores",
+  "representation": "autoshield_native16_v1",
+  "row_identity": "SHA256(source PCAP SHA256 + local segment ID); original local segment ID retained separately. Resolves cross-capture audit namespace collisions without changing labels/features.",
+  "runtime_limit_s": 300,
+  "search_space": {
+    "balanced": [
+      0,
+      1
+    ],
+    "depth": [
+      3,
+      8
+    ],
+    "features": [
+      8,
+      16
+    ],
+    "trees": [
+      16,
+      64
+    ]
+  },
+  "seeds": [
+    43,
+    44
+  ],
+  "selection_policy": "Feasibility at train-tail-calibrated threshold, then normalized violation sum, partial AUC, model size, ordinal",
+  "sessions": {
+    "calibration": "2023-02-22",
+    "evaluation": "2023-02-26",
+    "fit": "2023-02-20",
+    "selection": "2023-02-21"
+  },
+  "statistical_reporting": "Confusion counts, family and ten supported chronological blocks; IID illustrations conditional only, no population assurance",
+  "target": "Publisher malicious vs benign connection label, whole-connection admitted Native16 segments only",
+  "unique_budget": 8
+}

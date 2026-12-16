@@ -1,0 +1,93 @@
+{
+  "analysis_id": "adjacent_repeat_observation_analysis_v1",
+  "sessions": [
+    {
+      "session": "2023-02-20",
+      "source_frames": 340534,
+      "adjacent_repeat_records": 86577,
+      "repeat_share": 0.254238930620731,
+      "max_adjacent_multiplicity": 8,
+      "counts_by_verified_membership_and_protocol": {
+        "source_frames": 340534,
+        "adjacent_exact_timestamp_and_captured_byte_repeats": 86577,
+        "repeat_membership_unknown": 77797,
+        "repeat_protocol_None": 3934,
+        "repeat_declared_ip_bytes": 9887894,
+        "repeat_protocol_6": 74150,
+        "repeat_membership_verified_benign": 7979,
+        "repeat_protocol_17": 5641,
+        "repeat_protocol_1": 2851,
+        "repeat_membership_verified_malicious": 801,
+        "repeat_protocol_47": 1
+      },
+      "original_feature_arrays_modified": false
+    },
+    {
+      "session": "2023-02-21",
+      "source_frames": 243296,
+      "adjacent_repeat_records": 77365,
+      "repeat_share": 0.31798714323293437,
+      "max_adjacent_multiplicity": 8,
+      "counts_by_verified_membership_and_protocol": {
+        "source_frames": 243296,
+        "adjacent_exact_timestamp_and_captured_byte_repeats": 77365,
+        "repeat_membership_unknown": 68316,
+        "repeat_protocol_6": 63900,
+        "repeat_declared_ip_bytes": 8915257,
+        "repeat_protocol_17": 5414,
+        "repeat_protocol_None": 5211,
+        "repeat_membership_verified_benign": 8147,
+        "repeat_protocol_1": 2839,
+        "repeat_membership_verified_malicious": 902,
+        "repeat_protocol_47": 1
+      },
+      "original_feature_arrays_modified": false
+    },
+    {
+      "session": "2023-02-22",
+      "source_frames": 223876,
+      "adjacent_repeat_records": 71099,
+      "repeat_share": 0.31758205435151604,
+      "max_adjacent_multiplicity": 8,
+      "counts_by_verified_membership_and_protocol": {
+        "source_frames": 223876,
+        "adjacent_exact_timestamp_and_captured_byte_repeats": 71099,
+        "repeat_membership_unknown": 60555,
+        "repeat_protocol_6": 59043,
+        "repeat_declared_ip_bytes": 8814089,
+        "repeat_protocol_None": 3607,
+        "repeat_membership_verified_benign": 9796,
+        "repeat_protocol_17": 5634,
+        "repeat_protocol_1": 2815,
+        "repeat_membership_verified_malicious": 748
+      },
+      "original_feature_arrays_modified": false
+    },
+    {
+      "session": "2023-02-26",
+      "source_frames": 164311,
+      "adjacent_repeat_records": 54964,
+      "repeat_share": 0.3345119925020236,
+      "max_adjacent_multiplicity": 8,
+      "counts_by_verified_membership_and_protocol": {
+        "source_frames": 164311,
+        "adjacent_exact_timestamp_and_captured_byte_repeats": 54964,
+        "repeat_membership_unknown": 38023,
+        "repeat_protocol_6": 43316,
+        "repeat_declared_ip_bytes": 5505135,
+        "repeat_membership_verified_benign": 14550,
+        "repeat_protocol_17": 5037,
+        "repeat_protocol_None": 3876,
+        "repeat_membership_verified_malicious": 2391,
+        "repeat_protocol_1": 2729,
+        "repeat_protocol_132": 5,
+        "repeat_protocol_41": 1
+      },
+      "original_feature_arrays_modified": false
+    }
+  ],
+  "publisher": "https://zenodo.org/records/7958259",
+  "causal_origin": "Unresolved; identical bytes/time do not establish TCP retransmission or capture mechanism",
+  "feature_implications": "Native16 packet/byte logs and directional ratios, and Window12 packet/byte rates and protocol/flag fractions can depend on repeats. Exact copies do not add endpoint/port diversity. Changing repeats may also change RST segment boundaries, so a deduplicated extraction would need a distinct profile. No such extraction/model was fitted.",
+  "policy": "Original data and Native16/Window12 semantics retained; no repeat policy chosen using final scores"
+}

@@ -1,0 +1,65 @@
+{
+  "models": [
+    {
+      "model": "interpretable_43",
+      "false_positive_families": {
+        "From_benign-To_benign-NTP": 10
+      },
+      "false_negative_families": {
+        "From_malicious-To_benign-Discovery": 38
+      },
+      "threshold_unchanged": 0.7476148782724783
+    },
+    {
+      "model": "fixed_tree_43",
+      "false_positive_families": {
+        "From_benign-To_benign-NTP": 5
+      },
+      "false_negative_families": {
+        "From_malicious-To_benign-Discovery": 36
+      },
+      "threshold_unchanged": 0.7523384823944904
+    },
+    {
+      "model": "random_43",
+      "false_positive_families": {
+        "From_benign-To_benign-NTP": 5
+      },
+      "false_negative_families": {
+        "From_malicious-To_benign-Discovery": 29
+      },
+      "threshold_unchanged": 0.6308832182582024
+    },
+    {
+      "model": "mopso_43",
+      "false_positive_families": {
+        "From_benign-To_benign-NTP": 5
+      },
+      "false_negative_families": {
+        "From_malicious-To_benign-Discovery": 29
+      },
+      "threshold_unchanged": 0.6459328531535172
+    },
+    {
+      "model": "random_44",
+      "false_positive_families": {
+        "From_benign-To_benign-NTP": 5
+      },
+      "false_negative_families": {
+        "From_malicious-To_benign-Discovery": 35
+      },
+      "threshold_unchanged": 0.6394929155146568
+    },
+    {
+      "model": "mopso_44",
+      "false_positive_families": {
+        "From_benign-To_benign-NTP": 5
+      },
+      "false_negative_families": {
+        "From_malicious-To_benign-Discovery": 31
+      },
+      "threshold_unchanged": 0.6435052764569669
+    }
+  ],
+  "scope": "Post-evaluation descriptive diagnosis only; no retraining, feature changes or threshold selection based on final labels"
+}

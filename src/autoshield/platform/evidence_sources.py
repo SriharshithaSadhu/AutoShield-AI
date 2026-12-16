@@ -11,6 +11,18 @@ from .store import SearchCandidate, SearchJob
 
 
 def schema_for(method):
+    if method == "autoshield_native16_v1":
+        from autoshield.network.native import contract
+
+        spec = contract()
+        return Schema(
+            name=spec["profile"],
+            fields=list(spec["feature_ids"]),
+            units={"contract_sha256": spec["schema_sha256"]},
+            representation=method,
+            dimension=16,
+            availability="completed_unflagged_native_flow",
+        )
     if method == "cse_core6":
         return Schema(
             name="corrected_cse_core6_v1",

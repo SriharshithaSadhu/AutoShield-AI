@@ -1,0 +1,68 @@
+{
+  "order": "off / on / on / off",
+  "queue_and_workload": "Same resolution-priority 320+32 slots, collector256, flowcap32, frozen Window12, fixed thresholds and owned benign traffic schedule",
+  "trials": [
+    {
+      "order": 1,
+      "entity_cache": false,
+      "exit_code": 1,
+      "background_cpu_percent_before": 100.0,
+      "report": "ingestion_trial_1.json"
+    },
+    {
+      "order": 2,
+      "entity_cache": true,
+      "exit_code": 1,
+      "background_cpu_percent_before": 96.5,
+      "report": "ingestion_trial_2.json"
+    },
+    {
+      "order": 3,
+      "entity_cache": true,
+      "exit_code": 1,
+      "background_cpu_percent_before": 23.2,
+      "report": "ingestion_trial_3.json"
+    },
+    {
+      "order": 4,
+      "entity_cache": false,
+      "exit_code": 0,
+      "background_cpu_percent_before": 53.0,
+      "report": "ingestion_trial_4.json",
+      "parsed": 1579,
+      "reference": 1579,
+      "collector_drops": 0,
+      "raw_drops": 761,
+      "summary_drops": 0,
+      "window_delivery": {
+        "retained_windows": 17,
+        "expected_exported_windows": 17,
+        "complete_delivery_of_exported_windows": true,
+        "summarized_ip_packets": 1579,
+        "partial_windows": 0,
+        "complete_window_end_to_receipt_p95_ms": 3861.0865999999996,
+        "negative_clock_differences": 0,
+        "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+      },
+      "server_p95_ms": 1338.1233199999865,
+      "http_p95_ms": 1389.9405699999572,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 42393600,
+        "sampled_peak_capture_tree_rss_bytes": 143777792,
+        "sampled_capture_cpu_s": 1.078125,
+        "process_cpu_delta_s": 3.03125,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "shutdown_pending": 0,
+      "shutdown_collector_queue": 0,
+      "finding_categories": [
+        "operational_flow_state_pressure",
+        "observed_remote_ip_fanout",
+        "observed_connection_attempt_burst"
+      ],
+      "missing_evidence": 1,
+      "report_sha256": "f99029f5d38f05ef596cec5f963742e052e6ac2aa42994544625e09213277fb0"
+    }
+  ],
+  "limits": "Two descriptive trials per condition, achieved traffic and background load vary; not statistical superiority, attack accuracy or zero kernel loss"
+}

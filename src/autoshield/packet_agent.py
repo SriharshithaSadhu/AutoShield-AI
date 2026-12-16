@@ -281,11 +281,15 @@ def run(
                             break
                         packet(p)
                         count += 1
-                    for exported in flow.advance(time.time_ns()):
-                        put(wrap_flow(exported, interface, source, mode))
-                    if windows:
-                        for row in windows.advance(time.time_ns()):
-                            put(wrap_window(row, interface, source, mode))
+                    # Packet event time already advanced both engines. Wall
+                    # clock is an idle watermark only: never overtake known
+                    # queued metadata and make processing backlog appear late.
+                    if not batch and provider.health()["queue_depth"] == 0:
+                        for exported in flow.advance(time.time_ns()):
+                            put(wrap_flow(exported, interface, source, mode))
+                        if windows:
+                            for row in windows.advance(time.time_ns()):
+                                put(wrap_window(row, interface, source, mode))
                     if count >= max_packets:
                         break
                     if not provider.health()["running"] and not batch:

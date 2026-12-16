@@ -1,0 +1,13 @@
+{
+  "gate": "Unique cross-partition observation IDs",
+  "rejected_before_fitting": true,
+  "overlaps_with_prior_partitions": {
+    "selection": 43,
+    "calibration": 82,
+    "evaluation": 157
+  },
+  "connection_uid_overlaps": 0,
+  "chronology_disjoint": true,
+  "cause": "Single-session audit IDs used a constant local namespace; frame indices can recur on different days",
+  "correction": "Dataset row ID becomes source-checksum plus local segment ID. Original local ID retained. No record removal, feature changes or label changes."
+}

@@ -330,6 +330,26 @@ def install_network_api(app, S, authorized):
             return {"status": "no_mapping_audit", "training_permitted": False}
         data = json.loads(report.read_text(encoding="utf-8"))
         implementation = root / "tools/audit_ctu_native_session.py"
+        multi = root / "docs/platform/native_dataset_manifest_v1.json"
+        if multi.exists():
+            manifest = json.loads(multi.read_text(encoding="utf-8"))
+            model_report = root / "models/native/results.json"
+            recorded_models = (
+                json.loads(model_report.read_text(encoding="utf-8"))["results"]
+                if model_report.exists()
+                else []
+            )
+            return {
+                "status": "native_experiment_available_unqualified",
+                "training_permitted": False,
+                "training_interface": "Frozen-manifest CLI; browser search endpoint remains historical NF only",
+                "profile": manifest["profile"],
+                "protocol_sha256": manifest["protocol_sha256"],
+                "partitions": manifest["partitions"],
+                "experimental_models": len(recorded_models),
+                "inference": "Registered version, explicit offline inference only; zero qualified live alerts",
+                "scope": "Same-device disjoint-session subset experiment. No independent-network or live ML qualification.",
+            }
         return {
             "status": "mapping_only_not_admitted",
             "training_permitted": False,

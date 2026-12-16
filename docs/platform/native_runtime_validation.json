@@ -1,0 +1,404 @@
+{
+  "models": [
+    {
+      "name": "interpretable_43",
+      "actual_raw_flow_records": 32,
+      "api_scores_match": true,
+      "production_alerts": 0,
+      "registry_assessments": {
+        "desktop_historical_replay": {
+          "state": "unqualified",
+          "profile": "desktop_historical_replay",
+          "mode": "historical_replay",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "guarantee": "No population or future-traffic guarantee. Historical qualification authorizes only the named measured replay profile."
+        },
+        "desktop_live": {
+          "state": "unqualified",
+          "profile": "desktop_live",
+          "mode": "live",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "guarantee": "Qualification remains conditional on documented evidence and assumptions."
+        }
+      }
+    },
+    {
+      "name": "fixed_tree_43",
+      "actual_raw_flow_records": 32,
+      "api_scores_match": true,
+      "production_alerts": 0,
+      "registry_assessments": {
+        "desktop_historical_replay": {
+          "state": "unqualified",
+          "profile": "desktop_historical_replay",
+          "mode": "historical_replay",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "guarantee": "No population or future-traffic guarantee. Historical qualification authorizes only the named measured replay profile."
+        },
+        "desktop_live": {
+          "state": "unqualified",
+          "profile": "desktop_live",
+          "mode": "live",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "guarantee": "Qualification remains conditional on documented evidence and assumptions."
+        }
+      }
+    },
+    {
+      "name": "random_43",
+      "actual_raw_flow_records": 32,
+      "api_scores_match": true,
+      "production_alerts": 0,
+      "registry_assessments": {
+        "desktop_historical_replay": {
+          "state": "unqualified",
+          "profile": "desktop_historical_replay",
+          "mode": "historical_replay",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "guarantee": "No population or future-traffic guarantee. Historical qualification authorizes only the named measured replay profile."
+        },
+        "desktop_live": {
+          "state": "unqualified",
+          "profile": "desktop_live",
+          "mode": "live",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "guarantee": "Qualification remains conditional on documented evidence and assumptions."
+        }
+      }
+    },
+    {
+      "name": "mopso_43",
+      "actual_raw_flow_records": 32,
+      "api_scores_match": true,
+      "production_alerts": 0,
+      "registry_assessments": {
+        "desktop_historical_replay": {
+          "state": "unqualified",
+          "profile": "desktop_historical_replay",
+          "mode": "historical_replay",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "guarantee": "No population or future-traffic guarantee. Historical qualification authorizes only the named measured replay profile."
+        },
+        "desktop_live": {
+          "state": "unqualified",
+          "profile": "desktop_live",
+          "mode": "live",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "guarantee": "Qualification remains conditional on documented evidence and assumptions."
+        }
+      }
+    },
+    {
+      "name": "random_44",
+      "actual_raw_flow_records": 32,
+      "api_scores_match": true,
+      "production_alerts": 0,
+      "registry_assessments": {
+        "desktop_historical_replay": {
+          "state": "unqualified",
+          "profile": "desktop_historical_replay",
+          "mode": "historical_replay",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "guarantee": "No population or future-traffic guarantee. Historical qualification authorizes only the named measured replay profile."
+        },
+        "desktop_live": {
+          "state": "unqualified",
+          "profile": "desktop_live",
+          "mode": "live",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "guarantee": "Qualification remains conditional on documented evidence and assumptions."
+        }
+      }
+    },
+    {
+      "name": "mopso_44",
+      "actual_raw_flow_records": 32,
+      "api_scores_match": true,
+      "production_alerts": 0,
+      "registry_assessments": {
+        "desktop_historical_replay": {
+          "state": "unqualified",
+          "profile": "desktop_historical_replay",
+          "mode": "historical_replay",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema."
+          ],
+          "guarantee": "No population or future-traffic guarantee. Historical qualification authorizes only the named measured replay profile."
+        },
+        "desktop_live": {
+          "state": "unqualified",
+          "profile": "desktop_live",
+          "mode": "live",
+          "eligible": false,
+          "observed_constraint_compliance": false,
+          "failures": [
+            "Observed pooled FPR exceeds the profile cap."
+          ],
+          "missing_evidence": [
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "reasons": [
+            "Observed pooled FPR exceeds the profile cap.",
+            "Missing target-environment resource evidence: single_flow_service_p95_ms.",
+            "Missing target-environment resource evidence: process_peak_rss_bytes.",
+            "Deployment environment differs from measured evidence.",
+            "Complete application prediction-equivalence evidence unavailable.",
+            "Application validation is not linked to this threshold and feature schema.",
+            "Independent-network evaluation is required for live qualification.",
+            "Live collector-arrival semantics are unverified.",
+            "Statistical operating-point assumptions are not established."
+          ],
+          "guarantee": "Qualification remains conditional on documented evidence and assumptions."
+        }
+      }
+    }
+  ],
+  "sampled_max_combined_validation_process_rss_bytes": 200093696,
+  "memory_scope": "Observed validation process RSS including imports, all model loads and API; not fitting peak, isolated service memory or Pi",
+  "inference_attempts": 192,
+  "native_live_inference_enabled": false
+}

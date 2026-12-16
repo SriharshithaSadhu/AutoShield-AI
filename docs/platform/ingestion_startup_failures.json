@@ -1,0 +1,26 @@
+[
+  {
+    "trial": "ingestion_trial_1",
+    "log_sha256": "572a0e17c185252520411925290fff30bb5c8db001b6ff56e2d0da2bcd1b8c4e",
+    "failure_tail": "RuntimeError: Private API startup failed",
+    "measurements_available": false
+  },
+  {
+    "trial": "ingestion_trial_2",
+    "log_sha256": "d488aaab39ca3defb998a96738fdc0f8bd5e595a732952c3ad49778b85538bf7",
+    "failure_tail": "AssertionError: ['RuntimeError: TShark did not announce capture startup: ']",
+    "measurements_available": false
+  },
+  {
+    "trial": "ingestion_trial_3",
+    "log_sha256": "d488aaab39ca3defb998a96738fdc0f8bd5e595a732952c3ad49778b85538bf7",
+    "failure_tail": "AssertionError: ['RuntimeError: TShark did not announce capture startup: ']",
+    "measurements_available": false
+  },
+  {
+    "trial": "ingestion_retry_1",
+    "log_sha256": "d488aaab39ca3defb998a96738fdc0f8bd5e595a732952c3ad49778b85538bf7",
+    "failure_tail": "AssertionError: ['RuntimeError: TShark did not announce capture startup: ']",
+    "measurements_available": false
+  }
+]

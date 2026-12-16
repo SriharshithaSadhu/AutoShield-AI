@@ -1,6 +1,8 @@
 # Prioritized product improvements
 
-Latest measured status: [December 11 qualification and reliability](NATIVE_RELIABILITY_2026-12-11.md). Prioritize a defensible disjoint-session native protocol and measured ingestion costs. Do not start native fitting on the current one-session partial mapping, or replace observed losses with larger arbitrary buffers.
+Current: [first native and ingestion checkpoint](FIRST_NATIVE_2026-12-13.md). Prioritize capture/workload readiness under load and a fresh predeclared low-FPR native study. Do not tune the now-scored final day. Experimental native artifacts and offline inference work; no live candidate qualifies.
+
+Earlier measured status: [December 11 qualification and reliability](NATIVE_RELIABILITY_2026-12-11.md). Prioritize a defensible disjoint-session native protocol and measured ingestion costs. Do not start native fitting on the current one-session partial mapping, or replace observed losses with larger arbitrary buffers.
 
 Estimates below are planning sizes, not completion promises. Existing historical evidence and protected evaluation boundaries remain fixed.
 

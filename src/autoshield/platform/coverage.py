@@ -3,7 +3,7 @@
 from collections import Counter
 from datetime import datetime, timezone
 from sqlalchemy import select, func
-from .store import NetworkEvent, Sensor, SensorSource
+from .store import NetworkEvent, Sensor, SensorSource, Audit
 from autoshield.network.native import transform as native_features
 from autoshield.network.windows import transform as window_features
 
@@ -13,6 +13,12 @@ def report(S, mode):
     rejections = Counter()
     native = windows = operational = 0
     with S() as s:
+        inference_attempts = s.scalar(
+            select(func.coalesce(func.sum(Audit.detail["rows"].as_integer()), 0)).where(
+                Audit.kind == "native_offline_inference",
+                Audit.detail["mode"].as_string() == mode,
+            )
+        )
         counts.update(
             dict(
                 s.execute(
@@ -121,7 +127,8 @@ def report(S, mode):
         },
         "exclusion_reasons": dict(rejections),
         "windows_reporting_flow_evictions": operational,
-        "actual_ml_inference_attempts": 0,
+        "actual_ml_inference_attempts": inference_attempts,
+        "inference_count_scope": "Audited native offline API attempts may repeat and need not link to retained telemetry; not a security coverage ratio. Automatic qualified live inference remains unavailable.",
         "qualified_live_models": 0,
         "model_unavailability_reason": "No qualified model for packet, native completed-flow or window representation",
         "sensors": sensors,

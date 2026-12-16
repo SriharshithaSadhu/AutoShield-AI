@@ -33,6 +33,12 @@ def load_estimator(blob, evidence):
         raise LifecycleError(
             "Artifact feature dimension does not match the registered schema."
         )
+    if evidence.feature_schema.representation == "autoshield_native16_v1" and getattr(
+        model, "threshold", None
+    ) != evidence.calibration.get("threshold"):
+        raise LifecycleError(
+            "Native artifact threshold does not match registered evidence"
+        )
     return model
 
 
@@ -66,6 +72,12 @@ class Registry:
         if hashlib.sha256(blob).hexdigest() != sha:
             raise LifecycleError("Archived model checksum mismatch")
         return blob
+
+    def experimental_snapshot(self, version_id):
+        """Explicit version retrieval; does not activate or qualify a deployment."""
+        with self.S() as s:
+            v, e, model = self._load(s, version_id)
+            return Snapshot(v.id, v.model_id, v.artifact_sha256, model, e)
 
     def register(self, evidence: CandidateEvidence, blob: bytes):
         if hashlib.sha256(blob).hexdigest() != evidence.artifact_sha256:

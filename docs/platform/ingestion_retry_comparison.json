@@ -1,0 +1,134 @@
+{
+  "order": "off / on / on / off",
+  "queue_and_workload": "Same resolution-priority 320+32 slots, collector256, flowcap32, frozen Window12, fixed thresholds and owned benign traffic schedule",
+  "trials": [
+    {
+      "order": 1,
+      "entity_cache": false,
+      "exit_code": 1,
+      "background_cpu_percent_before": 29.6,
+      "report": "ingestion_retry_1.json"
+    },
+    {
+      "order": 2,
+      "entity_cache": true,
+      "exit_code": 0,
+      "background_cpu_percent_before": 23.8,
+      "report": "ingestion_retry_2.json",
+      "parsed": 1351,
+      "reference": 1425,
+      "collector_drops": 0,
+      "raw_drops": 597,
+      "summary_drops": 3,
+      "window_delivery": {
+        "retained_windows": 16,
+        "expected_exported_windows": 16,
+        "complete_delivery_of_exported_windows": true,
+        "summarized_ip_packets": 1351,
+        "partial_windows": 0,
+        "complete_window_end_to_receipt_p95_ms": 3247.29375,
+        "negative_clock_differences": 0,
+        "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+      },
+      "server_p95_ms": 1092.2949399999864,
+      "http_p95_ms": 1197.9742100000624,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 42393600,
+        "sampled_peak_capture_tree_rss_bytes": 143253504,
+        "sampled_capture_cpu_s": 0.875,
+        "process_cpu_delta_s": 2.375,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "shutdown_pending": 0,
+      "shutdown_collector_queue": 0,
+      "finding_categories": [
+        "operational_flow_state_pressure",
+        "observed_remote_ip_fanout",
+        "observed_connection_attempt_burst"
+      ],
+      "missing_evidence": 31,
+      "report_sha256": "0ed1c960239c22d88d1f09522e7177f082727fe4c5e2b6b42ec84e8c28054856"
+    },
+    {
+      "order": 3,
+      "entity_cache": true,
+      "exit_code": 0,
+      "background_cpu_percent_before": 25.0,
+      "report": "ingestion_retry_3.json",
+      "parsed": 1640,
+      "reference": 1640,
+      "collector_drops": 0,
+      "raw_drops": 656,
+      "summary_drops": 5,
+      "window_delivery": {
+        "retained_windows": 17,
+        "expected_exported_windows": 17,
+        "complete_delivery_of_exported_windows": true,
+        "summarized_ip_packets": 1634,
+        "partial_windows": 0,
+        "complete_window_end_to_receipt_p95_ms": 3037.5954,
+        "negative_clock_differences": 0,
+        "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+      },
+      "server_p95_ms": 720.7913600000434,
+      "http_p95_ms": 812.9927999999827,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 42364928,
+        "sampled_peak_capture_tree_rss_bytes": 143802368,
+        "sampled_capture_cpu_s": 0.890625,
+        "process_cpu_delta_s": 3.015625,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "shutdown_pending": 0,
+      "shutdown_collector_queue": 0,
+      "finding_categories": [
+        "operational_flow_state_pressure",
+        "observed_remote_ip_fanout",
+        "observed_connection_attempt_burst"
+      ],
+      "missing_evidence": 7,
+      "report_sha256": "8f3a4ec555aa7d6d447f9eabe1727aed40448968e30bed08cd073cb70ea5b4f1"
+    },
+    {
+      "order": 4,
+      "entity_cache": false,
+      "exit_code": 0,
+      "background_cpu_percent_before": 24.8,
+      "report": "ingestion_retry_4.json",
+      "parsed": 1606,
+      "reference": 1673,
+      "collector_drops": 0,
+      "raw_drops": 1100,
+      "summary_drops": 5,
+      "window_delivery": {
+        "retained_windows": 16,
+        "expected_exported_windows": 16,
+        "complete_delivery_of_exported_windows": true,
+        "summarized_ip_packets": 1606,
+        "partial_windows": 0,
+        "complete_window_end_to_receipt_p95_ms": 3276.4375,
+        "negative_clock_differences": 0,
+        "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+      },
+      "server_p95_ms": 1307.014180000122,
+      "http_p95_ms": 1370.3309800000604,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 42266624,
+        "sampled_peak_capture_tree_rss_bytes": 143466496,
+        "sampled_capture_cpu_s": 0.890625,
+        "process_cpu_delta_s": 2.828125,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "shutdown_pending": 0,
+      "shutdown_collector_queue": 0,
+      "finding_categories": [
+        "operational_flow_state_pressure",
+        "observed_remote_ip_fanout",
+        "observed_connection_attempt_burst"
+      ],
+      "missing_evidence": 16,
+      "report_sha256": "a1a659a4a3b319fa5c8e4c551b46e7afff0184b2a15aa214001abc92d7e9b9e7"
+    }
+  ],
+  "limits": "Two descriptive trials per condition, achieved traffic and background load vary; not statistical superiority, attack accuracy or zero kernel loss"
+}
