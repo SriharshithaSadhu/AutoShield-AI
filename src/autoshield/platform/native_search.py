@@ -70,6 +70,7 @@ def run_native_search(jid, S, directory, artifacts):
                         for k, v in record.get("feasibility", {})
                         .get("normalized_violations", {})
                         .items()
+                        if v > 0
                     ],
                 },
             )

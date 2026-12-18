@@ -111,7 +111,7 @@ def test_cancellation_during_fit_keeps_completed_fit_evidence(tmp_path, monkeypa
     def finished_fit(directory, output, **kwargs):
         with S.begin() as session:
             session.get(SearchJob, jid).state = "cancel_requested"
-        kwargs["on_candidate"]("mopso", 42, {"ordinal":0, "config":{"trees":16,"features":8}, "metrics":{"serialized_size_mb":0.001}, "partial_auc":0.5, "fit_s":0.25})
+        kwargs["on_candidate"]("mopso", 42, {"ordinal":0, "config":{"trees":16,"features":8}, "metrics":{"serialized_size_mb":0.001}, "partial_auc":0.5, "fit_s":0.25, "feasibility":{"feasible":False,"normalized_violations":{"recall":0,"fpr":2}}})
         raise AssertionError("Cancellation must stop before calibration")
     monkeypatch.setattr(ns, "experiment", finished_fit)
     ns.run_native_search(jid, S, None, tmp_path / "artifacts")
@@ -120,4 +120,5 @@ def test_cancellation_during_fit_keeps_completed_fit_evidence(tmp_path, monkeypa
         assert job.state == "cancelled" and job.completed_candidates == 1
         evidence = session.scalar(select(SearchCandidate)).evidence
         assert evidence["fit_s"] == 0.25 and evidence["deployment_eligible"] is False
+        assert evidence["feasibility"]["violations"] == [{"metric":"fpr","value":2,"limit":0}]
     engine.dispose()
