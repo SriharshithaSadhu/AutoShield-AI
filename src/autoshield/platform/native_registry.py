@@ -6,8 +6,8 @@ from .evidence import CandidateEvidence, Evaluation, Resource, environment_id
 from .evidence_sources import schema_for
 
 
-def native_candidates():
-    configured = os.getenv("AUTOSHIELD_NATIVE_EXPERIMENT")
+def native_candidates(directory=None):
+    configured = str(directory) if directory is not None else os.getenv("AUTOSHIELD_NATIVE_EXPERIMENT")
     if not configured:
         bundled = Path(__file__).resolve().parents[3] / "models/native"
         if not (bundled / "results.json").exists():

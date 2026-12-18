@@ -148,9 +148,9 @@ def event_columns(event):
     return source, destination, protocol, port, bool(candidate)
 
 
-def store_event(s, sid, event):
+def store_event(s, sid, event, *, identity_checked=False):
     """Caller holds the sensor's actual SQL write transaction."""
-    if s.scalar(
+    if not identity_checked and s.scalar(
         select(NetworkEvent.id).where(
             NetworkEvent.sensor_id == sid,
             NetworkEvent.observation_id == event["observation_id"],
@@ -339,10 +339,17 @@ def install_network_api(app, S, authorized):
                 if model_report.exists()
                 else []
             )
+            from .native_search import approved_dataset
+            try:
+                approved_dataset()
+                browser_available = True
+            except (OSError, ValueError, KeyError):
+                browser_available = False
             return {
                 "status": "native_experiment_available_unqualified",
-                "training_permitted": False,
-                "training_interface": "Frozen-manifest CLI; browser search endpoint remains historical NF only",
+                "training_permitted": browser_available,
+                "training_interface": "Server-allowlisted manifest in existing isolated-job laboratory; frozen CLI also available",
+                "browser_native_training": browser_available,
                 "profile": manifest["profile"],
                 "protocol_sha256": manifest["protocol_sha256"],
                 "partitions": manifest["partitions"],
@@ -489,6 +496,15 @@ def install_network_api(app, S, authorized):
             sensor.last_heartbeat = datetime.now(timezone.utc).isoformat()
             sensor.health = body.health.model_dump(mode="json")
             s.flush()
+            # One bounded lookup per <=64-event authenticated transaction.
+            # The write lock is already held; accepted in-batch identities are
+            # added immediately. Detector order and per-event flushes remain.
+            import os
+            batch_dedup = os.getenv("AUTOSHIELD_BATCH_DEDUP", "1") == "1"
+            known = set(s.scalars(select(NetworkEvent.observation_id).where(
+                NetworkEvent.sensor_id == sid,
+                NetworkEvent.observation_id.in_([str(e.observation_id) for e in body.events])
+            ))) if batch_dedup and body.events else set()
             for item in body.events:
                 data = item.model_dump(mode="json")
                 allowed = {spec.provider, "sensor_health_v1"}
@@ -534,7 +550,12 @@ def install_network_api(app, S, authorized):
                         422,
                         "This source cannot assert host sockets or server-generated behavioral findings",
                     )
-                ok, ms = store_event(s, sid, data)
+                if batch_dedup and data["observation_id"] in known:
+                    duplicate += 1
+                    continue
+                ok, ms = store_event(s, sid, data, identity_checked=batch_dedup)
+                if ok:
+                    known.add(data["observation_id"])
                 accepted += int(ok)
                 duplicate += int(not ok)
                 detection_ms += ms

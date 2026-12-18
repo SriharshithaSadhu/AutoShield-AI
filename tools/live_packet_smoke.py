@@ -145,6 +145,12 @@ def main():
     worker = None
     result = {}
     errors = []
+    capture_ready = threading.Event()
+    provider_ref = []
+    readiness = {}
+    def observe_capture(provider):
+        provider_ref.append(provider)
+        capture_ready.set()
     try:
         deadline = time.monotonic() + 45
         while True:
@@ -230,7 +236,7 @@ def main():
                 "-f",
                 bpf,
                 "-a",
-                "duration:" + str(15 + args.workload_seconds),
+                "duration:" + str(45 + args.workload_seconds),
                 "-F",
                 "pcap",
                 "-w",
@@ -248,7 +254,8 @@ def main():
                         source["id"],
                         source["sensor_token"],
                         INTERFACE,
-                        seconds=17 + args.workload_seconds,
+                        seconds=47 + args.workload_seconds,
+                        capture_observer=observe_capture,
                         authorized=True,
                         capture_tcp_ports=[ports[0]] + ports[2:],
                         capture_udp_ports=[ports[1]],
@@ -261,9 +268,37 @@ def main():
 
         worker = threading.Thread(target=collect)
         worker.start()
-        time.sleep(5)
-        if capture.poll() is not None:
-            raise RuntimeError("Capture failed; inspect private capture.log")
+        from autoshield.network.readiness import wait_for_condition
+        readiness["both_collectors_seconds"] = wait_for_condition(
+            lambda: capture_ready.is_set() and reference.exists() and reference.stat().st_size >= 24,
+            lambda: capture.poll() is None and worker.is_alive() and not errors,
+            timeout=35,
+        )
+        # Probes use only the owned UDP listener, and are retained as explicit
+        # readiness evidence. Measured scenario boundaries begin afterward.
+        probe_start = time.time_ns()
+        probe_count = 0
+        def delivered():
+            nonlocal probe_count
+            if provider_ref[0].health()["parsed_packets"] > 0:
+                return True
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+                probe.sendto(b"AutoShield readiness", udp.getsockname())
+            probe_count += 1
+            return False
+        readiness["packet_delivery_seconds"] = wait_for_condition(
+            delivered, lambda: capture.poll() is None and worker.is_alive() and not errors, timeout=10)
+        readiness.update(probe_start_ns=probe_start, probe_end_ns=time.time_ns(),
+                         probe_datagrams=probe_count, packet_delivery_verified=True,
+                         scope="Owned UDP readiness probes retained in total capture; excluded from scenario workloads by timestamps. Total packet counts include probes.")
+
+        udp.settimeout(0.05)
+        while True:
+            try:
+                udp.recvfrom(64)
+            except socket.timeout:
+                break
+        udp.settimeout(5)
 
         def serve():
             peer, _ = tcp.accept()
@@ -363,7 +398,7 @@ def main():
                     "intent": "benign resource-pressure control",
                 }
             )
-        capture.wait(timeout=25 + args.workload_seconds)
+        capture.wait(timeout=65 + args.workload_seconds)
         worker.join(25)
         assert not worker.is_alive() and not errors, errors
         assert capture.returncode == 0
@@ -428,6 +463,8 @@ def main():
         report = {
             "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "mode": "actual_authorized_loopback",
+            "readiness": readiness,
+            "execution_status": "completed_measured_trial",
             "interface": INTERFACE,
             "visibility": "Only controlled TCP/UDP ports on this host; no Wi-Fi or LAN-wide visibility",
             "tshark_version": subprocess.run(
@@ -493,7 +530,7 @@ def main():
             "workload_seconds": args.workload_seconds,
             "window_attempt_threshold_per_s": 50,
             "total_queue_record_budget": 320,
-            "workload_revision": "v4_stage_diagnostics_immutable_metadata_same_workload",
+            "workload_revision": "v5_explicit_readiness_probe_boundaries",
         }
         report["packet_accounting"] = {
             "reference_packets": len(native),

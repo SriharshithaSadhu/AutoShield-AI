@@ -115,11 +115,24 @@ class BudgetStop(BaseException):
     pass
 
 
-def experiment(directory, output):
+def experiment(
+    directory, output, *, job_options=None, checkpoint=None, on_candidate=None
+):
     ds = NativeDataset(directory)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    protocol = ds.protocol
+    protocol = dict(ds.protocol)
+    algorithms = ("interpretable", "fixed_tree", "random", "mopso")
+    if job_options is not None:
+        # Caller is the bounded server adapter; never alter the frozen file.
+        protocol["seeds"] = [job_options["seed"]]
+        protocol["unique_budget"] = job_options["candidate_budget"]
+        protocol["runtime_limit_s"] = job_options["runtime_budget_s"]
+        algorithms = (
+            ("interpretable", "fixed_tree")
+            if job_options["algorithm"] == "fixed_reference_bank"
+            else (job_options["algorithm"],)
+        )
     started = time.perf_counter()
     x, y, _, rows = ds.load("fit")
     sx, sy, sf, _ = ds.load("selection")
@@ -133,7 +146,7 @@ def experiment(directory, output):
     with threadpool_limits(limits=1):
         for seed in protocol["seeds"]:
             ranking = np.argsort(-mutual_info_classif(tx, ty, random_state=seed))
-            for algorithm in ("interpretable", "fixed_tree", "random", "mopso"):
+            for algorithm in algorithms:
                 if seed != protocol["seeds"][0] and algorithm in (
                     "interpretable",
                     "fixed_tree",
@@ -159,6 +172,8 @@ def experiment(directory, output):
 
                 def evaluate(config):
                     nonlocal attempts
+                    if checkpoint is not None:
+                        checkpoint()
                     if time.perf_counter() - started > protocol["runtime_limit_s"]:
                         raise BudgetStop()
                     attempts += 1
@@ -254,6 +269,8 @@ def experiment(directory, output):
                         }
                     record["ordinal"] = len(records)
                     records.append(record)
+                    if on_candidate is not None:
+                        on_candidate(algorithm, seed, record)
                     if "error" in record:
                         raise ValueError(record["error"])
                     return record
@@ -320,11 +337,39 @@ def experiment(directory, output):
             ],
         }
         (output / "selection_lock.json").write_text(json.dumps(lock, indent=2))
+        if checkpoint is not None:
+            checkpoint()
         cx, cy, _, _ = ds.load("calibration")
+        calibration_choices = []
+        for name, model, selection in winners:
+            model.threshold = float(model.predict_proba(cx[cy == 0])[:, 1].max())
+            artifact = output / (name + ".joblib")
+            joblib.dump(model, artifact, compress=3)
+            calibration_choices.append(
+                {
+                    "name": name,
+                    "threshold": model.threshold,
+                    "artifact_sha256": sha(artifact),
+                    "configuration": selection["config"],
+                    "method": "Separate benign maximum; strict >",
+                }
+            )
+        (output / "calibration_lock.json").write_text(
+            json.dumps(
+                {
+                    "manifest_sha256": sha(ds.directory / "manifest.json"),
+                    "selection_lock_sha256": sha(output / "selection_lock.json"),
+                    "choices": calibration_choices,
+                    "job_options": job_options,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        # Final scoring begins only after selection AND thresholds are saved.
         ex, ey, ef, _ = ds.load("evaluation")
         results = []
         for name, model, selection in winners:
-            model.threshold = float(model.predict_proba(cx[cy == 0])[:, 1].max())
             score = model.predict_proba(ex)[:, 1]
             m = metrics(ey, score, model.threshold, ef)
             timings = []
@@ -333,7 +378,9 @@ def experiment(directory, output):
                 model.predict_proba(ex)
                 timings.append((time.perf_counter() - t) * 1000 / len(ex))
             artifact = output / (name + ".joblib")
-            joblib.dump(model, artifact, compress=3)
+            locked = next(v for v in calibration_choices if v["name"] == name)
+            if sha(artifact) != locked["artifact_sha256"]:
+                raise ValueError("Native model changed after calibration lock")
             reloaded = joblib.load(artifact)
             assert np.array_equal(reloaded.predict_proba(ex), model.predict_proba(ex))
             pre = []
@@ -369,8 +416,10 @@ def experiment(directory, output):
         "protocol_sha256": ds.manifest["protocol_sha256"],
         "dataset_manifest_sha256": sha(ds.directory / "manifest.json"),
         "selection_lock_sha256": sha(output / "selection_lock.json"),
+        "calibration_lock_sha256": sha(output / "calibration_lock.json"),
         "results": results,
         "searches": searches,
+        "job_options": job_options,
         "wall_s": time.perf_counter() - started,
         "scope": "Native16 admitted labeled subset only, not whole-source attack recall; repeated frames retained. Two predeclared seeds, no optimizer-superiority claim. No live promotion.",
     }

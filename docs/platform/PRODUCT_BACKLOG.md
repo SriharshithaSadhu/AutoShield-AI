@@ -1,6 +1,8 @@
 # Prioritized product improvements
 
-Current: [first native and ingestion checkpoint](FIRST_NATIVE_2026-12-13.md). Prioritize capture/workload readiness under load and a fresh predeclared low-FPR native study. Do not tune the now-scored final day. Experimental native artifacts and offline inference work; no live candidate qualifies.
+Current: [December17 native reliability/integration](NATIVE_INTELLIGENCE_2026-12-17.md). Approved Native16 jobs now use the existing laboratory/process supervisor; models remain unqualified. Deterministic and actual live ingestion comparisons are saved separately. Service coverage is inadequate; the new fresh-session protocol is blocked before training. EOF-read-side shutdown repair has a regression and separate sustained validation. Live shadow, genuine Suricata and physical Pi execution remain pending.
+
+Previous checkpoint: [first native and ingestion checkpoint](FIRST_NATIVE_2026-12-13.md). Prioritize capture/workload readiness under load and a fresh predeclared low-FPR native study. Do not tune the now-scored final day. Experimental native artifacts and offline inference work; no live candidate qualifies.
 
 Earlier measured status: [December 11 qualification and reliability](NATIVE_RELIABILITY_2026-12-11.md). Prioritize a defensible disjoint-session native protocol and measured ingestion costs. Do not start native fitting on the current one-session partial mapping, or replace observed losses with larger arbitrary buffers.
 

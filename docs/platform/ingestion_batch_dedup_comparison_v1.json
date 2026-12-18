@@ -1,0 +1,257 @@
+{
+  "source_sha256": "fadde86585047337378ce3c53ee6381121a9a34e66932367536ca2daa25b1f72",
+  "batch_size": 32,
+  "order": "off/on/on/off",
+  "trials": [
+    {
+      "order": 1,
+      "batch_dedup": false,
+      "entity_cache": true,
+      "exit_code": 0,
+      "report": "ingestion_batch_dedup_comparison_v1_1.json",
+      "events": 1987,
+      "accepted": 1987,
+      "sql": {
+        "SELECT": 3703,
+        "UPDATE": 4251,
+        "INSERT": 2309
+      },
+      "server_ms": 8090.9677999443375,
+      "equivalence": {
+        "accepted": 1987,
+        "counts": {
+          "packet_metadata": 1987
+        },
+        "findings": [
+          [
+            "observed_remote_ip_fanout",
+            1796965220774581900,
+            1796965233648868300,
+            [
+              "8be33cd5-3b8a-56a2-b95d-a3d06a1a549b",
+              "f441083a-1d11-534d-bd41-b1321b82c41e",
+              "8afdb634-2f22-5eb6-8b13-63a93e73512b",
+              "9fafe86e-58a7-5433-8c7d-dec658e99a5f",
+              "efc1a9f5-d879-5c87-accd-4f2bee34331d",
+              "f670962d-77a9-52d3-b079-34a8b5c1d4c3",
+              "0c062f03-746c-585b-9e80-371d7f4d5ea2",
+              "298869ec-aaa1-587f-8aef-70d01d292a8d",
+              "71a6fd31-ff71-590c-9675-1e4261d2f380",
+              "f822363e-cf85-5fd5-8c68-b74832e66a33",
+              "bccd47f8-535c-5728-8590-dff39ac91883",
+              "b2d3ae03-1fa8-52d6-aae5-6694d9a372df",
+              "014095ea-f9e1-5b0c-b1ad-8287f4a376a4",
+              "09a26a10-f50d-5330-a3ae-d977ff4f8cb4",
+              "206fb278-7bd9-52e5-b89d-06eec3400260",
+              "78946a87-7bf8-563e-8f33-a00df8bf1bb0",
+              "1c7d3c7e-d760-544a-8f81-ed9fff64955e",
+              "77fd3b0e-7754-52f8-9bbc-8e35d11ea11a",
+              "86155a66-e108-5fba-91d7-9a04e5b9a4aa",
+              "b472949d-5bda-5cb4-9317-b64ed1ef2273",
+              "5acb3388-42c1-5c58-af43-b3ee01d5e84f",
+              "b9191f82-984a-5201-8f58-50ba716556e5",
+              "27fff877-91d9-586f-95c0-43b7364d1825",
+              "fcc1a6a6-cb8d-5dd0-8c5e-f27cf1762edd",
+              "7f685fd7-0657-5476-978a-1dc821cdca9e",
+              "2171e22c-1da2-5ad0-9443-c1eb1e2d79e3",
+              "87e8015a-245f-5995-b996-b0077a3f3324",
+              "86c6eba0-a82f-5fd6-87ed-92b2570eaa39",
+              "799c5d50-41c3-5e17-a5e8-11624ab9a428",
+              "d19f20d2-fbbd-58f2-8353-b8ee2ee7758e",
+              "3777cdcf-deaa-5a65-ab46-6a45796f5db3",
+              "b4e65bdf-5c2a-53b4-8230-5aa7a92ef46e"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "batch_dedup": true,
+      "entity_cache": true,
+      "exit_code": 0,
+      "report": "ingestion_batch_dedup_comparison_v1_2.json",
+      "events": 1987,
+      "accepted": 1987,
+      "sql": {
+        "SELECT": 1779,
+        "UPDATE": 4251,
+        "INSERT": 2309
+      },
+      "server_ms": 6388.728300022194,
+      "equivalence": {
+        "accepted": 1987,
+        "counts": {
+          "packet_metadata": 1987
+        },
+        "findings": [
+          [
+            "observed_remote_ip_fanout",
+            1796965220774581900,
+            1796965233648868300,
+            [
+              "8be33cd5-3b8a-56a2-b95d-a3d06a1a549b",
+              "f441083a-1d11-534d-bd41-b1321b82c41e",
+              "8afdb634-2f22-5eb6-8b13-63a93e73512b",
+              "9fafe86e-58a7-5433-8c7d-dec658e99a5f",
+              "efc1a9f5-d879-5c87-accd-4f2bee34331d",
+              "f670962d-77a9-52d3-b079-34a8b5c1d4c3",
+              "0c062f03-746c-585b-9e80-371d7f4d5ea2",
+              "298869ec-aaa1-587f-8aef-70d01d292a8d",
+              "71a6fd31-ff71-590c-9675-1e4261d2f380",
+              "f822363e-cf85-5fd5-8c68-b74832e66a33",
+              "bccd47f8-535c-5728-8590-dff39ac91883",
+              "b2d3ae03-1fa8-52d6-aae5-6694d9a372df",
+              "014095ea-f9e1-5b0c-b1ad-8287f4a376a4",
+              "09a26a10-f50d-5330-a3ae-d977ff4f8cb4",
+              "206fb278-7bd9-52e5-b89d-06eec3400260",
+              "78946a87-7bf8-563e-8f33-a00df8bf1bb0",
+              "1c7d3c7e-d760-544a-8f81-ed9fff64955e",
+              "77fd3b0e-7754-52f8-9bbc-8e35d11ea11a",
+              "86155a66-e108-5fba-91d7-9a04e5b9a4aa",
+              "b472949d-5bda-5cb4-9317-b64ed1ef2273",
+              "5acb3388-42c1-5c58-af43-b3ee01d5e84f",
+              "b9191f82-984a-5201-8f58-50ba716556e5",
+              "27fff877-91d9-586f-95c0-43b7364d1825",
+              "fcc1a6a6-cb8d-5dd0-8c5e-f27cf1762edd",
+              "7f685fd7-0657-5476-978a-1dc821cdca9e",
+              "2171e22c-1da2-5ad0-9443-c1eb1e2d79e3",
+              "87e8015a-245f-5995-b996-b0077a3f3324",
+              "86c6eba0-a82f-5fd6-87ed-92b2570eaa39",
+              "799c5d50-41c3-5e17-a5e8-11624ab9a428",
+              "d19f20d2-fbbd-58f2-8353-b8ee2ee7758e",
+              "3777cdcf-deaa-5a65-ab46-6a45796f5db3",
+              "b4e65bdf-5c2a-53b4-8230-5aa7a92ef46e"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "batch_dedup": true,
+      "entity_cache": true,
+      "exit_code": 0,
+      "report": "ingestion_batch_dedup_comparison_v1_3.json",
+      "events": 1987,
+      "accepted": 1987,
+      "sql": {
+        "SELECT": 1779,
+        "UPDATE": 4251,
+        "INSERT": 2309
+      },
+      "server_ms": 6191.951899891137,
+      "equivalence": {
+        "accepted": 1987,
+        "counts": {
+          "packet_metadata": 1987
+        },
+        "findings": [
+          [
+            "observed_remote_ip_fanout",
+            1796965220774581900,
+            1796965233648868300,
+            [
+              "8be33cd5-3b8a-56a2-b95d-a3d06a1a549b",
+              "f441083a-1d11-534d-bd41-b1321b82c41e",
+              "8afdb634-2f22-5eb6-8b13-63a93e73512b",
+              "9fafe86e-58a7-5433-8c7d-dec658e99a5f",
+              "efc1a9f5-d879-5c87-accd-4f2bee34331d",
+              "f670962d-77a9-52d3-b079-34a8b5c1d4c3",
+              "0c062f03-746c-585b-9e80-371d7f4d5ea2",
+              "298869ec-aaa1-587f-8aef-70d01d292a8d",
+              "71a6fd31-ff71-590c-9675-1e4261d2f380",
+              "f822363e-cf85-5fd5-8c68-b74832e66a33",
+              "bccd47f8-535c-5728-8590-dff39ac91883",
+              "b2d3ae03-1fa8-52d6-aae5-6694d9a372df",
+              "014095ea-f9e1-5b0c-b1ad-8287f4a376a4",
+              "09a26a10-f50d-5330-a3ae-d977ff4f8cb4",
+              "206fb278-7bd9-52e5-b89d-06eec3400260",
+              "78946a87-7bf8-563e-8f33-a00df8bf1bb0",
+              "1c7d3c7e-d760-544a-8f81-ed9fff64955e",
+              "77fd3b0e-7754-52f8-9bbc-8e35d11ea11a",
+              "86155a66-e108-5fba-91d7-9a04e5b9a4aa",
+              "b472949d-5bda-5cb4-9317-b64ed1ef2273",
+              "5acb3388-42c1-5c58-af43-b3ee01d5e84f",
+              "b9191f82-984a-5201-8f58-50ba716556e5",
+              "27fff877-91d9-586f-95c0-43b7364d1825",
+              "fcc1a6a6-cb8d-5dd0-8c5e-f27cf1762edd",
+              "7f685fd7-0657-5476-978a-1dc821cdca9e",
+              "2171e22c-1da2-5ad0-9443-c1eb1e2d79e3",
+              "87e8015a-245f-5995-b996-b0077a3f3324",
+              "86c6eba0-a82f-5fd6-87ed-92b2570eaa39",
+              "799c5d50-41c3-5e17-a5e8-11624ab9a428",
+              "d19f20d2-fbbd-58f2-8353-b8ee2ee7758e",
+              "3777cdcf-deaa-5a65-ab46-6a45796f5db3",
+              "b4e65bdf-5c2a-53b4-8230-5aa7a92ef46e"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "batch_dedup": false,
+      "entity_cache": true,
+      "exit_code": 0,
+      "report": "ingestion_batch_dedup_comparison_v1_4.json",
+      "events": 1987,
+      "accepted": 1987,
+      "sql": {
+        "SELECT": 3703,
+        "UPDATE": 4251,
+        "INSERT": 2309
+      },
+      "server_ms": 6883.017499989364,
+      "equivalence": {
+        "accepted": 1987,
+        "counts": {
+          "packet_metadata": 1987
+        },
+        "findings": [
+          [
+            "observed_remote_ip_fanout",
+            1796965220774581900,
+            1796965233648868300,
+            [
+              "8be33cd5-3b8a-56a2-b95d-a3d06a1a549b",
+              "f441083a-1d11-534d-bd41-b1321b82c41e",
+              "8afdb634-2f22-5eb6-8b13-63a93e73512b",
+              "9fafe86e-58a7-5433-8c7d-dec658e99a5f",
+              "efc1a9f5-d879-5c87-accd-4f2bee34331d",
+              "f670962d-77a9-52d3-b079-34a8b5c1d4c3",
+              "0c062f03-746c-585b-9e80-371d7f4d5ea2",
+              "298869ec-aaa1-587f-8aef-70d01d292a8d",
+              "71a6fd31-ff71-590c-9675-1e4261d2f380",
+              "f822363e-cf85-5fd5-8c68-b74832e66a33",
+              "bccd47f8-535c-5728-8590-dff39ac91883",
+              "b2d3ae03-1fa8-52d6-aae5-6694d9a372df",
+              "014095ea-f9e1-5b0c-b1ad-8287f4a376a4",
+              "09a26a10-f50d-5330-a3ae-d977ff4f8cb4",
+              "206fb278-7bd9-52e5-b89d-06eec3400260",
+              "78946a87-7bf8-563e-8f33-a00df8bf1bb0",
+              "1c7d3c7e-d760-544a-8f81-ed9fff64955e",
+              "77fd3b0e-7754-52f8-9bbc-8e35d11ea11a",
+              "86155a66-e108-5fba-91d7-9a04e5b9a4aa",
+              "b472949d-5bda-5cb4-9317-b64ed1ef2273",
+              "5acb3388-42c1-5c58-af43-b3ee01d5e84f",
+              "b9191f82-984a-5201-8f58-50ba716556e5",
+              "27fff877-91d9-586f-95c0-43b7364d1825",
+              "fcc1a6a6-cb8d-5dd0-8c5e-f27cf1762edd",
+              "7f685fd7-0657-5476-978a-1dc821cdca9e",
+              "2171e22c-1da2-5ad0-9443-c1eb1e2d79e3",
+              "87e8015a-245f-5995-b996-b0077a3f3324",
+              "86c6eba0-a82f-5fd6-87ed-92b2570eaa39",
+              "799c5d50-41c3-5e17-a5e8-11624ab9a428",
+              "d19f20d2-fbbd-58f2-8353-b8ee2ee7758e",
+              "3777cdcf-deaa-5a65-ab46-6a45796f5db3",
+              "b4e65bdf-5c2a-53b4-8230-5aa7a92ef46e"
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "complete": true,
+  "scope": "Authenticated deterministic ASGI and SQL replay; private fresh DB each trial. Not live throughput or network latency."
+}

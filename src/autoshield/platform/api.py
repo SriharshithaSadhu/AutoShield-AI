@@ -122,12 +122,14 @@ def create_app(
 
     def refresh_registry():
         from .native_registry import native_candidates
+        from .native_search import native_job_candidates
 
         registered, errors = [], []
         for builder in [
             lambda: bundled(),
             lambda: search_candidates(S, artifact_path),
             native_candidates,
+            lambda: native_job_candidates(S, artifact_path),
         ]:
             try:
                 candidates = builder()
@@ -270,22 +272,34 @@ def create_app(
 
     @app.post("/api/native/offline-inference", dependencies=[Depends(authorized)])
     def native_offline(body: NativeOfflineRequest):
+        import time
+        request_started = time.perf_counter_ns()
         import numpy as np
         from autoshield.network.native import transform, contract
 
         try:
+            load_started = time.perf_counter_ns()
             snapshot = registry.experimental_snapshot(body.version_id)
+            artifact_load_ns = time.perf_counter_ns() - load_started
             if (
                 snapshot.evidence.feature_schema.representation
                 != "autoshield_native16_v1"
             ):
                 raise ValueError("Only registered Native16 artifacts accepted")
+            transform_started = time.perf_counter_ns()
             x = np.asarray(
                 [transform(f.model_dump(mode="json")) for f in body.flows],
                 dtype=np.float64,
             )
+            transform_ns = time.perf_counter_ns() - transform_started
+            inference_started = time.perf_counter_ns()
             scores = snapshot.estimator.predict_proba(x)[:, 1]
+            inference_ns = time.perf_counter_ns() - inference_started
             threshold = snapshot.evidence.calibration["threshold"]
+            decision_started = time.perf_counter_ns()
+            decisions = (scores > threshold).tolist()
+            decision_ns = time.perf_counter_ns() - decision_started
+            persistence_started = time.perf_counter_ns()
             with S.begin() as s:
                 s.add(
                     Audit(
@@ -295,10 +309,16 @@ def create_app(
                             "version_id": snapshot.version_id,
                             "artifact_sha256": snapshot.artifact_sha256,
                             "rows": len(x),
+                            "threshold": threshold,
+                            "feature_schema_sha256": contract()["schema_sha256"],
+                            "score_summary": {"min": float(scores.min()), "max": float(scores.max()), "mean": float(scores.mean())},
+                            "positive_predictions": sum(decisions),
+                            "feedback_eligibility": "Unverified predictions; never automatic labels",
                             "qualified_alerts": 0,
                         },
                     )
                 )
+            persistence_ns = time.perf_counter_ns() - persistence_started
             return {
                 "mode": "experimental_offline",
                 "version_id": snapshot.version_id,
@@ -306,7 +326,14 @@ def create_app(
                 "feature_schema_sha256": contract()["schema_sha256"],
                 "scores": scores.tolist(),
                 "threshold": threshold,
-                "decisions": (scores > threshold).tolist(),
+                "decisions": decisions,
+                "timings_ns": {"artifact_lookup_and_load": artifact_load_ns,
+                    "raw_flow_validation_and_native16_transform": transform_ns,
+                    "estimator_preprocessing_and_inference": inference_ns,
+                    "threshold_decision": decision_ns,
+                    "evidence_transaction_including_commit": persistence_ns,
+                    "handler_until_response_construction": time.perf_counter_ns() - request_started},
+                "timing_scope": "Raw completed-flow transform, model load, preprocessing/inference, decision and audit commit. Excludes packet-to-flow aggregation, HTTP/Pydantic/auth before handler and response transport. Every request reloads the artifact; warm means repeated process/filesystem, not resident-model cache.",
                 "inference_attempts": len(x),
                 "qualified_production_alerts": 0,
                 "scope": "Unqualified offline predictions only; no live deployment or attack-accuracy assertion",
@@ -486,16 +513,19 @@ def create_app(
 
     @app.post("/api/searches", status_code=202, dependencies=[Depends(authorized)])
     def start_search(body: SearchRequest, tasks: BackgroundTasks):
-        if body.telemetry_profile != "nf_physical14":
-            raise HTTPException(
-                409,
-                "Native representation contract exists, but no verified labeled dataset/adapter is registered for training. No native job was queued.",
-            )
-        if not search_available():
-            raise HTTPException(
-                409,
-                "Configure the approved NF chronological development cache directory on the server.",
-            )
+        native_job = body.telemetry_profile == "autoshield_native16_v1"
+        if native_job:
+            from .native_search import approved_dataset, APPROVED_MANIFEST
+            try:
+                approved_dataset()
+                if body.native_dataset_id != APPROVED_MANIFEST:
+                    raise ValueError("Manifest is not server approved")
+            except (OSError, ValueError, KeyError) as exc:
+                raise HTTPException(409, str(exc)) from exc
+        elif body.telemetry_profile != "nf_physical14":
+            raise HTTPException(409, "No verified adapter registered for this representation")
+        elif not search_available():
+            raise HTTPException(409, "Configure the approved NF chronological development cache directory on the server.")
         if not lock.acquire(blocking=False):
             raise HTTPException(
                 409, "A compute job is already running; single-worker prototype."
@@ -514,6 +544,9 @@ def create_app(
                     from .search_supervisor import run_isolated
 
                     run_isolated(jid, S, url, search_path, artifact_path)
+                elif native_job:
+                    from .native_search import run_native_search
+                    run_native_search(jid, S, None, artifact_path)
                 elif body.algorithm == "fixed_reference_bank":
                     run_search(jid, S, search_path, artifact_path)
                 else:
@@ -544,7 +577,25 @@ def create_app(
 
     @app.get("/api/search-space", dependencies=[Depends(authorized)])
     def search_space():
-        return specification()
+        spec = specification()
+        spec["native_datasets"] = []
+        spec["native_search_space"] = {
+            "profile": "autoshield_native16_v1", "algorithms": ["fixed_reference_bank", "random", "mopso"],
+            "reference_bank": ["StandardScaler + LogisticRegression", "ExtraTrees 32/depth5/all16/balanced"],
+            "search_family": "ExtraTrees", "trees": [16, 64], "depth": [3, 8],
+            "features": [8, 16], "balanced": [0, 1],
+            "selection_operating_point": "Train-tail benign maximum, strict >; not 0.5",
+            "selection_rule": "Feasibility, normalized violations, partial AUC, selection size, ordinal",
+            "calibration": "Separate frozen session benign maximum; model and threshold hashes locked before final scoring",
+            "evaluation_scope": "Previously scored development only; no independent validation or live promotion",
+        }
+        from .native_search import approved_dataset, APPROVED_MANIFEST
+        try:
+            approved_dataset()
+            spec["native_datasets"] = [{"id": APPROVED_MANIFEST, "name": "CTU Echo Native16 v1 (previously scored development)", "profile": "autoshield_native16_v1", "partition_policy": "Frozen complete fit/selection/calibration/evaluation sessions; row sliders do not subsample native data"}]
+        except (OSError, ValueError, KeyError):
+            pass
+        return spec
 
     @app.get("/api/searches", dependencies=[Depends(authorized)])
     def searches():

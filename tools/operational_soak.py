@@ -158,6 +158,12 @@ def main():
     job = None
     worker = None
     started = None
+    capture_ready = threading.Event()
+    provider_ref = []
+    readiness = {}
+    def observe_capture(provider):
+        provider_ref.append(provider)
+        capture_ready.set()
     try:
         for _ in range(80):
             try:
@@ -186,7 +192,8 @@ def main():
                         source["id"],
                         source["sensor_token"],
                         INTERFACE,
-                        seconds=a.seconds,
+                        seconds=a.seconds + 15,
+                        capture_observer=observe_capture,
                         authorized=True,
                         max_packets=100000,
                         flow_state_cap=32,
@@ -198,6 +205,26 @@ def main():
 
         worker = threading.Thread(target=collect)
         worker.start()
+        from autoshield.network.readiness import wait_for_condition
+        readiness["collector_announcement_seconds"] = wait_for_condition(
+            capture_ready.is_set, lambda: worker.is_alive() and not errors, timeout=35)
+        probe_start = time.time_ns()
+        probe_attempts = 0
+        def delivered():
+            nonlocal probe_attempts
+            if provider_ref[0].health()["parsed_packets"] > 0:
+                return True
+            with socket.create_connection(("127.0.0.1", tcpport), timeout=1) as probe:
+                probe.sendall(b"ready")
+                if probe.recv(2) != b"ok":
+                    raise RuntimeError("Readiness echo mismatch")
+            probe_attempts += 1
+            return False
+        readiness["delivery_seconds"] = wait_for_condition(
+            delivered, lambda: worker.is_alive() and not errors, timeout=10)
+        readiness.update(probe_start_ns=probe_start, probe_end_ns=time.time_ns(),
+                         probe_attempts=probe_attempts, packet_delivery_verified=True,
+                         scope="Readiness probes retained in capture totals, excluded from measured workload attempts and timing; capture has 15s bounded tail allowance.")
         started = time.perf_counter()
         next_sample = 0
         next_connection = 0
@@ -318,6 +345,7 @@ def main():
             "errors": errors,
             "qualification": "Operational benign integration test only; no malicious accuracy, kernel loss or Pi claim",
             "implementation_sha256": loaded_implementation_sha256,
+            "readiness": readiness,
         }
         report["timing_continuity_passed"] = (
             report["largest_sample_gap_including_end_s"] < 15

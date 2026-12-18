@@ -1,0 +1,5 @@
+{
+  "exit_code": 15,
+  "scope": "Actual local browser against owned API/Vite, approved existing native development manifest and isolated worker; no live accuracy/independent validation claim",
+  "output_tail": "\nRunning 1 test using 1 worker\n\n(node:21368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

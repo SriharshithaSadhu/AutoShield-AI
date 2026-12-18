@@ -1,0 +1,550 @@
+{
+  "source_sha256": "fadde86585047337378ce3c53ee6381121a9a34e66932367536ca2daa25b1f72",
+  "events": 1987,
+  "accepted": 1987,
+  "requests": [
+    {
+      "events": 32,
+      "client_ms": 123.10450000222772,
+      "server_ms": 114.6939000027487,
+      "enrichment_ms": 63.804499979596585
+    },
+    {
+      "events": 32,
+      "client_ms": 86.29569999175146,
+      "server_ms": 77.7920999971684,
+      "enrichment_ms": 37.421500019263476
+    },
+    {
+      "events": 32,
+      "client_ms": 86.2489999999525,
+      "server_ms": 80.44689999951515,
+      "enrichment_ms": 49.64149997977074
+    },
+    {
+      "events": 32,
+      "client_ms": 76.70170000346843,
+      "server_ms": 71.65579999855254,
+      "enrichment_ms": 45.2443999965908
+    },
+    {
+      "events": 32,
+      "client_ms": 68.80620001174975,
+      "server_ms": 64.49930000235327,
+      "enrichment_ms": 39.97630000230856
+    },
+    {
+      "events": 32,
+      "client_ms": 82.1466000052169,
+      "server_ms": 76.86849999299739,
+      "enrichment_ms": 48.35009993985295
+    },
+    {
+      "events": 32,
+      "client_ms": 83.58390000648797,
+      "server_ms": 79.76649999909569,
+      "enrichment_ms": 52.090799988945946
+    },
+    {
+      "events": 32,
+      "client_ms": 83.1153000035556,
+      "server_ms": 77.64180000231136,
+      "enrichment_ms": 46.21780004526954
+    },
+    {
+      "events": 32,
+      "client_ms": 91.20389999588951,
+      "server_ms": 87.49239999451675,
+      "enrichment_ms": 54.63309996412136
+    },
+    {
+      "events": 32,
+      "client_ms": 79.76389999384992,
+      "server_ms": 76.37209999666084,
+      "enrichment_ms": 47.33590004616417
+    },
+    {
+      "events": 32,
+      "client_ms": 101.93089999665972,
+      "server_ms": 96.70200000982732,
+      "enrichment_ms": 60.42090001574252
+    },
+    {
+      "events": 32,
+      "client_ms": 92.79780001088511,
+      "server_ms": 87.19509998627473,
+      "enrichment_ms": 56.26939998182934
+    },
+    {
+      "events": 32,
+      "client_ms": 86.77460000035353,
+      "server_ms": 82.43550000770483,
+      "enrichment_ms": 53.025300047011115
+    },
+    {
+      "events": 32,
+      "client_ms": 92.43189998960588,
+      "server_ms": 87.55129999190103,
+      "enrichment_ms": 57.755299989366904
+    },
+    {
+      "events": 32,
+      "client_ms": 97.54350000002887,
+      "server_ms": 94.00019999884535,
+      "enrichment_ms": 60.07440001121722
+    },
+    {
+      "events": 32,
+      "client_ms": 118.08000000019092,
+      "server_ms": 113.1193000037456,
+      "enrichment_ms": 74.87959999707527
+    },
+    {
+      "events": 32,
+      "client_ms": 79.07340000383556,
+      "server_ms": 75.28109999839216,
+      "enrichment_ms": 50.33349999575876
+    },
+    {
+      "events": 32,
+      "client_ms": 76.62049999635201,
+      "server_ms": 72.55349999468308,
+      "enrichment_ms": 46.73910002748016
+    },
+    {
+      "events": 32,
+      "client_ms": 83.42659998743329,
+      "server_ms": 79.35619998897891,
+      "enrichment_ms": 54.18140007532202
+    },
+    {
+      "events": 32,
+      "client_ms": 107.45339999266434,
+      "server_ms": 102.77230000065174,
+      "enrichment_ms": 69.90140002744738
+    },
+    {
+      "events": 32,
+      "client_ms": 97.87640000286046,
+      "server_ms": 92.25979998882394,
+      "enrichment_ms": 62.32439992891159
+    },
+    {
+      "events": 32,
+      "client_ms": 81.31640001374763,
+      "server_ms": 77.6478999905521,
+      "enrichment_ms": 48.84439993475098
+    },
+    {
+      "events": 32,
+      "client_ms": 130.55470000836067,
+      "server_ms": 125.6056999991415,
+      "enrichment_ms": 88.05479994043708
+    },
+    {
+      "events": 32,
+      "client_ms": 123.56599999475293,
+      "server_ms": 119.02830000326503,
+      "enrichment_ms": 80.87290001276415
+    },
+    {
+      "events": 32,
+      "client_ms": 128.62330001371447,
+      "server_ms": 124.26379999669734,
+      "enrichment_ms": 87.47470001981128
+    },
+    {
+      "events": 32,
+      "client_ms": 158.5882999934256,
+      "server_ms": 151.38210001168773,
+      "enrichment_ms": 105.32469997997396
+    },
+    {
+      "events": 32,
+      "client_ms": 150.00009999494068,
+      "server_ms": 143.83660000748932,
+      "enrichment_ms": 86.92450003582053
+    },
+    {
+      "events": 32,
+      "client_ms": 107.86360000201967,
+      "server_ms": 103.15209999680519,
+      "enrichment_ms": 67.21379996452015
+    },
+    {
+      "events": 32,
+      "client_ms": 171.6325000015786,
+      "server_ms": 165.69540000637062,
+      "enrichment_ms": 135.77330007683486
+    },
+    {
+      "events": 32,
+      "client_ms": 100.52320000249892,
+      "server_ms": 95.5035999941174,
+      "enrichment_ms": 67.55460004205815
+    },
+    {
+      "events": 32,
+      "client_ms": 88.49609999742825,
+      "server_ms": 84.04889999656007,
+      "enrichment_ms": 58.70740005047992
+    },
+    {
+      "events": 32,
+      "client_ms": 140.7100999931572,
+      "server_ms": 137.2626000083983,
+      "enrichment_ms": 102.30830001819413
+    },
+    {
+      "events": 32,
+      "client_ms": 158.45309999713209,
+      "server_ms": 154.37519999977667,
+      "enrichment_ms": 119.47210000653286
+    },
+    {
+      "events": 32,
+      "client_ms": 85.81409999169409,
+      "server_ms": 81.13849999790546,
+      "enrichment_ms": 55.568900002981536
+    },
+    {
+      "events": 32,
+      "client_ms": 137.68530001107138,
+      "server_ms": 131.87889999244362,
+      "enrichment_ms": 97.42189999087714
+    },
+    {
+      "events": 32,
+      "client_ms": 104.89719999895897,
+      "server_ms": 98.48870000860188,
+      "enrichment_ms": 66.46650006587151
+    },
+    {
+      "events": 32,
+      "client_ms": 94.37350000371225,
+      "server_ms": 90.9801000088919,
+      "enrichment_ms": 65.01189996197354
+    },
+    {
+      "events": 32,
+      "client_ms": 85.7150000083493,
+      "server_ms": 81.84470000560395,
+      "enrichment_ms": 57.83209997753147
+    },
+    {
+      "events": 32,
+      "client_ms": 96.13390000595246,
+      "server_ms": 92.10530000564177,
+      "enrichment_ms": 65.67280007584486
+    },
+    {
+      "events": 32,
+      "client_ms": 121.81569999665953,
+      "server_ms": 117.64479998964816,
+      "enrichment_ms": 86.26019998337142
+    },
+    {
+      "events": 32,
+      "client_ms": 96.23830000055023,
+      "server_ms": 92.31249999720603,
+      "enrichment_ms": 66.02459998975974
+    },
+    {
+      "events": 32,
+      "client_ms": 101.14830000384245,
+      "server_ms": 97.48419999959879,
+      "enrichment_ms": 72.26650000666268
+    },
+    {
+      "events": 32,
+      "client_ms": 102.66020000563003,
+      "server_ms": 98.49340000073425,
+      "enrichment_ms": 66.2880000018049
+    },
+    {
+      "events": 32,
+      "client_ms": 107.689800002845,
+      "server_ms": 102.43679999257438,
+      "enrichment_ms": 73.94249996286817
+    },
+    {
+      "events": 32,
+      "client_ms": 128.00070000230335,
+      "server_ms": 122.90839999332093,
+      "enrichment_ms": 89.41949992731679
+    },
+    {
+      "events": 32,
+      "client_ms": 232.33640000398736,
+      "server_ms": 228.4382999932859,
+      "enrichment_ms": 190.15060002857354
+    },
+    {
+      "events": 32,
+      "client_ms": 133.08170001255348,
+      "server_ms": 127.6062999968417,
+      "enrichment_ms": 89.21099998406135
+    },
+    {
+      "events": 32,
+      "client_ms": 132.40800000494346,
+      "server_ms": 129.06040000962093,
+      "enrichment_ms": 93.91559996583965
+    },
+    {
+      "events": 32,
+      "client_ms": 131.80709999869578,
+      "server_ms": 126.71620000037365,
+      "enrichment_ms": 79.39379999879748
+    },
+    {
+      "events": 32,
+      "client_ms": 119.65749999217223,
+      "server_ms": 115.6147999863606,
+      "enrichment_ms": 80.76309999160003
+    },
+    {
+      "events": 32,
+      "client_ms": 102.90169999643695,
+      "server_ms": 97.81510000175331,
+      "enrichment_ms": 73.94810000550933
+    },
+    {
+      "events": 32,
+      "client_ms": 202.69000000553206,
+      "server_ms": 197.0560000045225,
+      "enrichment_ms": 142.0953000197187
+    },
+    {
+      "events": 32,
+      "client_ms": 205.70789999328554,
+      "server_ms": 194.5622000057483,
+      "enrichment_ms": 146.42649998131674
+    },
+    {
+      "events": 32,
+      "client_ms": 181.65530000987928,
+      "server_ms": 175.3785000037169,
+      "enrichment_ms": 137.91410003614146
+    },
+    {
+      "events": 32,
+      "client_ms": 161.06450000370387,
+      "server_ms": 154.62859999388456,
+      "enrichment_ms": 116.5880000044126
+    },
+    {
+      "events": 32,
+      "client_ms": 121.98840000201017,
+      "server_ms": 116.95039999904111,
+      "enrichment_ms": 89.33320001233369
+    },
+    {
+      "events": 32,
+      "client_ms": 128.99740001012105,
+      "server_ms": 124.24039999314118,
+      "enrichment_ms": 89.04530001746025
+    },
+    {
+      "events": 32,
+      "client_ms": 320.4453999933321,
+      "server_ms": 312.4994000099832,
+      "enrichment_ms": 262.26779996068217
+    },
+    {
+      "events": 32,
+      "client_ms": 154.09429999999702,
+      "server_ms": 146.44250000128523,
+      "enrichment_ms": 108.75689999375027
+    },
+    {
+      "events": 32,
+      "client_ms": 322.9284999979427,
+      "server_ms": 317.24709999980405,
+      "enrichment_ms": 245.75200004619546
+    },
+    {
+      "events": 32,
+      "client_ms": 197.03860000299755,
+      "server_ms": 189.15359998936765,
+      "enrichment_ms": 139.55799998075236
+    },
+    {
+      "events": 32,
+      "client_ms": 200.00730000901967,
+      "server_ms": 195.08910000149626,
+      "enrichment_ms": 148.4812000708189
+    },
+    {
+      "events": 3,
+      "client_ms": 41.18810000363737,
+      "server_ms": 34.559900013846345,
+      "enrichment_ms": 14.750599992112257
+    }
+  ],
+  "sql_statements": {
+    "SELECT": 1779,
+    "UPDATE": 4251,
+    "INSERT": 2309
+  },
+  "sql_execution_ms": {
+    "SELECT": 104.46860002411995,
+    "UPDATE": 161.95329907350242,
+    "INSERT": 125.51610043738037
+  },
+  "transaction_commit_and_remaining_flush_ms": [
+    3.2406,
+    3.8811,
+    3.4386,
+    2.9271,
+    3.4685,
+    3.0708,
+    3.5823,
+    3.0255,
+    4.4629,
+    3.8957,
+    4.1686,
+    4.1966,
+    3.5269,
+    4.8949,
+    3.9296,
+    5.1532,
+    2.8563,
+    2.9495,
+    3.3332,
+    2.8285,
+    3.318,
+    2.9987,
+    5.0703,
+    3.4136,
+    5.5233,
+    4.06,
+    18.9956,
+    8.8914,
+    4.6452,
+    3.6277,
+    3.0686,
+    3.045,
+    3.6817,
+    3.1107,
+    3.1988,
+    3.0955,
+    3.1989,
+    3.0563,
+    3.0805,
+    3.0953,
+    2.7651,
+    2.9679,
+    8.3715,
+    3.2398,
+    4.5961,
+    8.6333,
+    11.1626,
+    3.4662,
+    21.2741,
+    9.6479,
+    3.5172,
+    5.4235,
+    4.5235,
+    4.06,
+    4.7982,
+    5.8887,
+    11.0312,
+    10.7238,
+    8.4328,
+    9.0394,
+    10.2224,
+    4.867,
+    4.3876
+  ],
+  "configuration": {
+    "batch_size": 32,
+    "entity_cache": true,
+    "batch_dedup": true
+  },
+  "instrumentation_sha256": "142166d60dbe677c255d134b3796c71caed2ee6daa0f9c94edd8b969588b48af",
+  "timing_limits": "Session before_commit to after_commit includes any remaining ORM flush plus actual transaction commit. It is not isolated filesystem fsync. SQL execution times overlap this scope where flushed at commit. Do not add overlapping timers. Pydantic/authentication/Python persistence outside measured SQL remain in request residual.",
+  "summary": {
+    "mode": "offline_pcap",
+    "retained_observation_counts": {
+      "packet_metadata": 1987
+    },
+    "protocol_observation_counts": {
+      "TCP": 1967,
+      "UDP": 20
+    },
+    "receipts_per_second_last_60s": 33.11666666666667,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 21,
+    "detections_retained": 1,
+    "incidents_retained": 1,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "findings": [
+    {
+      "category": "observed_remote_ip_fanout",
+      "first_ns": 1796965220774581900,
+      "last_ns": 1796965233648868300,
+      "evidence": {
+        "detector_id": "remote_ip_fanout",
+        "detector_version": "1",
+        "evidence_source": "packet_metadata",
+        "category": "observed_remote_ip_fanout",
+        "severity": "informational",
+        "severity_semantics": "Investigation cue, not a calibrated risk or confirmed attack",
+        "supporting_observations": [
+          "8be33cd5-3b8a-56a2-b95d-a3d06a1a549b",
+          "f441083a-1d11-534d-bd41-b1321b82c41e",
+          "8afdb634-2f22-5eb6-8b13-63a93e73512b",
+          "9fafe86e-58a7-5433-8c7d-dec658e99a5f",
+          "efc1a9f5-d879-5c87-accd-4f2bee34331d",
+          "f670962d-77a9-52d3-b079-34a8b5c1d4c3",
+          "0c062f03-746c-585b-9e80-371d7f4d5ea2",
+          "298869ec-aaa1-587f-8aef-70d01d292a8d",
+          "71a6fd31-ff71-590c-9675-1e4261d2f380",
+          "f822363e-cf85-5fd5-8c68-b74832e66a33",
+          "bccd47f8-535c-5728-8590-dff39ac91883",
+          "b2d3ae03-1fa8-52d6-aae5-6694d9a372df",
+          "014095ea-f9e1-5b0c-b1ad-8287f4a376a4",
+          "09a26a10-f50d-5330-a3ae-d977ff4f8cb4",
+          "206fb278-7bd9-52e5-b89d-06eec3400260",
+          "78946a87-7bf8-563e-8f33-a00df8bf1bb0",
+          "1c7d3c7e-d760-544a-8f81-ed9fff64955e",
+          "77fd3b0e-7754-52f8-9bbc-8e35d11ea11a",
+          "86155a66-e108-5fba-91d7-9a04e5b9a4aa",
+          "b472949d-5bda-5cb4-9317-b64ed1ef2273",
+          "5acb3388-42c1-5c58-af43-b3ee01d5e84f",
+          "b9191f82-984a-5201-8f58-50ba716556e5",
+          "27fff877-91d9-586f-95c0-43b7364d1825",
+          "fcc1a6a6-cb8d-5dd0-8c5e-f27cf1762edd",
+          "7f685fd7-0657-5476-978a-1dc821cdca9e",
+          "2171e22c-1da2-5ad0-9443-c1eb1e2d79e3",
+          "87e8015a-245f-5995-b996-b0077a3f3324",
+          "86c6eba0-a82f-5fd6-87ed-92b2570eaa39",
+          "799c5d50-41c3-5e17-a5e8-11624ab9a428",
+          "d19f20d2-fbbd-58f2-8353-b8ee2ee7758e",
+          "3777cdcf-deaa-5a65-ab46-6a45796f5db3",
+          "b4e65bdf-5c2a-53b4-8230-5aa7a92ef46e"
+        ],
+        "sensor_id": "f719398b-1d21-4c98-9a1a-3ee57ce1e48e",
+        "timestamp_ns": 1796965233648868300,
+        "qualification": "experimental_heuristic",
+        "verification_status": "unverified",
+        "explanation": "At least 21 distinct remote IPs in retained causal observations within 60 seconds; threshold 20. Shared services and benign parallel activity can trigger this.",
+        "observed_distinct_peer_lower_bound": 21,
+        "history_sample_capped": false,
+        "ground_truth_label": null,
+        "policy_id": "autoshield_detection_policy_v1",
+        "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+        "finding_class": "informational_network_observation",
+        "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+        "first_decision_time_ns": 1797505074072554900,
+        "first_event_time_reference": "packet_capture_time",
+        "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time",
+        "repeated_supporting_events": 256
+      }
+    }
+  ],
+  "scope": "Actual authenticated ASGI/SQL offline packet metadata path only; request and per-event units separate. No live transport, model or security accuracy claim."
+}

@@ -1,0 +1,317 @@
+{
+  "samples": [
+    {
+      "batch_rows": 1,
+      "index": 0,
+      "client_json_http_asgi_response_ns": 24044100,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 13940600,
+        "raw_flow_validation_and_native16_transform": 101200,
+        "estimator_preprocessing_and_inference": 2517200,
+        "threshold_decision": 7400,
+        "evidence_transaction_including_commit": 3669300,
+        "handler_until_response_construction": 20328900
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 1,
+      "client_json_http_asgi_response_ns": 21397600,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 11696300,
+        "raw_flow_validation_and_native16_transform": 65300,
+        "estimator_preprocessing_and_inference": 2280900,
+        "threshold_decision": 6300,
+        "evidence_transaction_including_commit": 4199500,
+        "handler_until_response_construction": 18346800
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 2,
+      "client_json_http_asgi_response_ns": 23102700,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 12760600,
+        "raw_flow_validation_and_native16_transform": 97800,
+        "estimator_preprocessing_and_inference": 3429700,
+        "threshold_decision": 6600,
+        "evidence_transaction_including_commit": 3769800,
+        "handler_until_response_construction": 20166500
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 3,
+      "client_json_http_asgi_response_ns": 26060200,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 14122500,
+        "raw_flow_validation_and_native16_transform": 89600,
+        "estimator_preprocessing_and_inference": 4151300,
+        "threshold_decision": 6300,
+        "evidence_transaction_including_commit": 4336000,
+        "handler_until_response_construction": 22801300
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 4,
+      "client_json_http_asgi_response_ns": 28872200,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 17523300,
+        "raw_flow_validation_and_native16_transform": 93900,
+        "estimator_preprocessing_and_inference": 3505300,
+        "threshold_decision": 7600,
+        "evidence_transaction_including_commit": 4109300,
+        "handler_until_response_construction": 25340300
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 5,
+      "client_json_http_asgi_response_ns": 23968600,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 14515700,
+        "raw_flow_validation_and_native16_transform": 72300,
+        "estimator_preprocessing_and_inference": 2618400,
+        "threshold_decision": 6200,
+        "evidence_transaction_including_commit": 3563400,
+        "handler_until_response_construction": 20867400
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 6,
+      "client_json_http_asgi_response_ns": 25047000,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 15433700,
+        "raw_flow_validation_and_native16_transform": 84900,
+        "estimator_preprocessing_and_inference": 2602800,
+        "threshold_decision": 6500,
+        "evidence_transaction_including_commit": 3913800,
+        "handler_until_response_construction": 22142000
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 7,
+      "client_json_http_asgi_response_ns": 31082200,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 20090400,
+        "raw_flow_validation_and_native16_transform": 82000,
+        "estimator_preprocessing_and_inference": 3034600,
+        "threshold_decision": 6700,
+        "evidence_transaction_including_commit": 3672800,
+        "handler_until_response_construction": 26975300
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 8,
+      "client_json_http_asgi_response_ns": 26452500,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 16568800,
+        "raw_flow_validation_and_native16_transform": 66700,
+        "estimator_preprocessing_and_inference": 2562700,
+        "threshold_decision": 5400,
+        "evidence_transaction_including_commit": 3516000,
+        "handler_until_response_construction": 22808200
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 9,
+      "client_json_http_asgi_response_ns": 33341900,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 14461800,
+        "raw_flow_validation_and_native16_transform": 89500,
+        "estimator_preprocessing_and_inference": 3238700,
+        "threshold_decision": 5900,
+        "evidence_transaction_including_commit": 12541700,
+        "handler_until_response_construction": 30430200
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 1,
+      "index": 10,
+      "client_json_http_asgi_response_ns": 27632900,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 17033400,
+        "raw_flow_validation_and_native16_transform": 74700,
+        "estimator_preprocessing_and_inference": 2973400,
+        "threshold_decision": 6300,
+        "evidence_transaction_including_commit": 3852900,
+        "handler_until_response_construction": 24031900
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 0,
+      "client_json_http_asgi_response_ns": 30283900,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 16022000,
+        "raw_flow_validation_and_native16_transform": 1057500,
+        "estimator_preprocessing_and_inference": 3494900,
+        "threshold_decision": 7500,
+        "evidence_transaction_including_commit": 4345700,
+        "handler_until_response_construction": 25014900
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 1,
+      "client_json_http_asgi_response_ns": 24448200,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 12183600,
+        "raw_flow_validation_and_native16_transform": 834100,
+        "estimator_preprocessing_and_inference": 2760400,
+        "threshold_decision": 5400,
+        "evidence_transaction_including_commit": 3616000,
+        "handler_until_response_construction": 19467600
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 2,
+      "client_json_http_asgi_response_ns": 22776300,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 11757000,
+        "raw_flow_validation_and_native16_transform": 721700,
+        "estimator_preprocessing_and_inference": 2421100,
+        "threshold_decision": 6200,
+        "evidence_transaction_including_commit": 3647600,
+        "handler_until_response_construction": 18636800
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 3,
+      "client_json_http_asgi_response_ns": 21602000,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 10588500,
+        "raw_flow_validation_and_native16_transform": 690900,
+        "estimator_preprocessing_and_inference": 2301200,
+        "threshold_decision": 5300,
+        "evidence_transaction_including_commit": 3923000,
+        "handler_until_response_construction": 17608400
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 4,
+      "client_json_http_asgi_response_ns": 21333400,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 11061600,
+        "raw_flow_validation_and_native16_transform": 678600,
+        "estimator_preprocessing_and_inference": 2292900,
+        "threshold_decision": 5200,
+        "evidence_transaction_including_commit": 3498900,
+        "handler_until_response_construction": 17603300
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 5,
+      "client_json_http_asgi_response_ns": 20676900,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 10562400,
+        "raw_flow_validation_and_native16_transform": 658400,
+        "estimator_preprocessing_and_inference": 2334100,
+        "threshold_decision": 5200,
+        "evidence_transaction_including_commit": 3454600,
+        "handler_until_response_construction": 17081400
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 6,
+      "client_json_http_asgi_response_ns": 21040900,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 10595000,
+        "raw_flow_validation_and_native16_transform": 682300,
+        "estimator_preprocessing_and_inference": 2241700,
+        "threshold_decision": 5100,
+        "evidence_transaction_including_commit": 3580900,
+        "handler_until_response_construction": 17268300
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 7,
+      "client_json_http_asgi_response_ns": 21531900,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 11220700,
+        "raw_flow_validation_and_native16_transform": 674700,
+        "estimator_preprocessing_and_inference": 2284600,
+        "threshold_decision": 5600,
+        "evidence_transaction_including_commit": 3507000,
+        "handler_until_response_construction": 17760700
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 8,
+      "client_json_http_asgi_response_ns": 22352400,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 11695900,
+        "raw_flow_validation_and_native16_transform": 856300,
+        "estimator_preprocessing_and_inference": 2286400,
+        "threshold_decision": 5200,
+        "evidence_transaction_including_commit": 3272100,
+        "handler_until_response_construction": 18179800
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 9,
+      "client_json_http_asgi_response_ns": 24216800,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 10653300,
+        "raw_flow_validation_and_native16_transform": 959600,
+        "estimator_preprocessing_and_inference": 3401900,
+        "threshold_decision": 5900,
+        "evidence_transaction_including_commit": 3929400,
+        "handler_until_response_construction": 19119500
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    },
+    {
+      "batch_rows": 32,
+      "index": 10,
+      "client_json_http_asgi_response_ns": 22411600,
+      "handler_stages_ns": {
+        "artifact_lookup_and_load": 11964400,
+        "raw_flow_validation_and_native16_transform": 673400,
+        "estimator_preprocessing_and_inference": 2349100,
+        "threshold_decision": 5000,
+        "evidence_transaction_including_commit": 3443900,
+        "handler_until_response_construction": 18514900
+      },
+      "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe"
+    }
+  ],
+  "warm_p95_client_ms": {
+    "1": 32.325035,
+    "32": 24.34407
+  },
+  "scope": "Actual raw completed-flow API input and audit commit. First request vs subsequent process/filesystem warm requests; model reload each request. Initialized-app first request is not OS/process cold boot. TestClient ASGI transport is not real network TLS or live alert delivery. Packet-to-flow construction and Pi unmeasured here. No labels supplied to inference."
+}

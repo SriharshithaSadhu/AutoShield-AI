@@ -1,0 +1,340 @@
+{
+  "job_id": "f0e1c503-fb5e-458a-a1f1-542fee524f5c",
+  "state": "completed",
+  "candidate_count": 2,
+  "result": {
+    "protocol_sha256": "c5b7332f3bf6b53e14355d115a649e3e65285afd9f2057468f18a045bc8d087a",
+    "dataset_manifest_sha256": "c62bc443645a2445b9093837ce258923824d2fe293d8987e0d8d3354e4d7ce54",
+    "selection_lock_sha256": "345abdfe1ac8aa140a4906d484c2b5c10034fcf021e7574784862fc26ba1b2d8",
+    "results": [
+      {
+        "name": "interpretable_43",
+        "threshold": 0.7476148782724783,
+        "evaluation": {
+          "rows": 3073,
+          "benign": 1524,
+          "attacks": 1549,
+          "fp": 10,
+          "tp": 1511,
+          "fpr": 0.006561679790026247,
+          "recall": 0.9754680438992899,
+          "precision": 0.9934253780407627,
+          "f1": 0.9843648208469056,
+          "worst_supported_10block_fpr": 0.020833333333333332,
+          "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+          "family_recall": {
+            "From_malicious-To_benign-Discovery": {
+              "rows": 1549,
+              "recall": 0.9754680438992899
+            }
+          }
+        },
+        "artifact": "interpretable_43.joblib",
+        "artifact_sha256": "c88ae01d4a8ecfb3992b4c2449b994c68790c12751ecf74d2c61fed71da15ffb",
+        "model_bytes": 1386,
+        "cached_feature_array_preprocessing_p95_ms_per_row": 7.370639771369744e-07,
+        "inference_p95_ms_per_row": 0.000872281159990577,
+        "reload_scores_identical": true,
+        "observed_operating_compliance": false,
+        "qualification": "NO QUALIFIED CANDIDATE: same-source subset only; no independent network or live arrival validation",
+        "selection": {
+          "config": {
+            "trees": 32,
+            "depth": 5,
+            "features": 16,
+            "balanced": 1
+          },
+          "metrics": {
+            "weighted_f1": 0.9899883391684098,
+            "macro_f1": 0.9893772669318035,
+            "top_label_ece": 0.006419195401313093,
+            "p95_latency_ms_per_row": 0.0019798584145427614,
+            "serialized_size_mb": 0.0013227462768554688,
+            "mean_fit_seconds": 0.06064370000967756
+          },
+          "feasibility": {
+            "feasible": false,
+            "normalized_violations": {
+              "recall": 0,
+              "fpr": 1.6942074539739562,
+              "size": 0,
+              "latency": 0
+            }
+          },
+          "selection": {
+            "rows": 3602,
+            "benign": 2227,
+            "attacks": 1375,
+            "fp": 6,
+            "tp": 1345,
+            "fpr": 0.002694207453973956,
+            "recall": 0.9781818181818182,
+            "precision": 0.9955588452997779,
+            "f1": 0.986793837123991,
+            "worst_supported_10block_fpr": 0.047619047619047616,
+            "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+            "family_recall": {
+              "From_malicious-To_benign-Discovery": {
+                "rows": 1375,
+                "recall": 0.9781818181818182
+              }
+            }
+          },
+          "partial_auc": 0.9869245967229849,
+          "threshold": 0.7178061760130634,
+          "selection_operating_policy": "Train-tail benign maximum; selection feasibility at this threshold, not 0.5",
+          "fit_s": 0.06064370000967756,
+          "candidate_wall_s": 0.16379700000106823,
+          "ordinal": 0
+        }
+      },
+      {
+        "name": "fixed_tree_43",
+        "threshold": 0.7523384823944904,
+        "evaluation": {
+          "rows": 3073,
+          "benign": 1524,
+          "attacks": 1549,
+          "fp": 5,
+          "tp": 1513,
+          "fpr": 0.0032808398950131233,
+          "recall": 0.9767591994835377,
+          "precision": 0.9967061923583662,
+          "f1": 0.9866318878382785,
+          "worst_supported_10block_fpr": 0.007042253521126761,
+          "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+          "family_recall": {
+            "From_malicious-To_benign-Discovery": {
+              "rows": 1549,
+              "recall": 0.9767591994835377
+            }
+          }
+        },
+        "artifact": "fixed_tree_43.joblib",
+        "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe",
+        "model_bytes": 18515,
+        "cached_feature_array_preprocessing_p95_ms_per_row": 7.484557164370461e-07,
+        "inference_p95_ms_per_row": 0.018758506344623272,
+        "reload_scores_identical": true,
+        "observed_operating_compliance": false,
+        "qualification": "NO QUALIFIED CANDIDATE: same-source subset only; no independent network or live arrival validation",
+        "selection": {
+          "config": {
+            "trees": 32,
+            "depth": 5,
+            "features": 16,
+            "balanced": 1
+          },
+          "metrics": {
+            "weighted_f1": 0.9975025935689699,
+            "macro_f1": 0.9973558729301926,
+            "top_label_ece": 0.008783328512876769,
+            "p95_latency_ms_per_row": 0.0034203636868041613,
+            "serialized_size_mb": 0.017655372619628906,
+            "mean_fit_seconds": 0.10142140000243671
+          },
+          "feasibility": {
+            "feasible": false,
+            "normalized_violations": {
+              "recall": 0,
+              "fpr": 2.5922766052986077,
+              "size": 0,
+              "latency": 0
+            }
+          },
+          "selection": {
+            "rows": 3602,
+            "benign": 2227,
+            "attacks": 1375,
+            "fp": 8,
+            "tp": 1374,
+            "fpr": 0.003592276605298608,
+            "recall": 0.9992727272727273,
+            "precision": 0.9942112879884226,
+            "f1": 0.9967355821545159,
+            "worst_supported_10block_fpr": 0.047619047619047616,
+            "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+            "family_recall": {
+              "From_malicious-To_benign-Discovery": {
+                "rows": 1375,
+                "recall": 0.9992727272727273
+              }
+            }
+          },
+          "partial_auc": 0.9937671843637049,
+          "threshold": 0.7127215847042239,
+          "selection_operating_policy": "Train-tail benign maximum; selection feasibility at this threshold, not 0.5",
+          "fit_s": 0.10142140000243671,
+          "candidate_wall_s": 0.22616009999183007,
+          "ordinal": 0
+        }
+      }
+    ],
+    "searches": [
+      {
+        "name": "interpretable_43",
+        "unique_fits": 1,
+        "fit_attempts": 1,
+        "duplicate_proposals": 0,
+        "records": [
+          {
+            "config": {
+              "trees": 32,
+              "depth": 5,
+              "features": 16,
+              "balanced": 1
+            },
+            "metrics": {
+              "weighted_f1": 0.9899883391684098,
+              "macro_f1": 0.9893772669318035,
+              "top_label_ece": 0.006419195401313093,
+              "p95_latency_ms_per_row": 0.0019798584145427614,
+              "serialized_size_mb": 0.0013227462768554688,
+              "mean_fit_seconds": 0.06064370000967756
+            },
+            "feasibility": {
+              "feasible": false,
+              "normalized_violations": {
+                "recall": 0,
+                "fpr": 1.6942074539739562,
+                "size": 0,
+                "latency": 0
+              }
+            },
+            "selection": {
+              "rows": 3602,
+              "benign": 2227,
+              "attacks": 1375,
+              "fp": 6,
+              "tp": 1345,
+              "fpr": 0.002694207453973956,
+              "recall": 0.9781818181818182,
+              "precision": 0.9955588452997779,
+              "f1": 0.986793837123991,
+              "worst_supported_10block_fpr": 0.047619047619047616,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "From_malicious-To_benign-Discovery": {
+                  "rows": 1375,
+                  "recall": 0.9781818181818182
+                }
+              }
+            },
+            "partial_auc": 0.9869245967229849,
+            "threshold": 0.7178061760130634,
+            "selection_operating_policy": "Train-tail benign maximum; selection feasibility at this threshold, not 0.5",
+            "fit_s": 0.06064370000967756,
+            "candidate_wall_s": 0.16379700000106823,
+            "ordinal": 0
+          }
+        ],
+        "winner_ordinal": 0
+      },
+      {
+        "name": "fixed_tree_43",
+        "unique_fits": 1,
+        "fit_attempts": 1,
+        "duplicate_proposals": 0,
+        "records": [
+          {
+            "config": {
+              "trees": 32,
+              "depth": 5,
+              "features": 16,
+              "balanced": 1
+            },
+            "metrics": {
+              "weighted_f1": 0.9975025935689699,
+              "macro_f1": 0.9973558729301926,
+              "top_label_ece": 0.008783328512876769,
+              "p95_latency_ms_per_row": 0.0034203636868041613,
+              "serialized_size_mb": 0.017655372619628906,
+              "mean_fit_seconds": 0.10142140000243671
+            },
+            "feasibility": {
+              "feasible": false,
+              "normalized_violations": {
+                "recall": 0,
+                "fpr": 2.5922766052986077,
+                "size": 0,
+                "latency": 0
+              }
+            },
+            "selection": {
+              "rows": 3602,
+              "benign": 2227,
+              "attacks": 1375,
+              "fp": 8,
+              "tp": 1374,
+              "fpr": 0.003592276605298608,
+              "recall": 0.9992727272727273,
+              "precision": 0.9942112879884226,
+              "f1": 0.9967355821545159,
+              "worst_supported_10block_fpr": 0.047619047619047616,
+              "window_definition": "Ten chronological sample blocks, each requiring >=20 benign samples. Not fixed-duration capture windows.",
+              "family_recall": {
+                "From_malicious-To_benign-Discovery": {
+                  "rows": 1375,
+                  "recall": 0.9992727272727273
+                }
+              }
+            },
+            "partial_auc": 0.9937671843637049,
+            "threshold": 0.7127215847042239,
+            "selection_operating_policy": "Train-tail benign maximum; selection feasibility at this threshold, not 0.5",
+            "fit_s": 0.10142140000243671,
+            "candidate_wall_s": 0.22616009999183007,
+            "ordinal": 0
+          }
+        ],
+        "winner_ordinal": 0
+      }
+    ],
+    "job_options": {
+      "algorithm": "fixed_reference_bank",
+      "dataset": "registered_native",
+      "telemetry_profile": "autoshield_native16_v1",
+      "native_dataset_id": "c62bc443645a2445b9093837ce258923824d2fe293d8987e0d8d3354e4d7ce54",
+      "candidate_budget": 2,
+      "fit_rows": 5000,
+      "validation_rows": 2000,
+      "seed": 43,
+      "runtime_budget_s": 120,
+      "memory_budget_mib": 768,
+      "classifiers": [
+        "extra_trees"
+      ],
+      "feature_min": 8,
+      "feature_max": 16,
+      "constraints": {
+        "min_recall": 0.5,
+        "max_fpr": 0.001,
+        "max_model_mib": 1.5,
+        "max_batch_p95_ms_per_row": 5
+      }
+    },
+    "wall_s": 1.9274472999968566,
+    "scope": "Native training-serving integration diagnostic; not a new independent study",
+    "algorithm": "fixed_reference_bank",
+    "representation": "autoshield_native16_v1",
+    "qualification": "NO QUALIFIED CANDIDATE",
+    "rejection_reasons": [
+      "Previously scored same-device development data",
+      "Collector-arrival validation and independent validation absent"
+    ],
+    "native_artifact_subdirectory": "native_f0e1c503-fb5e-458a-a1f1-542fee524f5c",
+    "execution": {
+      "mode": "isolated_process",
+      "worker_pid": 2300,
+      "api_pid": 24136,
+      "return_code": 0,
+      "wall_s": 7.238605699996697,
+      "sampled_peak_rss_bytes": 155009024,
+      "sampled_cpu_s": 5.21875,
+      "priority": "below_normal",
+      "stop_reason": null,
+      "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+    }
+  },
+  "scope": "Actual authenticated API and process-isolated native job; previously scored development data only. No independent evaluation."
+}

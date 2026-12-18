@@ -1,0 +1,482 @@
+{
+  "jobs": [
+    {
+      "id": "0c18dc52-6ea2-4c9d-bb89-df18d17a39b8",
+      "state": "completed",
+      "algorithm": "fixed_reference_bank",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 19320,
+        "api_pid": 4528,
+        "return_code": 0,
+        "wall_s": 6.0436679999984335,
+        "sampled_peak_rss_bytes": 156983296,
+        "sampled_cpu_s": 4.234375,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "53b91cd6753619bd02e766be3e3ee9a130de5e71ed53a118edc7d1c39c6def17",
+      "calibration_lock_sha256": "b5852b12e46f023e45885a4636e4e4bdafa8c84b4d94d30c11e75c87e30b474f",
+      "selected_ordinal": 0,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "interpretable_42",
+          "artifact_sha256": "3422ac9e071f1ca0ec8cb862fc3b55bb6789757bb125dae90ef54fc50f955881",
+          "threshold": 0.7476148782724786,
+          "recall": 0.9754680438992899,
+          "fpr": 0.006561679790026247
+        },
+        {
+          "name": "fixed_tree_42",
+          "artifact_sha256": "275f77a017cf979fb2d9f0cb12fd111c3d32fdda39561fbc05cb560283783c10",
+          "threshold": 0.7772825464701547,
+          "recall": 0.9709489993544222,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "cf4b5db5-da53-4350-953e-dd8a7cc256c8",
+      "state": "completed",
+      "algorithm": "fixed_reference_bank",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 19756,
+        "api_pid": 10660,
+        "return_code": 0,
+        "wall_s": 6.475172899998142,
+        "sampled_peak_rss_bytes": 155471872,
+        "sampled_cpu_s": 4.8125,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "53b91cd6753619bd02e766be3e3ee9a130de5e71ed53a118edc7d1c39c6def17",
+      "calibration_lock_sha256": "b5852b12e46f023e45885a4636e4e4bdafa8c84b4d94d30c11e75c87e30b474f",
+      "selected_ordinal": 0,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "interpretable_42",
+          "artifact_sha256": "3422ac9e071f1ca0ec8cb862fc3b55bb6789757bb125dae90ef54fc50f955881",
+          "threshold": 0.7476148782724786,
+          "recall": 0.9754680438992899,
+          "fpr": 0.006561679790026247
+        },
+        {
+          "name": "fixed_tree_42",
+          "artifact_sha256": "275f77a017cf979fb2d9f0cb12fd111c3d32fdda39561fbc05cb560283783c10",
+          "threshold": 0.7772825464701547,
+          "recall": 0.9709489993544222,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "af512e06-5efc-4663-a24a-78abf7d09e29",
+      "state": "completed",
+      "algorithm": "mopso",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 14892,
+        "api_pid": 10660,
+        "return_code": 0,
+        "wall_s": 6.584627200005343,
+        "sampled_peak_rss_bytes": 156647424,
+        "sampled_cpu_s": 4.90625,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "e1a72482dc7c8d9dd3a8eae977462abc6e3a3c17cb9adf90056907bb3a9e1a99",
+      "calibration_lock_sha256": "44c3fda0cb2e7171c33c9b7c18112b742c8baa974ad64ec2ae44efd5c3edd3db",
+      "selected_ordinal": 1,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "mopso_42",
+          "artifact_sha256": "97af758ca08e30ae76a5e88bd185a7f2ed60b1153177690e6f021bb32b02785f",
+          "threshold": 0.7013254154195697,
+          "recall": 0.9767591994835377,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "536b0957-b5e1-4774-9ea2-66c16f0dfc4d",
+      "state": "completed",
+      "algorithm": "random",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 24844,
+        "api_pid": 10660,
+        "return_code": 0,
+        "wall_s": 6.3516321000061,
+        "sampled_peak_rss_bytes": 156299264,
+        "sampled_cpu_s": 4.4375,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "702f917e796efe4b05accd289de9c65f7b6274b97952a9beadd4f58ff2c622da",
+      "calibration_lock_sha256": "7e1c6a570f1f31eca3d91a67ed070dfb0b8079a8c9cfe8c152e8ee8dfdac457d",
+      "selected_ordinal": 1,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "random_42",
+          "artifact_sha256": "97af758ca08e30ae76a5e88bd185a7f2ed60b1153177690e6f021bb32b02785f",
+          "threshold": 0.7013254154195697,
+          "recall": 0.9767591994835377,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "74a6eb99-975c-48cf-9ca4-c14afe452b59",
+      "state": "cancelled",
+      "algorithm": "mopso",
+      "seed": 42,
+      "budget": 16,
+      "completed_candidates": 0,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 21292,
+        "api_pid": 10660,
+        "return_code": 1,
+        "wall_s": 0.24834829999599606,
+        "sampled_peak_rss_bytes": 8454144,
+        "sampled_cpu_s": 0.015625,
+        "priority": "below_normal",
+        "stop_reason": "cancel_requested",
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": null,
+      "calibration_lock_sha256": null,
+      "selected_ordinal": null,
+      "qualification": null,
+      "models": []
+    },
+    {
+      "id": "4be2c144-64a6-4e08-90a6-2124ae2797fb",
+      "state": "completed",
+      "algorithm": "fixed_reference_bank",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 17752,
+        "api_pid": 11388,
+        "return_code": 0,
+        "wall_s": 5.731074299997999,
+        "sampled_peak_rss_bytes": 158384128,
+        "sampled_cpu_s": 4.28125,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "53b91cd6753619bd02e766be3e3ee9a130de5e71ed53a118edc7d1c39c6def17",
+      "calibration_lock_sha256": "629ea5c17feae853a9fba3a70bb6ea5de202999909cf73c94f01cb8d5960f049",
+      "selected_ordinal": 0,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "interpretable_42",
+          "artifact_sha256": "3422ac9e071f1ca0ec8cb862fc3b55bb6789757bb125dae90ef54fc50f955881",
+          "threshold": 0.7476148782724786,
+          "recall": 0.9754680438992899,
+          "fpr": 0.006561679790026247
+        },
+        {
+          "name": "fixed_tree_42",
+          "artifact_sha256": "275f77a017cf979fb2d9f0cb12fd111c3d32fdda39561fbc05cb560283783c10",
+          "threshold": 0.7772825464701547,
+          "recall": 0.9709489993544222,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "28020142-2a48-43c7-a94a-f98b9955cc1f",
+      "state": "completed",
+      "algorithm": "fixed_reference_bank",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 11664,
+        "api_pid": 6480,
+        "return_code": 0,
+        "wall_s": 5.876859500000137,
+        "sampled_peak_rss_bytes": 154308608,
+        "sampled_cpu_s": 4.203125,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "53b91cd6753619bd02e766be3e3ee9a130de5e71ed53a118edc7d1c39c6def17",
+      "calibration_lock_sha256": "b5852b12e46f023e45885a4636e4e4bdafa8c84b4d94d30c11e75c87e30b474f",
+      "selected_ordinal": 0,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "interpretable_42",
+          "artifact_sha256": "3422ac9e071f1ca0ec8cb862fc3b55bb6789757bb125dae90ef54fc50f955881",
+          "threshold": 0.7476148782724786,
+          "recall": 0.9754680438992899,
+          "fpr": 0.006561679790026247
+        },
+        {
+          "name": "fixed_tree_42",
+          "artifact_sha256": "275f77a017cf979fb2d9f0cb12fd111c3d32fdda39561fbc05cb560283783c10",
+          "threshold": 0.7772825464701547,
+          "recall": 0.9709489993544222,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "bb4c7e32-6a7c-48bf-80fc-b8b80d2fcce6",
+      "state": "completed",
+      "algorithm": "mopso",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 5012,
+        "api_pid": 6480,
+        "return_code": 0,
+        "wall_s": 5.474847300007241,
+        "sampled_peak_rss_bytes": 154710016,
+        "sampled_cpu_s": 4.09375,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "e1a72482dc7c8d9dd3a8eae977462abc6e3a3c17cb9adf90056907bb3a9e1a99",
+      "calibration_lock_sha256": "44c3fda0cb2e7171c33c9b7c18112b742c8baa974ad64ec2ae44efd5c3edd3db",
+      "selected_ordinal": 1,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "mopso_42",
+          "artifact_sha256": "97af758ca08e30ae76a5e88bd185a7f2ed60b1153177690e6f021bb32b02785f",
+          "threshold": 0.7013254154195697,
+          "recall": 0.9767591994835377,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "d00293fb-ca0b-40ab-b99e-aab5b7096fbc",
+      "state": "completed",
+      "algorithm": "random",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 19332,
+        "api_pid": 6480,
+        "return_code": 0,
+        "wall_s": 5.964244799994049,
+        "sampled_peak_rss_bytes": 154279936,
+        "sampled_cpu_s": 4.3125,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "702f917e796efe4b05accd289de9c65f7b6274b97952a9beadd4f58ff2c622da",
+      "calibration_lock_sha256": "7e1c6a570f1f31eca3d91a67ed070dfb0b8079a8c9cfe8c152e8ee8dfdac457d",
+      "selected_ordinal": 1,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "random_42",
+          "artifact_sha256": "97af758ca08e30ae76a5e88bd185a7f2ed60b1153177690e6f021bb32b02785f",
+          "threshold": 0.7013254154195697,
+          "recall": 0.9767591994835377,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "a8b8f178-4eb5-40a1-a38c-e8723113617e",
+      "state": "completed",
+      "algorithm": "fixed_reference_bank",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 17376,
+        "api_pid": 7112,
+        "return_code": 0,
+        "wall_s": 6.222786999991513,
+        "sampled_peak_rss_bytes": 156164096,
+        "sampled_cpu_s": 4.21875,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "53b91cd6753619bd02e766be3e3ee9a130de5e71ed53a118edc7d1c39c6def17",
+      "calibration_lock_sha256": "b5852b12e46f023e45885a4636e4e4bdafa8c84b4d94d30c11e75c87e30b474f",
+      "selected_ordinal": 0,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "interpretable_42",
+          "artifact_sha256": "3422ac9e071f1ca0ec8cb862fc3b55bb6789757bb125dae90ef54fc50f955881",
+          "threshold": 0.7476148782724786,
+          "recall": 0.9754680438992899,
+          "fpr": 0.006561679790026247
+        },
+        {
+          "name": "fixed_tree_42",
+          "artifact_sha256": "275f77a017cf979fb2d9f0cb12fd111c3d32fdda39561fbc05cb560283783c10",
+          "threshold": 0.7772825464701547,
+          "recall": 0.9709489993544222,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "791ebf21-5c8f-46b6-bed9-f453d4ddbc50",
+      "state": "completed",
+      "algorithm": "mopso",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 19320,
+        "api_pid": 7112,
+        "return_code": 0,
+        "wall_s": 5.39446220001264,
+        "sampled_peak_rss_bytes": 155410432,
+        "sampled_cpu_s": 4.0,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "e1a72482dc7c8d9dd3a8eae977462abc6e3a3c17cb9adf90056907bb3a9e1a99",
+      "calibration_lock_sha256": "44c3fda0cb2e7171c33c9b7c18112b742c8baa974ad64ec2ae44efd5c3edd3db",
+      "selected_ordinal": 1,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "mopso_42",
+          "artifact_sha256": "97af758ca08e30ae76a5e88bd185a7f2ed60b1153177690e6f021bb32b02785f",
+          "threshold": 0.7013254154195697,
+          "recall": 0.9767591994835377,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "07efd354-817e-4e86-9cae-e5b199948d3f",
+      "state": "completed",
+      "algorithm": "random",
+      "seed": 42,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 9612,
+        "api_pid": 7112,
+        "return_code": 0,
+        "wall_s": 6.386391300009564,
+        "sampled_peak_rss_bytes": 154804224,
+        "sampled_cpu_s": 4.6875,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "702f917e796efe4b05accd289de9c65f7b6274b97952a9beadd4f58ff2c622da",
+      "calibration_lock_sha256": "7e1c6a570f1f31eca3d91a67ed070dfb0b8079a8c9cfe8c152e8ee8dfdac457d",
+      "selected_ordinal": 1,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "random_42",
+          "artifact_sha256": "97af758ca08e30ae76a5e88bd185a7f2ed60b1153177690e6f021bb32b02785f",
+          "threshold": 0.7013254154195697,
+          "recall": 0.9767591994835377,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    },
+    {
+      "id": "f0e1c503-fb5e-458a-a1f1-542fee524f5c",
+      "state": "completed",
+      "algorithm": "fixed_reference_bank",
+      "seed": 43,
+      "budget": 2,
+      "completed_candidates": 2,
+      "error": null,
+      "execution": {
+        "mode": "isolated_process",
+        "worker_pid": 2300,
+        "api_pid": 24136,
+        "return_code": 0,
+        "wall_s": 7.238605699996697,
+        "sampled_peak_rss_bytes": 155009024,
+        "sampled_cpu_s": 5.21875,
+        "priority": "below_normal",
+        "stop_reason": null,
+        "budget_scope": "100ms sampled aggregate owned process-tree RSS and wall watchdog; not an OS hard memory cap"
+      },
+      "selection_lock_sha256": "345abdfe1ac8aa140a4906d484c2b5c10034fcf021e7574784862fc26ba1b2d8",
+      "calibration_lock_sha256": null,
+      "selected_ordinal": null,
+      "qualification": "NO QUALIFIED CANDIDATE",
+      "models": [
+        {
+          "name": "interpretable_43",
+          "artifact_sha256": "c88ae01d4a8ecfb3992b4c2449b994c68790c12751ecf74d2c61fed71da15ffb",
+          "threshold": 0.7476148782724783,
+          "recall": 0.9754680438992899,
+          "fpr": 0.006561679790026247
+        },
+        {
+          "name": "fixed_tree_43",
+          "artifact_sha256": "63b2f80b30489726c1ccf23678a64a0043f62ef13f4100279331f6be3db111fe",
+          "threshold": 0.7523384823944904,
+          "recall": 0.9767591994835377,
+          "fpr": 0.0032808398950131233
+        }
+      ]
+    }
+  ],
+  "completed_native_candidate_fits": 24,
+  "scope": "All saved owned native UI/API integration databases only; repeated experiments on previously scored development. Engineering fixture fits excluded. No independent validation, optimizer superiority or live qualification."
+}

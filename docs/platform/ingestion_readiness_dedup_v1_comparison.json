@@ -1,0 +1,215 @@
+{
+  "order": "off / on / on / off",
+  "queue_and_workload": "Same resolution-priority 320+32 slots, collector256, flowcap32, frozen Window12, fixed thresholds and owned benign traffic schedule",
+  "trials": [
+    {
+      "order": 1,
+      "entity_cache": true,
+      "batch_dedup": false,
+      "timed_out": false,
+      "execution_status": "completed_measured_trial",
+      "exit_code": 0,
+      "background_cpu_percent_before": 9.7,
+      "report": "ingestion_readiness_dedup_v1_1.json",
+      "readiness": {
+        "both_collectors_seconds": 1.187999999994645,
+        "packet_delivery_seconds": 0.375,
+        "probe_start_ns": 1797504569856324300,
+        "probe_end_ns": 1797504570235092500,
+        "probe_datagrams": 6,
+        "packet_delivery_verified": true,
+        "scope": "Owned UDP readiness probes retained in total capture; excluded from scenario workloads by timestamps. Total packet counts include probes."
+      },
+      "parsed": 1977,
+      "reference": 1979,
+      "collector_drops": 0,
+      "raw_drops": 186,
+      "summary_drops": 0,
+      "window_delivery": {
+        "retained_windows": 18,
+        "expected_exported_windows": 18,
+        "complete_delivery_of_exported_windows": true,
+        "summarized_ip_packets": 1977,
+        "partial_windows": 1,
+        "complete_window_end_to_receipt_p95_ms": 2348.3944,
+        "negative_clock_differences": 0,
+        "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+      },
+      "server_p95_ms": 204.52280999452293,
+      "http_p95_ms": 226.89925999875385,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 43646976,
+        "sampled_peak_capture_tree_rss_bytes": 147144704,
+        "sampled_capture_cpu_s": 0.796875,
+        "process_cpu_delta_s": 8.359375,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "shutdown_pending": 0,
+      "shutdown_collector_queue": 0,
+      "finding_categories": [
+        "operational_flow_state_pressure",
+        "observed_remote_ip_fanout",
+        "observed_connection_attempt_burst"
+      ],
+      "missing_evidence": 0,
+      "report_sha256": "78cd959689dd5841a8019c33d2a195a7592aab01ca97c70d42184a78d877bcab"
+    },
+    {
+      "order": 2,
+      "entity_cache": true,
+      "batch_dedup": true,
+      "timed_out": false,
+      "execution_status": "completed_measured_trial",
+      "exit_code": 0,
+      "background_cpu_percent_before": 11.5,
+      "report": "ingestion_readiness_dedup_v1_2.json",
+      "readiness": {
+        "both_collectors_seconds": 1.3280000000086147,
+        "packet_delivery_seconds": 0.4529999999940628,
+        "probe_start_ns": 1797504641175545600,
+        "probe_end_ns": 1797504641629749500,
+        "probe_datagrams": 7,
+        "packet_delivery_verified": true,
+        "scope": "Owned UDP readiness probes retained in total capture; excluded from scenario workloads by timestamps. Total packet counts include probes."
+      },
+      "parsed": 1997,
+      "reference": 2000,
+      "collector_drops": 0,
+      "raw_drops": 211,
+      "summary_drops": 0,
+      "window_delivery": {
+        "retained_windows": 17,
+        "expected_exported_windows": 17,
+        "complete_delivery_of_exported_windows": true,
+        "summarized_ip_packets": 1997,
+        "partial_windows": 1,
+        "complete_window_end_to_receipt_p95_ms": 2339.6097499999996,
+        "negative_clock_differences": 0,
+        "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+      },
+      "server_p95_ms": 136.49811000432234,
+      "http_p95_ms": 159.13047000067306,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 43429888,
+        "sampled_peak_capture_tree_rss_bytes": 147275776,
+        "sampled_capture_cpu_s": 0.96875,
+        "process_cpu_delta_s": 7.953125,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "shutdown_pending": 0,
+      "shutdown_collector_queue": 0,
+      "finding_categories": [
+        "operational_flow_state_pressure",
+        "observed_remote_ip_fanout",
+        "observed_connection_attempt_burst"
+      ],
+      "missing_evidence": 0,
+      "report_sha256": "777232b638552a792ad82d462b96ccc9993fc1c28ccdf29cb4cb57114bab0c84"
+    },
+    {
+      "order": 3,
+      "entity_cache": true,
+      "batch_dedup": true,
+      "timed_out": false,
+      "execution_status": "completed_measured_trial",
+      "exit_code": 0,
+      "background_cpu_percent_before": 23.7,
+      "report": "ingestion_readiness_dedup_v1_3.json",
+      "readiness": {
+        "both_collectors_seconds": 1.389999999999418,
+        "packet_delivery_seconds": 0.375,
+        "probe_start_ns": 1797504711879620300,
+        "probe_end_ns": 1797504712258622800,
+        "probe_datagrams": 6,
+        "packet_delivery_verified": true,
+        "scope": "Owned UDP readiness probes retained in total capture; excluded from scenario workloads by timestamps. Total packet counts include probes."
+      },
+      "parsed": 1977,
+      "reference": 1979,
+      "collector_drops": 0,
+      "raw_drops": 115,
+      "summary_drops": 0,
+      "window_delivery": {
+        "retained_windows": 17,
+        "expected_exported_windows": 17,
+        "complete_delivery_of_exported_windows": true,
+        "summarized_ip_packets": 1977,
+        "partial_windows": 0,
+        "complete_window_end_to_receipt_p95_ms": 2277.478,
+        "negative_clock_differences": 0,
+        "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+      },
+      "server_p95_ms": 129.70367999223524,
+      "http_p95_ms": 140.57193999469743,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 43225088,
+        "sampled_peak_capture_tree_rss_bytes": 147267584,
+        "sampled_capture_cpu_s": 0.953125,
+        "process_cpu_delta_s": 6.703125,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "shutdown_pending": 0,
+      "shutdown_collector_queue": 0,
+      "finding_categories": [
+        "operational_flow_state_pressure",
+        "observed_remote_ip_fanout",
+        "observed_connection_attempt_burst"
+      ],
+      "missing_evidence": 0,
+      "report_sha256": "d1e8c2def05af6874bc5f0966c783b0bc219f9b611ea21ecd953e9e613de8817"
+    },
+    {
+      "order": 4,
+      "entity_cache": true,
+      "batch_dedup": false,
+      "timed_out": false,
+      "execution_status": "completed_measured_trial",
+      "exit_code": 0,
+      "background_cpu_percent_before": 20.0,
+      "report": "ingestion_readiness_dedup_v1_4.json",
+      "readiness": {
+        "both_collectors_seconds": 1.2339999999967404,
+        "packet_delivery_seconds": 0.3289999999979045,
+        "probe_start_ns": 1797504782786492200,
+        "probe_end_ns": 1797504783116674700,
+        "probe_datagrams": 5,
+        "packet_delivery_verified": true,
+        "scope": "Owned UDP readiness probes retained in total capture; excluded from scenario workloads by timestamps. Total packet counts include probes."
+      },
+      "parsed": 1969,
+      "reference": 1970,
+      "collector_drops": 0,
+      "raw_drops": 119,
+      "summary_drops": 0,
+      "window_delivery": {
+        "retained_windows": 18,
+        "expected_exported_windows": 18,
+        "complete_delivery_of_exported_windows": true,
+        "summarized_ip_packets": 1969,
+        "partial_windows": 1,
+        "complete_window_end_to_receipt_p95_ms": 2286.7124,
+        "negative_clock_differences": 0,
+        "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+      },
+      "server_p95_ms": 159.48956499632914,
+      "http_p95_ms": 179.4815899913374,
+      "resources": {
+        "sampled_peak_agent_rss_bytes": 43343872,
+        "sampled_peak_capture_tree_rss_bytes": 147324928,
+        "sampled_capture_cpu_s": 0.78125,
+        "process_cpu_delta_s": 6.5,
+        "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+      },
+      "shutdown_pending": 0,
+      "shutdown_collector_queue": 0,
+      "finding_categories": [
+        "operational_flow_state_pressure",
+        "observed_remote_ip_fanout",
+        "observed_connection_attempt_burst"
+      ],
+      "missing_evidence": 0,
+      "report_sha256": "f61f6714e19799d34f6c29fbd5ddf3bbb72924ffc57980fee29c584983780c4c"
+    }
+  ],
+  "limits": "Two descriptive trials per condition, achieved traffic and background load vary; not statistical superiority, attack accuracy or zero kernel loss"
+}

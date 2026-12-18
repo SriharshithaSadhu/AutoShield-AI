@@ -1,0 +1,26 @@
+{
+  "format": "autoshield-telemetry-agent-v2",
+  "sha256": "094db38e19c314f18400fa2921b9eeac54c2b8da87c78242095728ecd5d1d495",
+  "bytes": 27358,
+  "source_sha256": {
+    "autoshield/sensors.py": "b161ee9ec3f78ce5e93258dc7f7b9adfa52d3412dabe7cc2d3f455591aa36676",
+    "autoshield/sensor_agent.py": "eb27c54b9093f27def5f4f0577c862743da064480c072b65296031c451baade8",
+    "autoshield/packet_agent.py": "b3f72dbbcfcd6e78df3769ba70db077c66aca308b3e0303ed8f087b1f2b86c04",
+    "autoshield/network/__init__.py": "91b415d3566d2e14266ff3c1b5516ae15dc06353ce93568873a4f9cc46e9a759",
+    "autoshield/network/packets.py": "2976478ebe7eb915793364c9e75a6d1ccce43b4033c428efb82cd03636a4da2e",
+    "autoshield/network/flows.py": "f133959f71e71c08a36de2eb98a981cfba55001426195ebdfe6bb4f3eb2182e0",
+    "autoshield/network/providers.py": "066092dc353497e397ae9031fcdb0fbdfe5dae551e73abc81ffa4c91f2a8787f",
+    "autoshield/network/readiness.py": "481105bd2cfedab695ce346a6676ba9280d9bd629f5693666eb4563f92bc98d2",
+    "autoshield/network/normalize.py": "5fd22887ed6dd3b0f09366aacf69a8ab4787db0d22ebbe97c7a4232904802511",
+    "autoshield/network/native.py": "e8b6c763d74f148dfde38a8c0c4b249efa7d7c5d9095edc371bd8f56e6458bb9",
+    "autoshield/network/windows.py": "ce7dddf45b83516f5fdd74b49281363b2e1065fd8936831edbad6630ee751c25",
+    "autoshield/__init__.py": "6d251844bad0a2002cb073e6eb3d2cc49a1809147973b367af7164f12f7d3617",
+    "__main__.py": "acc3095a579d7a017a332acc47d8eb735d9f73123093475a9de8b9d19f9fc258"
+  },
+  "target_dependencies": [
+    "Python 3.10 or 3.11",
+    "psutil >=5.9,<8"
+  ],
+  "inference": "Not included: socket/packet/flow telemetry only; historical models remain incompatible. Live packets require separately installed TShark and capture permissions.",
+  "update_policy": "Manual trusted-source distribution; no remote execution or automatic updates. Checksum verifies bytes, not publisher identity."
+}

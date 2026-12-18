@@ -1,6 +1,8 @@
 # Unified research and product roadmap
 
-Current: [December 13 first native models and ingestion results](FIRST_NATIVE_2026-12-13.md). Four CTU sessions, 34 actual fits, six packaged unqualified models and versioned offline inference are tested. SQL replay costs improved; live load comparisons remain inconclusive. Browser training stays NF-only; native experiments use the frozen CLI adapter.
+Current: [December17 native reliability/integration](NATIVE_INTELLIGENCE_2026-12-17.md). Approved Native16 jobs now use the existing laboratory/process supervisor; models remain unqualified. Deterministic and actual live ingestion comparisons are saved separately. Service coverage is inadequate; the new fresh-session protocol is blocked before training. EOF-read-side shutdown repair has a regression and separate sustained validation. Live shadow, genuine Suricata and physical Pi execution remain pending.
+
+Previous checkpoint: [December 13 first native models and ingestion results](FIRST_NATIVE_2026-12-13.md). Four CTU sessions, 34 actual fits, six packaged unqualified models and versioned offline inference are tested. SQL replay costs improved; live load comparisons remain inconclusive. Browser training stays NF-only; native experiments use the frozen CLI adapter.
 
 December 11: [Native qualification and reliability evidence](NATIVE_RELIABILITY_2026-12-11.md). One CTU-SME-11 session has conservative packet/whole-connection/window membership audits; it is not an admitted training dataset. The shutdown tail is repaired and guarded by a regression test. Timing gaps, raw-detail losses and unavailable physical/signature-engine validation remain explicit.
 

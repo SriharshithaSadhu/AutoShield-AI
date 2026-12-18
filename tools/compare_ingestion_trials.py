@@ -10,15 +10,26 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     if "--authorize-loopback" not in sys.argv:
         raise PermissionError("Explicit loopback authorization required")
-    prefix = "ingestion_retry" if "--retry" in sys.argv else "ingestion_trial"
+    dedup_comparison = "--readiness-dedup" in sys.argv
+    prefix = (
+        "ingestion_readiness_dedup_v1"
+        if dedup_comparison
+        else ("ingestion_retry" if "--retry" in sys.argv else "ingestion_trial")
+    )
     trials = []
     for i, enabled in enumerate((False, True, True, False), 1):
         env = os.environ.copy()
-        env["AUTOSHIELD_BATCH_ENTITY_CACHE"] = "1" if enabled else "0"
+        env["AUTOSHIELD_BATCH_ENTITY_CACHE"] = (
+            "1" if dedup_comparison or enabled else "0"
+        )
+        if dedup_comparison:
+            env["AUTOSHIELD_BATCH_DEDUP"] = "1" if enabled else "0"
         output = ROOT / f"docs/platform/{prefix}_{i}.json"
+        if output.exists():
+            raise ValueError("Fresh live comparison outputs required")
         before = psutil.cpu_percent(interval=1)
         with (ROOT / f"platform_state/{prefix}_{i}.log").open("wb") as log:
-            r = subprocess.run(
+            r = subprocess.Popen(
                 [
                     sys.executable,
                     str(ROOT / "tools/live_packet_smoke.py"),
@@ -37,11 +48,25 @@ def main():
                 cwd=ROOT,
                 stdout=log,
                 stderr=log,
-                timeout=150,
             )
+            timed_out = False
+            try:
+                r.wait(timeout=150)
+            except subprocess.TimeoutExpired:
+                from autoshield.platform.search_supervisor import stop_owned
+
+                timed_out = True
+                stop_owned(r)
         entry = {
             "order": i,
-            "entity_cache": enabled,
+            "entity_cache": True if dedup_comparison else enabled,
+            "batch_dedup": (
+                enabled
+                if dedup_comparison
+                else os.getenv("AUTOSHIELD_BATCH_DEDUP", "1") == "1"
+            ),
+            "timed_out": timed_out,
+            "execution_status": "startup_or_execution_failure",
             "exit_code": r.returncode,
             "background_cpu_percent_before": before,
             "report": output.name,
@@ -51,6 +76,12 @@ def main():
             a = d["agent"]
             entry.update(
                 {
+                    "execution_status": (
+                        "completed_measured_trial"
+                        if r.returncode == 0
+                        else "incomplete_report"
+                    ),
+                    "readiness": d.get("readiness"),
                     "parsed": a["collector"]["parsed_packets"],
                     "reference": d["reference_packets"],
                     "collector_drops": a["collector"]["queue_dropped"],
@@ -70,6 +101,11 @@ def main():
                     "report_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
                 }
             )
+        if not output.exists():
+            log_path = ROOT / f"platform_state/{prefix}_{i}.log"
+            entry["diagnostic_tail"] = log_path.read_text(
+                encoding="utf-8", errors="replace"
+            )[-1500:]
         trials.append(entry)
         print(entry, flush=True)
     (ROOT / f"docs/platform/{prefix}_comparison.json").write_text(

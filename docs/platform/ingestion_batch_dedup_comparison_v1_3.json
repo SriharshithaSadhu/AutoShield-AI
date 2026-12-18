@@ -1,0 +1,478 @@
+{
+  "source_sha256": "fadde86585047337378ce3c53ee6381121a9a34e66932367536ca2daa25b1f72",
+  "events": 1987,
+  "accepted": 1987,
+  "requests": [
+    {
+      "events": 32,
+      "client_ms": 60.80580000707414,
+      "server_ms": 54.48690000048373,
+      "enrichment_ms": 26.785099937114865
+    },
+    {
+      "events": 32,
+      "client_ms": 54.277200004435144,
+      "server_ms": 49.625699990428984,
+      "enrichment_ms": 25.22259997203946
+    },
+    {
+      "events": 32,
+      "client_ms": 66.31969999580178,
+      "server_ms": 62.58670000534039,
+      "enrichment_ms": 38.997300012852065
+    },
+    {
+      "events": 32,
+      "client_ms": 69.06470000103582,
+      "server_ms": 65.17719999828842,
+      "enrichment_ms": 39.84950001176912
+    },
+    {
+      "events": 32,
+      "client_ms": 126.1681000032695,
+      "server_ms": 118.70029999408871,
+      "enrichment_ms": 76.9246000709245
+    },
+    {
+      "events": 32,
+      "client_ms": 127.4866000021575,
+      "server_ms": 120.85619999561459,
+      "enrichment_ms": 76.85560001118574
+    },
+    {
+      "events": 32,
+      "client_ms": 108.78830000001471,
+      "server_ms": 99.6679999952903,
+      "enrichment_ms": 65.01420002314262
+    },
+    {
+      "events": 32,
+      "client_ms": 64.91420000384096,
+      "server_ms": 61.38899999496061,
+      "enrichment_ms": 36.40570002608001
+    },
+    {
+      "events": 32,
+      "client_ms": 66.65459999931045,
+      "server_ms": 63.173999995342456,
+      "enrichment_ms": 39.9197999649914
+    },
+    {
+      "events": 32,
+      "client_ms": 67.23950000014156,
+      "server_ms": 63.78979999863077,
+      "enrichment_ms": 40.90900001756381
+    },
+    {
+      "events": 32,
+      "client_ms": 66.27650000154972,
+      "server_ms": 61.98890000814572,
+      "enrichment_ms": 39.1137999977218
+    },
+    {
+      "events": 32,
+      "client_ms": 71.14250000449829,
+      "server_ms": 67.6374000031501,
+      "enrichment_ms": 43.82720004650764
+    },
+    {
+      "events": 32,
+      "client_ms": 63.168799999402836,
+      "server_ms": 59.684100007871166,
+      "enrichment_ms": 38.18239996326156
+    },
+    {
+      "events": 32,
+      "client_ms": 67.15750000148546,
+      "server_ms": 63.897799991536885,
+      "enrichment_ms": 42.07649997260887
+    },
+    {
+      "events": 32,
+      "client_ms": 129.58769999386277,
+      "server_ms": 124.27670000761282,
+      "enrichment_ms": 82.08380002179183
+    },
+    {
+      "events": 32,
+      "client_ms": 73.98959998681676,
+      "server_ms": 70.36240000161342,
+      "enrichment_ms": 46.189699991373345
+    },
+    {
+      "events": 32,
+      "client_ms": 77.28159999533091,
+      "server_ms": 73.21340001362842,
+      "enrichment_ms": 47.62440001650248
+    },
+    {
+      "events": 32,
+      "client_ms": 79.04250000137836,
+      "server_ms": 73.81030000397004,
+      "enrichment_ms": 46.77179995633196
+    },
+    {
+      "events": 32,
+      "client_ms": 81.79690000542905,
+      "server_ms": 77.31249999778811,
+      "enrichment_ms": 51.870900017092936
+    },
+    {
+      "events": 32,
+      "client_ms": 94.38460000092164,
+      "server_ms": 90.16279999923427,
+      "enrichment_ms": 58.55000001611188
+    },
+    {
+      "events": 32,
+      "client_ms": 89.97689999523573,
+      "server_ms": 85.56459999817889,
+      "enrichment_ms": 58.182499968097545
+    },
+    {
+      "events": 32,
+      "client_ms": 82.55710000230465,
+      "server_ms": 78.45389998692553,
+      "enrichment_ms": 51.36960004165303
+    },
+    {
+      "events": 32,
+      "client_ms": 96.0252000077162,
+      "server_ms": 91.84579999418929,
+      "enrichment_ms": 62.97980004455894
+    },
+    {
+      "events": 32,
+      "client_ms": 81.25390000350308,
+      "server_ms": 77.21409999066964,
+      "enrichment_ms": 52.251699977205135
+    },
+    {
+      "events": 32,
+      "client_ms": 85.80540001275949,
+      "server_ms": 81.69330000237096,
+      "enrichment_ms": 55.78279997280333
+    },
+    {
+      "events": 32,
+      "client_ms": 79.7753999941051,
+      "server_ms": 75.98249999864493,
+      "enrichment_ms": 52.037000001291744
+    },
+    {
+      "events": 32,
+      "client_ms": 133.42060000286438,
+      "server_ms": 129.5382999960566,
+      "enrichment_ms": 81.97800000198185
+    },
+    {
+      "events": 32,
+      "client_ms": 112.18850000295788,
+      "server_ms": 106.88870000012685,
+      "enrichment_ms": 72.11399998050183
+    },
+    {
+      "events": 32,
+      "client_ms": 233.04960000677966,
+      "server_ms": 225.45399999944493,
+      "enrichment_ms": 172.55759998806752
+    },
+    {
+      "events": 32,
+      "client_ms": 159.81169999577105,
+      "server_ms": 147.4686000001384,
+      "enrichment_ms": 98.28150003158953
+    },
+    {
+      "events": 32,
+      "client_ms": 95.98309999273624,
+      "server_ms": 91.52069999254309,
+      "enrichment_ms": 61.93640003039036
+    },
+    {
+      "events": 32,
+      "client_ms": 91.26129999640398,
+      "server_ms": 86.8759000004502,
+      "enrichment_ms": 62.26169998990372
+    },
+    {
+      "events": 32,
+      "client_ms": 160.04689999681432,
+      "server_ms": 155.87859999504872,
+      "enrichment_ms": 110.8144000172615
+    },
+    {
+      "events": 32,
+      "client_ms": 81.9201999984216,
+      "server_ms": 77.84209999954328,
+      "enrichment_ms": 54.45880004845094
+    },
+    {
+      "events": 32,
+      "client_ms": 144.24910000525415,
+      "server_ms": 137.61710000107996,
+      "enrichment_ms": 98.89590000966564
+    },
+    {
+      "events": 32,
+      "client_ms": 80.31829999526963,
+      "server_ms": 76.59489999059588,
+      "enrichment_ms": 52.18820000300184
+    },
+    {
+      "events": 32,
+      "client_ms": 104.65439999825321,
+      "server_ms": 101.0963000007905,
+      "enrichment_ms": 75.28180001827423
+    },
+    {
+      "events": 32,
+      "client_ms": 83.85800001269672,
+      "server_ms": 80.18469999660738,
+      "enrichment_ms": 56.77049997029826
+    },
+    {
+      "events": 32,
+      "client_ms": 88.70030000980478,
+      "server_ms": 84.54569999594241,
+      "enrichment_ms": 61.35680005536415
+    },
+    {
+      "events": 32,
+      "client_ms": 155.79609999258537,
+      "server_ms": 150.56529999128543,
+      "enrichment_ms": 113.9557999704266
+    },
+    {
+      "events": 32,
+      "client_ms": 149.82380000583362,
+      "server_ms": 142.04109999991488,
+      "enrichment_ms": 95.71269997104537
+    },
+    {
+      "events": 32,
+      "client_ms": 135.4832999932114,
+      "server_ms": 126.32249998569023,
+      "enrichment_ms": 89.57410002767574
+    },
+    {
+      "events": 32,
+      "client_ms": 97.29810000862926,
+      "server_ms": 93.13419999671169,
+      "enrichment_ms": 66.72400001843926
+    },
+    {
+      "events": 32,
+      "client_ms": 86.4925000059884,
+      "server_ms": 82.87359999667387,
+      "enrichment_ms": 60.779299994464964
+    },
+    {
+      "events": 32,
+      "client_ms": 159.50199999497272,
+      "server_ms": 155.88900000147987,
+      "enrichment_ms": 133.15020002482925
+    },
+    {
+      "events": 32,
+      "client_ms": 96.18100000079721,
+      "server_ms": 92.58660000341479,
+      "enrichment_ms": 68.59900006384123
+    },
+    {
+      "events": 32,
+      "client_ms": 97.2258999972837,
+      "server_ms": 93.57599999930244,
+      "enrichment_ms": 69.13599996187259
+    },
+    {
+      "events": 32,
+      "client_ms": 85.51369998895098,
+      "server_ms": 81.73839999653865,
+      "enrichment_ms": 59.035900005255826
+    },
+    {
+      "events": 32,
+      "client_ms": 102.84200000751298,
+      "server_ms": 98.86539999570232,
+      "enrichment_ms": 65.31829996674787
+    },
+    {
+      "events": 32,
+      "client_ms": 89.352199996938,
+      "server_ms": 85.64109999861103,
+      "enrichment_ms": 60.21190005412791
+    },
+    {
+      "events": 32,
+      "client_ms": 103.53259999828879,
+      "server_ms": 100.08270000980701,
+      "enrichment_ms": 75.40189998690039
+    },
+    {
+      "events": 32,
+      "client_ms": 96.16489999461919,
+      "server_ms": 92.64590000384487,
+      "enrichment_ms": 69.71919994975906
+    },
+    {
+      "events": 32,
+      "client_ms": 159.87760000280105,
+      "server_ms": 156.13149999990128,
+      "enrichment_ms": 117.14439999195747
+    },
+    {
+      "events": 32,
+      "client_ms": 151.50160000484902,
+      "server_ms": 147.60899999237154,
+      "enrichment_ms": 119.16840003686957
+    },
+    {
+      "events": 32,
+      "client_ms": 97.3097000096459,
+      "server_ms": 93.5373999964213,
+      "enrichment_ms": 71.1746999877505
+    },
+    {
+      "events": 32,
+      "client_ms": 201.22990000527352,
+      "server_ms": 196.28129999910016,
+      "enrichment_ms": 170.02889995637815
+    },
+    {
+      "events": 32,
+      "client_ms": 108.96650000358932,
+      "server_ms": 102.43650000484195,
+      "enrichment_ms": 75.95740001124796
+    },
+    {
+      "events": 32,
+      "client_ms": 127.9153000068618,
+      "server_ms": 123.90920000325423,
+      "enrichment_ms": 97.13030004058965
+    },
+    {
+      "events": 32,
+      "client_ms": 108.37920001358725,
+      "server_ms": 104.58869999274611,
+      "enrichment_ms": 79.2222999734804
+    },
+    {
+      "events": 32,
+      "client_ms": 121.5375000028871,
+      "server_ms": 117.30109999189153,
+      "enrichment_ms": 91.58339993155096
+    },
+    {
+      "events": 32,
+      "client_ms": 117.55120000452735,
+      "server_ms": 113.85709999012761,
+      "enrichment_ms": 89.53350002411753
+    },
+    {
+      "events": 32,
+      "client_ms": 117.29970001033507,
+      "server_ms": 113.18830000527669,
+      "enrichment_ms": 85.99970003706403
+    },
+    {
+      "events": 3,
+      "client_ms": 15.73169999755919,
+      "server_ms": 13.090099993860349,
+      "enrichment_ms": 3.995399994892068
+    }
+  ],
+  "sql_statements": {
+    "SELECT": 1779,
+    "UPDATE": 4251,
+    "INSERT": 2309
+  },
+  "sql_execution_ms": {
+    "SELECT": 91.08239991473965,
+    "UPDATE": 128.8462999946205,
+    "INSERT": 106.23420015326701
+  },
+  "summary": {
+    "mode": "offline_pcap",
+    "retained_observation_counts": {
+      "packet_metadata": 1987
+    },
+    "protocol_observation_counts": {
+      "TCP": 1967,
+      "UDP": 20
+    },
+    "receipts_per_second_last_60s": 33.11666666666667,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 21,
+    "detections_retained": 1,
+    "incidents_retained": 1,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "findings": [
+    {
+      "category": "observed_remote_ip_fanout",
+      "first_ns": 1796965220774581900,
+      "last_ns": 1796965233648868300,
+      "evidence": {
+        "detector_id": "remote_ip_fanout",
+        "detector_version": "1",
+        "evidence_source": "packet_metadata",
+        "category": "observed_remote_ip_fanout",
+        "severity": "informational",
+        "severity_semantics": "Investigation cue, not a calibrated risk or confirmed attack",
+        "supporting_observations": [
+          "8be33cd5-3b8a-56a2-b95d-a3d06a1a549b",
+          "f441083a-1d11-534d-bd41-b1321b82c41e",
+          "8afdb634-2f22-5eb6-8b13-63a93e73512b",
+          "9fafe86e-58a7-5433-8c7d-dec658e99a5f",
+          "efc1a9f5-d879-5c87-accd-4f2bee34331d",
+          "f670962d-77a9-52d3-b079-34a8b5c1d4c3",
+          "0c062f03-746c-585b-9e80-371d7f4d5ea2",
+          "298869ec-aaa1-587f-8aef-70d01d292a8d",
+          "71a6fd31-ff71-590c-9675-1e4261d2f380",
+          "f822363e-cf85-5fd5-8c68-b74832e66a33",
+          "bccd47f8-535c-5728-8590-dff39ac91883",
+          "b2d3ae03-1fa8-52d6-aae5-6694d9a372df",
+          "014095ea-f9e1-5b0c-b1ad-8287f4a376a4",
+          "09a26a10-f50d-5330-a3ae-d977ff4f8cb4",
+          "206fb278-7bd9-52e5-b89d-06eec3400260",
+          "78946a87-7bf8-563e-8f33-a00df8bf1bb0",
+          "1c7d3c7e-d760-544a-8f81-ed9fff64955e",
+          "77fd3b0e-7754-52f8-9bbc-8e35d11ea11a",
+          "86155a66-e108-5fba-91d7-9a04e5b9a4aa",
+          "b472949d-5bda-5cb4-9317-b64ed1ef2273",
+          "5acb3388-42c1-5c58-af43-b3ee01d5e84f",
+          "b9191f82-984a-5201-8f58-50ba716556e5",
+          "27fff877-91d9-586f-95c0-43b7364d1825",
+          "fcc1a6a6-cb8d-5dd0-8c5e-f27cf1762edd",
+          "7f685fd7-0657-5476-978a-1dc821cdca9e",
+          "2171e22c-1da2-5ad0-9443-c1eb1e2d79e3",
+          "87e8015a-245f-5995-b996-b0077a3f3324",
+          "86c6eba0-a82f-5fd6-87ed-92b2570eaa39",
+          "799c5d50-41c3-5e17-a5e8-11624ab9a428",
+          "d19f20d2-fbbd-58f2-8353-b8ee2ee7758e",
+          "3777cdcf-deaa-5a65-ab46-6a45796f5db3",
+          "b4e65bdf-5c2a-53b4-8230-5aa7a92ef46e"
+        ],
+        "sensor_id": "25e36ea5-d5e9-40b6-9c02-897a36db0216",
+        "timestamp_ns": 1796965233648868300,
+        "qualification": "experimental_heuristic",
+        "verification_status": "unverified",
+        "explanation": "At least 21 distinct remote IPs in retained causal observations within 60 seconds; threshold 20. Shared services and benign parallel activity can trigger this.",
+        "observed_distinct_peer_lower_bound": 21,
+        "history_sample_capped": false,
+        "ground_truth_label": null,
+        "policy_id": "autoshield_detection_policy_v1",
+        "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+        "finding_class": "informational_network_observation",
+        "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+        "first_decision_time_ns": 1797503995099700300,
+        "first_event_time_reference": "packet_capture_time",
+        "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time",
+        "repeated_supporting_events": 256
+      }
+    }
+  ],
+  "scope": "Actual authenticated ASGI/SQL offline packet metadata path only; request and per-event units separate. No live transport, model or security accuracy claim."
+}

@@ -186,7 +186,9 @@ class TsharkPacketProvider:
         )
 
         def read():
-            while not self.stop_event.is_set():
+            # Once the owned process is terminated, consume its finite stdout
+            # pipe through EOF. A stop request must not abandon buffered rows.
+            while True:
                 line = self.process.stdout.readline(8193)
                 if not line:
                     break
@@ -215,7 +217,7 @@ class TsharkPacketProvider:
                     )
 
         def stderr():
-            while not self.stop_event.is_set():
+            while True:
                 line = self.process.stderr.readline(1024)
                 if not line:
                     break
@@ -254,6 +256,8 @@ class TsharkPacketProvider:
             "kernel_packet_drops": None,
             "diagnostics": list(self.errors),
             "stop_requested": self.stop_event.is_set(),
+            "metadata_reader_finished": bool(getattr(self, "reader", None) and not self.reader.is_alive()),
+            "diagnostics_reader_finished": bool(getattr(self, "error_reader", None) and not self.error_reader.is_alive()),
             "scope": "Metadata output only; collection completeness and capture permissions are not certified.",
         }
 

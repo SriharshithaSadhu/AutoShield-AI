@@ -4,7 +4,7 @@ type Client = <T>(path: string, body?: unknown) => Promise<T>;
 type Candidate = {
   ordinal: number;
   configuration: {
-    n_estimators: number;
+    n_estimators: number | null;
     num_leaves?: number;
     classifier_family?: string;
     feature_count?: number;
@@ -31,7 +31,7 @@ type Job = {
   id: string;
   state: string;
   completed_candidates: number;
-  request: { candidate_budget: number; algorithm?: string; seed?: number };
+  request: { candidate_budget: number; algorithm?: string; seed?: number; telemetry_profile?: string };
   error?: string;
   result: {
     algorithm?: string;
@@ -149,6 +149,9 @@ export default function SearchLab({
   const [minRecall, setMinRecall] = useState(0.5);
   const [maxFpr, setMaxFpr] = useState(0.001);
   const [contract, setContract] = useState<unknown>();
+  const [profile, setProfile] = useState("nf_physical14");
+  const [nativeDatasets, setNativeDatasets] = useState<{id:string;name:string}[]>([]);
+  const [nativeId, setNativeId] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function load() {
@@ -161,7 +164,12 @@ export default function SearchLab({
   useEffect(() => {
     void load();
     void request("search-space")
-      .then(setContract)
+      .then((value) => {
+        setContract(value);
+        const datasets = (value as {native_datasets?:{id:string;name:string}[]}).native_datasets ?? [];
+        setNativeDatasets(datasets);
+        setNativeId(datasets[0]?.id ?? "");
+      })
       .catch((e) => setError(String(e)));
     const t = setInterval(() => void load(), 2000);
     return () => clearInterval(t);
@@ -185,7 +193,10 @@ export default function SearchLab({
         seed,
         runtime_budget_s: runtime,
         memory_budget_mib: memory,
-        ...(algorithm === "fixed_reference_bank"
+        ...(profile === "autoshield_native16_v1" ? {
+          telemetry_profile: profile, dataset: "registered_native", native_dataset_id: nativeId,
+        } : {}),
+        ...(profile === "autoshield_native16_v1" || algorithm === "fixed_reference_bank"
           ? {}
           : {
               feature_min: minFeatures,
@@ -228,6 +239,16 @@ export default function SearchLab({
           hyperparameters. No optimizer superiority is assumed.
         </p>
         <div className="two-col">
+          <label>Representation
+            <select aria-label="Representation" value={profile} onChange={e=>setProfile(e.target.value)}>
+              <option value="nf_physical14">Historical NF physical14</option>
+              <option value="autoshield_native16_v1" disabled={!nativeDatasets.length}>Native16 · experimental development</option>
+            </select>
+          </label>
+          {profile === "autoshield_native16_v1" && <label>Approved native manifest
+            <select aria-label="Approved native manifest" value={nativeId} onChange={e=>setNativeId(e.target.value)}>{nativeDatasets.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select>
+            <small>Frozen complete sessions; row/feature controls apply to NF only. Native bank: logistic + ExtraTrees; search: ExtraTrees, train-only top 8–16. Original constraints remain fixed. Previously scored development; no live approval.</small>
+          </label>}
           <label>
             Search algorithm
             <select
@@ -239,7 +260,7 @@ export default function SearchLab({
                 Uniform random · matched unique budget
               </option>
               <option value="fixed_reference_bank">
-                Fixed reference bank · two LightGBM configurations
+                {profile === "nf_physical14" ? "Fixed reference bank · two LightGBM configurations" : "Fixed native bank · logistic and ExtraTrees"}
               </option>
             </select>
           </label>
@@ -285,7 +306,7 @@ export default function SearchLab({
             />
           </label>
         </div>
-        {algorithm !== "fixed_reference_bank" && (
+        {profile === "nf_physical14" && algorithm !== "fixed_reference_bank" && (
           <div className="two-col">
             <label>
               Classifier families
@@ -348,7 +369,7 @@ export default function SearchLab({
           was previously explored; it is not independent validation. No
           protected UNSW data are used.
         </p>
-        <label>
+        {profile === "nf_physical14" && <label>
           Maximum fitting observations
           <input
             aria-label="Maximum fitting observations"
@@ -358,19 +379,21 @@ export default function SearchLab({
             value={rows}
             onChange={(e) => setRows(Number(e.target.value))}
           />
-        </label>
-        <Button disabled={!available || busy} onClick={() => void start()}>
+        </label>}
+        <Button disabled={busy || (profile === "nf_physical14" ? !available : !nativeId)} onClick={() => void start()}>
           {algorithm === "fixed_reference_bank"
             ? "Run bounded reference job"
             : "Run bounded optimizer job"}
         </Button>
-        {!available && (
+        {!available && profile === "nf_physical14" && (
           <p className="muted">
             The server's approved chronological development caches are not
             configured.
           </p>
         )}
-        <p className="muted">
+        {profile === "autoshield_native16_v1" ? <p className="muted">
+          One isolated native job at a time. Frozen full-session partitions; train-only mutual-information ranking. Selection uses a train-tail benign-maximum operating point, feasibility violations, partial AUC and size. The selected models are calibrated on a separate session before previously scored development diagnostics. No independent validation or live approval.
+        </p> : (        <p className="muted">
           One compute job at a time. MOPSO preserves weighted/macro F1,
           calibration error, batch latency, size and fit-time objectives at
           selection threshold 0.5. Final selection is from the feasible-first
@@ -378,7 +401,8 @@ export default function SearchLab({
           AUC/size only. Separate final calibration can change the operating
           point. Neither selection nor fit consumes calibration or diagnostic
           labels.
-        </p>
+        </p>)}
+
         {contract != null && (
           <details>
             <summary>Exact search space, units and enforcement limits</summary>
@@ -493,7 +517,7 @@ export default function SearchLab({
                     </td>
                     <td>
                       {c.configuration.classifier_family ?? "lightgbm"} /{" "}
-                      {c.configuration.n_estimators} /{" "}
+                      {c.configuration.n_estimators ?? "—"} /{" "}
                       {c.configuration.feature_count ?? 14}
                     </td>
                     <td>
@@ -553,11 +577,8 @@ export default function SearchLab({
             </table>
           </div>
           <p className="muted">
-            Standardized partial AUC is not attack recall. Nondominated
-            describes the original six-objective front for optimizer jobs
-            (AUC/size for reference jobs), not deployment eligibility. The chart
-            is only a two-dimensional projection; when no feasible candidate
-            exists the displayed front remains infeasible.
+            {detail.job.request.telemetry_profile === "autoshield_native16_v1" ? "Native nondominated markers show the selection partial-AUC/size projection, not the full MOPSO archive or deployment eligibility. The full optimizer records remain in the job evidence. " : "Standardized partial AUC is not attack recall. Nondominated describes the original six-objective front for optimizer jobs (AUC/size for reference jobs), not deployment eligibility. "}
+            The chart is a two-dimensional projection; an infeasible front is not qualification.
           </p>
           {detail.job.error && <p role="alert">{detail.job.error}</p>}
           {detail.job.result.diagnostic && (
@@ -583,9 +604,7 @@ export default function SearchLab({
               </div>
               <p className="muted">
                 Ten chronological sample blocks with at least 20 benign records
-                each; not fixed-duration capture windows. Calibration uses at
-                most 5,000 separately sampled benign observations and the
-                maximum observed score.
+                each; not fixed-duration capture windows. {detail.job.request.telemetry_profile === "autoshield_native16_v1" ? "Native calibration uses every admitted benign record in the separate frozen calibration session; no row subsampling." : "Calibration uses at most 5,000 separately sampled benign observations and the maximum observed score."}
               </p>
               <div className="eligibility">
                 <strong>NO QUALIFIED CANDIDATE</strong>

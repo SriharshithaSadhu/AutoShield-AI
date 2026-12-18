@@ -1,0 +1,62 @@
+{
+  "implementation_sha256": {
+    "src/autoshield/network/providers.py": "066092dc353497e397ae9031fcdb0fbdfe5dae551e73abc81ffa4c91f2a8787f",
+    "src/autoshield/network/readiness.py": "481105bd2cfedab695ce346a6676ba9280d9bd629f5693666eb4563f92bc98d2",
+    "src/autoshield/packet_agent.py": "b3f72dbbcfcd6e78df3769ba70db077c66aca308b3e0303ed8f087b1f2b86c04",
+    "src/autoshield/platform/network_api.py": "16fba4c7cf2dd940bd66e5e9913ab8bcf8e12706e0321812c5657eba13f37c9e",
+    "src/autoshield/platform/api.py": "67aebe63a32f0fae9aaf5f5e1dc26ad94b02793e04a13535c55df684c437d29a",
+    "src/autoshield/platform/native_model.py": "adf55d9967818a64b26b9a01c3e6b771187ba2986e7e8858897269b702cbae26",
+    "src/autoshield/platform/native_search.py": "4273f6d120f642a9beab65c2feadcf0b2eda1489ab61da58f0e9f93473187ee2",
+    "src/autoshield/platform/search_contract.py": "a368634593222ddd8d1dc44d1c7d105e558e0a94232ce932d514955dbbc6b78a",
+    "src/autoshield/platform/search_worker.py": "48873714bb786b3c2d2cad1f3d23f6021ca7dc2bed72a09105b963931be244cd",
+    "tools/profile_network_ingestion.py": "142166d60dbe677c255d134b3796c71caed2ee6daa0f9c94edd8b969588b48af",
+    "tools/live_packet_smoke.py": "7e0a9ab20a0d46d118d7df429c47c57c1b6ee99b7b24149e8e2fce75e7acb00a",
+    "tools/operational_soak.py": "18b0012d3be6d3b6548dd64c15f44930d614812bbcdd44df4550915490371b12",
+    "tools/build_sensor_agent.py": "08e163de6ea18514059567641d2475623647d289d80d65475fa3e6a1bd20bdd0"
+  },
+  "preservation": {
+    "native16_schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+    "window12_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+    "original_manifest_sha256": "c62bc443645a2445b9093837ce258923824d2fe293d8987e0d8d3354e4d7ce54",
+    "original_protocol_sha256": "c5b7332f3bf6b53e14355d115a649e3e65285afd9f2057468f18a045bc8d087a",
+    "protected_rows_scored": 0
+  },
+  "validation": {
+    "full_python_passed": 97,
+    "sensor_bundle_isolated_zip_test_passed": true,
+    "native_browser_jobs_and_cancellation_passed": 4,
+    "frontend_build": "passed; existing large chunk warning",
+    "genuine_suricata": false,
+    "physical_pi": false,
+    "release_full_python_passed": 97,
+    "release_full_python_seconds": 91.55,
+    "final_native_job_targeted_passed": 3
+  },
+  "failures_preserved": [
+    "native_browser_configuration_failure_v2.json",
+    "native_browser_selector_failure_v2.json",
+    "native_browser_accessibility_failure_v2.json",
+    "native_browser_matrix_selector_failure_v2.json"
+  ],
+  "notes": [
+    "Additional duplicate-atomicity fixture initially used mismatched envelope/data UUIDs; corrected before passing both baseline and optimized checks.",
+    "A browser helper print failed under Windows cp1252 after writing its report; print now emits escaped JSON.",
+    "No new scientific-study fitting or fresh final scoring. Browser/API development integration repeats have a separate ledger."
+  ],
+  "post_repair_soak": {
+    "report": "ingestion_pipe_drain_soak_600s_v1.json",
+    "workload_seconds": 600.0212177999929,
+    "parsed_packets": 12072,
+    "raw_detail_losses": 189,
+    "collector_drops": 0,
+    "summary_losses": 0,
+    "both_readers_finished": true
+  },
+  "post_repair_reference_trial": {
+    "reference_packets": 1948,
+    "parsed_packets": 1947,
+    "raw_detail_losses": 225,
+    "summary_losses": 0,
+    "reference_discrepancy_unresolved": true
+  }
+}

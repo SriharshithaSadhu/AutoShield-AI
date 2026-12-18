@@ -1,0 +1,88 @@
+{
+  "name": "Native16 benign-service coverage study v2",
+  "created_utc": "2026-12-17T10:45:23.012238+00:00",
+  "status": "BLOCKED_BEFORE_TRAINING_OR_FINAL_SCORING",
+  "representation": "autoshield_native16_v1",
+  "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+  "mapping_contract_sha256": "439aefa341108d96609350ef8b29ffec6046640de4b35bca3508ca098fbf80a9",
+  "source_policy": "Existing local publisher archive only; no downloads. Earliest unused Echo dates for fit/selection/calibration, next chronological different-device date for evaluation. Prior source metadata inspection disclosed; fresh means no native model scoring, not blind source metadata.",
+  "proposed_sessions": {
+    "fit": {
+      "device": "Echo1stGen-1",
+      "day": "2023-02-23",
+      "source_mib": 492.0
+    },
+    "selection": {
+      "device": "Echo1stGen-1",
+      "day": "2023-02-24",
+      "source_mib": 411.1
+    },
+    "calibration": {
+      "device": "Echo1stGen-1",
+      "day": "2023-02-25",
+      "source_mib": 143.4
+    },
+    "evaluation": {
+      "device": "RaspberryPi-Gen3-20",
+      "day": "2023-02-26",
+      "pcap_available_extracted": false
+    }
+  },
+  "budgets": {
+    "max_pcap_mib_each": 180,
+    "max_pcap_mib_total": 600,
+    "extraction_wall_s": 900,
+    "downloads": 0,
+    "max_unique_fits": 6
+  },
+  "blockers": [
+    "First two unused chronological Echo captures exceed the declared per-session cap before model evaluation.",
+    "Only one unused local Echo day fits the bounded source size. Four disjoint new roles unavailable within current budget.",
+    "Different-device PCAP remains inside a 4.67GiB compressed archive; no bounded extraction admission yet.",
+    "Benign-service and attack-family support in proposed native-admitted partitions is not established."
+  ],
+  "admission": {
+    "required_roles": [
+      "fit",
+      "selection",
+      "calibration",
+      "evaluation"
+    ],
+    "groups": "Disjoint checksum-namespaced flow IDs and connection UIDs; strict chronological role boundaries. Verify raw mapping, units, repeats, label interval ownership and source conservation without changing v1 rules.",
+    "minimum_benign_rows_per_role": 3000,
+    "minimum_ntp_benign_rows_per_role": 100,
+    "service_diagnosis": "Publisher family metadata only, never model input; DNS/HTTPS/other group support reported explicitly. Unsupported groups remain unsupported.",
+    "malicious_support": "At least one supported family per role; report Discovery-only when applicable, no invented family coverage.",
+    "excluded": "Unknown, background, ambiguous mapping, partial/ineligible v1 vectors; never quietly remove hard benign/malicious admitted examples."
+  },
+  "candidates": {
+    "seeds": [
+      43,
+      44
+    ],
+    "per_seed": [
+      "logistic StandardScaler baseline",
+      "ExtraTrees 32 trees/depth5/all16 balanced",
+      "Same ExtraTrees with training-only inverse benign-service weighting capped10"
+    ],
+    "max_fits": 6,
+    "search": "No new optimizer campaign; compare matched fixed configurations first. Existing random/MOPSO results preserved."
+  },
+  "selection": "Train-tail benign-maximum threshold for selection metrics; choose feasible selection candidate with largest standardized partial AUC at0.001, then selection serialized bytes, then fixed candidate ordinal. If none feasible retain the least total normalized violation but report infeasible. No evaluation labels in selection.",
+  "calibration": "Locked winner only; separate calibration benign maximum, strict score > threshold. Hash model/config/preprocessing/manifest/protocol/threshold lock before final scoring. No post-final tuning.",
+  "constraints": {
+    "recall_min": 0.5,
+    "fpr_max": 0.001,
+    "model_mib_max": 1.5,
+    "batch_p95_ms_per_row_max": 5
+  },
+  "reporting": [
+    "confusion counts, precision/recall/F1/FPR, partial AUC",
+    "per-service and per-family support and rates",
+    "per-session/device performance, ten chronological blocks with >=20 benign",
+    "source/admitted/excluded/unknown coverage and repeats",
+    "model bytes, raw-flow transformation and batch/single inference timing, observed RSS and compute"
+  ],
+  "uncertainty": "Conditional IID binomial intervals may be shown only as assumption-dependent illustrations. Repeated/dependent traffic and100 service examples do not establish population0.1%FPR assurance. Same lab cross-device is not independent network.",
+  "stopping_rule": "No model fitting or final scoring until all admissions pass. Do not enlarge budgets, recycle Feb26 as fresh, or weaken constraints to manufacture a study."
+}

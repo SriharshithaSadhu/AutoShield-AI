@@ -5,7 +5,7 @@ actual statement execution; request time includes TestClient/validation costs.
 """
 
 from pathlib import Path
-import argparse, json, time, hashlib, secrets
+import argparse, json, time, hashlib, secrets, os
 from collections import Counter
 from sqlalchemy import event
 from fastapi.testclient import TestClient
@@ -26,6 +26,7 @@ def main():
     counts = Counter()
     sql_ms = Counter()
     starts = []
+    commit_ms = []
     engine = app.state.sessions.kw["bind"]
 
     def before(conn, cursor, statement, parameters, context, many):
@@ -35,6 +36,15 @@ def main():
         kind = statement.split()[0]
         counts[kind] += 1
         sql_ms[kind] += (time.perf_counter() - starts.pop()) * 1000
+
+    def before_commit(session):
+        if session.get_bind() is engine:
+            session.info["profile_commit_started"] = time.perf_counter_ns()
+
+    def after_commit(session):
+        started = session.info.pop("profile_commit_started", None)
+        if started is not None:
+            commit_ms.append((time.perf_counter_ns() - started) / 1e6)
 
     with TestClient(app) as c:
         source = c.post(
@@ -56,6 +66,8 @@ def main():
         ]
         event.listen(engine, "before_cursor_execute", before)
         event.listen(engine, "after_cursor_execute", after)
+        event.listen(app.state.sessions.class_, "before_commit", before_commit)
+        event.listen(app.state.sessions.class_, "after_commit", after_commit)
         measurements = []
         accepted = 0
         for offset in range(0, len(events), 32):
@@ -91,6 +103,8 @@ def main():
             )
         event.remove(engine, "before_cursor_execute", before)
         event.remove(engine, "after_cursor_execute", after)
+        event.remove(app.state.sessions.class_, "before_commit", before_commit)
+        event.remove(app.state.sessions.class_, "after_commit", after_commit)
         summary = c.get(
             "/api/network/summary?mode=offline_pcap",
             headers={"Authorization": "Bearer " + token},
@@ -106,6 +120,10 @@ def main():
         "requests": measurements,
         "sql_statements": dict(counts),
         "sql_execution_ms": dict(sql_ms),
+        "transaction_commit_and_remaining_flush_ms": commit_ms,
+        "configuration": {"batch_size": 32, "entity_cache": os.getenv("AUTOSHIELD_BATCH_ENTITY_CACHE", "1") == "1", "batch_dedup": os.getenv("AUTOSHIELD_BATCH_DEDUP", "1") == "1"},
+        "instrumentation_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "timing_limits": "Session before_commit to after_commit includes any remaining ORM flush plus actual transaction commit. It is not isolated filesystem fsync. SQL execution times overlap this scope where flushed at commit. Do not add overlapping timers. Pydantic/authentication/Python persistence outside measured SQL remain in request residual.",
         "summary": summary,
         "findings": [
             {
@@ -118,7 +136,7 @@ def main():
         ],
         "scope": "Actual authenticated ASGI/SQL offline packet metadata path only; request and per-event units separate. No live transport, model or security accuracy claim.",
     }
-    a.output.write_text(json.dumps(result, indent=2))
+    a.output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(
         json.dumps(
             {

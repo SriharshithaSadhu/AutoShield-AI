@@ -42,6 +42,16 @@ class SearchRequest(BaseModel):
 
     @model_validator(mode="after")
     def valid_space(self):
+        if self.telemetry_profile == "autoshield_native16_v1":
+            if self.dataset != "registered_native" or self.native_dataset_id is None:
+                raise ValueError("Native job requires approved manifest identity")
+            if self.constraints != SearchLimits():
+                raise ValueError("Native operating targets are frozen")
+            if self.algorithm == "fixed_reference_bank" and self.candidate_budget != 2:
+                raise ValueError("Native reference bank has two fits")
+            self.classifiers = ["extra_trees"]
+            self.feature_min, self.feature_max = 8, 16
+            return self
         if self.telemetry_profile == "nf_physical14":
             if (
                 self.dataset != "nf_ton_iot_v3_development"

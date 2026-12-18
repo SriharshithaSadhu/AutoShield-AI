@@ -38,7 +38,7 @@ def test_parsed_tail_is_drained_before_flow_and_window_finish(monkeypatch):
         def health(self):
             return {
                 "running": False,
-                "process_exit_code": 0,
+                "process_exit_code": None,
                 "parsed_packets": 1,
                 "queue_depth": self.queue.qsize(),
             }
@@ -101,7 +101,7 @@ def test_idle_watermark_cannot_overtake_known_queued_packets(monkeypatch):
         def health(self):
             return {
                 "running": False,
-                "process_exit_code": 0,
+                "process_exit_code": None,
                 "queue_depth": self.queue.qsize(),
             }
 

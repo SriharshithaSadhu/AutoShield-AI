@@ -243,6 +243,15 @@ def test_agent_bundle_build_is_repeatable_and_cli_loads_without_models(tmp_path)
     assert a["sha256"] == b["sha256"]
     with zipfile.ZipFile(tmp_path / "one.pyz") as archive:
         assert "autoshield/runtime.py" not in archive.namelist()
+        assert "autoshield/network/readiness.py" in archive.namelist()
+    # --help never enters live startup. Explicit isolated zip import catches
+    # a missing lazily imported readiness module without capturing traffic.
+    subprocess.run(
+        [sys.executable, "-I", "-c",
+         "import sys;sys.path.insert(0,sys.argv[1]);import autoshield.packet_agent;import autoshield.network.readiness as r;assert r.__file__.startswith(sys.argv[1]);assert not any(x in sys.modules for x in ('numpy','sklearn','lightgbm'))",
+         str(tmp_path / "one.pyz")],
+        capture_output=True, check=True, timeout=10,
+    )
     subprocess.run(
         [sys.executable, str(tmp_path / "one.pyz"), "--help"],
         capture_output=True,

@@ -6,3 +6,6 @@ docs/platform/native_protocol_v1.json -text
 docs/platform/native_dataset_manifest_v1.json -text
 docs/platform/native_sessions/*.json -text
 models/native/*.json -text
+
+docs/platform/native_service_protocol_v2.json -text
+docs/platform/native_service_protocol_v3.json -text

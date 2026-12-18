@@ -16,6 +16,7 @@ def build(output):
             "network/packets.py",
             "network/flows.py",
             "network/providers.py",
+            "network/readiness.py",
             "network/normalize.py",
             "network/native.py",
             "network/windows.py",

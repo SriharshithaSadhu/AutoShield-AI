@@ -14,6 +14,10 @@ def main():
             if job is None or job.state != "queued":
                 return
             algorithm = job.request.get("algorithm", "fixed_reference_bank")
+            if job.request.get("telemetry_profile") == "autoshield_native16_v1":
+                from .native_search import run_native_search
+                run_native_search(jid, S, None, Path(os.environ["AUTOSHIELD_WORKER_ARTIFACTS"]))
+                return
             if job.request.get("telemetry_profile", "nf_physical14") != "nf_physical14":
                 raise ValueError(
                     "No native dataset adapter verified; historical NF worker cannot execute this profile"

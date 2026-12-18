@@ -1,0 +1,5 @@
+{
+  "exit_code": 15,
+  "scope": "Actual local browser against owned API/Vite, approved existing native development manifest and isolated worker; no live accuracy/independent validation claim",
+  "output_tail": "\nRunning 7 tests using 1 worker\n\n(node:22320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 e2e\\console.spec.ts:2:1 \u203a real MOPSO job exposes bounded candidates and Pareto projection (11.0s)\n  ok 2 e2e\\console.spec.ts:43:1 \u203a live telemetry page preserves incompatibility and explicit enrollment authorization (1.3s)\n"
+}

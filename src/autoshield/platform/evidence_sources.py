@@ -223,6 +223,8 @@ def search_candidates(sessions, directory):
             .limit(100)
         )
         for c, j in rows:
+            if j.request.get("telemetry_profile") == "autoshield_native16_v1":
+                continue
             ev = c.evidence
             name = ev.get("artifact_filename")
             sha = ev.get("artifact_sha256")

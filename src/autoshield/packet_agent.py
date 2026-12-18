@@ -84,6 +84,7 @@ def run(
     delivery_policy="resolution_priority",
     capture_tcp_ports=(),
     capture_udp_ports=(),
+    capture_observer=None,
 ):
     server = validate_server(server)
     if (
@@ -126,11 +127,10 @@ def run(
         )
         try:
             provider.start()
-            if not provider.capture_announced.wait(timeout=8):
-                raise RuntimeError(
-                    "TShark did not announce capture startup: "
-                    + "; ".join(provider.health().get("diagnostics", []))
-                )
+            from .network.readiness import wait_for_capture
+            wait_for_capture(provider)
+            if capture_observer is not None:
+                capture_observer(provider)
         except BaseException:
             provider.stop()
             raise
