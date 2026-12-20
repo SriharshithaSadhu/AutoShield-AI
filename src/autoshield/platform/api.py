@@ -121,7 +121,7 @@ def create_app(
     registry = Registry(S, artifact_path.parent / "registry")
 
     def refresh_registry():
-        from .native_registry import native_candidates
+        from .native_registry import native_candidates, compliant_native_candidate
         from .native_search import native_job_candidates
 
         registered, errors = [], []
@@ -129,6 +129,7 @@ def create_app(
             lambda: bundled(),
             lambda: search_candidates(S, artifact_path),
             native_candidates,
+            compliant_native_candidate,
             lambda: native_job_candidates(S, artifact_path),
         ]:
             try:
