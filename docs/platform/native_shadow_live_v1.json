@@ -1,0 +1,4453 @@
+{
+  "checked_at": "2026-12-20T09:03:46.417779+00:00",
+  "mode": "actual_authorized_loopback",
+  "readiness": {
+    "both_collectors_seconds": 5.10899999999674,
+    "packet_delivery_seconds": 0.375,
+    "probe_start_ns": 1797757366633284300,
+    "probe_end_ns": 1797757367008469400,
+    "probe_datagrams": 6,
+    "packet_delivery_verified": true,
+    "scope": "Owned UDP readiness probes retained in total capture; excluded from scenario workloads by timestamps. Total packet counts include probes."
+  },
+  "execution_status": "completed_measured_trial",
+  "interface": "\\Device\\NPF_Loopback",
+  "visibility": "Only controlled TCP/UDP ports on this host; no Wi-Fi or LAN-wide visibility",
+  "tshark_version": "TShark (Wireshark) 5.0.0 (v5.0.0-0-gf4f95f36ce2f).",
+  "expected_application_exchanges": {
+    "tcp_echoes": 10,
+    "udp_echoes": 10,
+    "payload_bytes_per_message": 27
+  },
+  "reference_packets": 1835,
+  "reference_filter": "host 127.0.0.1 and ((tcp and (port 60707 or port 60708)) or (udp and port 58925))",
+  "capture_reported_packets": 1835,
+  "native_tshark_differences": [],
+  "difference_count": 0,
+  "reference_flow_equivalence": true,
+  "reference_flow_count": 260,
+  "agent": {
+    "provider": "tshark_fields_v1",
+    "capture_filter": "(ip or ip6) and ((tcp and (port 60707 or port 60708)) or (udp and (port 58925)))",
+    "mode": "live",
+    "outbound_queue_high_water": 286,
+    "packet_processing_ns_total": 122653300,
+    "packet_processing_ns_max": 2275400,
+    "shutdown_unprocessed_packets": 0,
+    "observed_events": 2108,
+    "queue_dropped": 138,
+    "packet_queue_dropped": 138,
+    "summary_queue_dropped": 0,
+    "window_queue_dropped": 0,
+    "delivery_errors": 0,
+    "collection_errors": 0,
+    "accepted": 1970,
+    "duplicates": 0,
+    "flow_counters": {
+      "packets": 1834,
+      "unsupported": 0,
+      "late_packets": 0,
+      "out_of_order": 0,
+      "duplicates": 0,
+      "capacity_evictions": 227,
+      "exports": 259
+    },
+    "window_counters": {
+      "input_packets": 1834,
+      "accepted_ip_packets": 1834,
+      "rejected_ip_metadata": 0,
+      "late_packets": 0,
+      "capacity_rejected_packets": 0,
+      "capacity_partial_windows": 0,
+      "exported_windows": 15,
+      "peak_open_windows": 3
+    },
+    "flow_state_capacity": 32,
+    "delivery_policy": "resolution_priority",
+    "peak_flow_occupancy": 32,
+    "collector": {
+      "parsed_packets": 1834,
+      "parse_errors": 0,
+      "queue_dropped": 0,
+      "stdout_rows": 1834,
+      "stdout_bytes": 174782,
+      "parse_ns_total": 151084200,
+      "parse_ns_max": 3463400,
+      "queue_high_water": 204,
+      "polled_packets": 1834,
+      "queue_residence_ns_total": 75633892300,
+      "queue_residence_ns_max": 63995400,
+      "queue_depth": 0,
+      "queue_capacity": 256,
+      "running": false,
+      "process_exit_code": 1,
+      "kernel_packet_drops": null,
+      "diagnostics": [
+        "Capturing on 'Adapter for loopback traffic capture'"
+      ],
+      "stop_requested": true,
+      "metadata_reader_finished": true,
+      "diagnostics_reader_finished": true,
+      "scope": "Metadata output only; collection completeness and capture permissions are not certified."
+    },
+    "remaining_events": 0,
+    "collector_shutdown_complete": true,
+    "queue_wait_p95_ms": 297.7786500196089,
+    "serialization_p95_ms": 0.7247249959618784,
+    "http_roundtrip_p95_ms": 144.20165000774432,
+    "server_processing_p95_ms": 126.26507501408923,
+    "detection_and_asset_p95_ms": 74.23585004289635,
+    "timing_scope": "Bounded last-256 samples; HTTP includes server work. No browser/WebSocket delivery measurement or pure transport isolation.",
+    "fatal_delivery_error": null,
+    "last_error": null,
+    "wall_s": 59.23167590002413,
+    "rss_bytes": 41893888,
+    "resources": {
+      "sampled_peak_agent_rss_bytes": 42045440,
+      "sampled_peak_capture_tree_rss_bytes": 145383424,
+      "sampled_capture_cpu_s": 0.84375,
+      "process_cpu_delta_s": 5.484375,
+      "scope": "200ms sampled current process and owned live capture tree. In the lab, current process also hosts workload/orchestration threads; excludes API/reference-capture processes. Not unique physical memory or Pi measurements."
+    },
+    "scope": "Header metadata and first-observed-direction flow segments. Offline/reference input is not live capture; no ML or verified attack labels."
+  },
+  "live_summary": {
+    "mode": "live",
+    "retained_observation_counts": {
+      "active_flow": 227,
+      "completed_flow": 32,
+      "packet_metadata": 1696,
+      "window_summary": 15
+    },
+    "protocol_observation_counts": {
+      "TCP": 1924,
+      "UDP": 31
+    },
+    "receipts_per_second_last_60s": 32.833333333333336,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 1,
+    "detections_retained": 2,
+    "incidents_retained": 2,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "reference_sha256": "bdc6d8986da0e350b9a084a744104f54025e576a7bc9a02cb1098a6601962815",
+  "raw_reference_retention": "Private local verification file only, fixed benign payload; not committed",
+  "attack_detection_accuracy": null,
+  "historical_compatibility": "Still blocked; native/TShark parity does not establish CSE/NF parity",
+  "shadow": {
+    "enabled": true,
+    "authorization": "Explicit server operator environment; disabled by default",
+    "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+    "counts": {
+      "completed_flow_attempts": 237,
+      "predictions": 32,
+      "ineligible": 205,
+      "batch_budget_excluded": 22
+    },
+    "recent": [
+      {
+        "id": 237,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "def89fbf-ad81-5204-8ac9-6dca7cd275fd",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2009900,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 236,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "236ee001-8e63-5833-b8bd-48859b0ddadc",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3093100,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 235,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "78d48845-687f-5e43-b4bd-c1ebe9a2d67e",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1851700,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 234,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "8e6b05d7-b9b7-5585-8b35-dfb1cb3fe48d",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1840900,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 233,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "d2693f24-a856-50b4-a79f-414a60d5a52e",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3516500,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 232,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "c0006353-e6da-5829-a2a7-9919392726c8",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2857600,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 231,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "c489d162-6061-5c43-a5af-72d5bd6bf6ef",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2521500,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 230,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "b98f1849-9963-5dfc-b141-d1d135e829cd",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2580100,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 229,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "044c40a4-59c4-5b59-963f-c466bec05669",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3419600,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 228,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "76f614b0-ca4b-5422-9bcb-5f4bc85a2f2f",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3525700,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 227,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "090a6b25-034a-5431-ba7c-eef5988f3ca5",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3846300,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 226,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "c5e2523b-95c3-5564-a128-2c8f35d16557",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3638700,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 225,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "dec3fcf8-d574-5202-a94e-ad2af312a951",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3535300,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 224,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "0dfa26af-f2e2-50f5-ac44-ced6850061d3",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3825200,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 223,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "b93183a7-821f-576a-b4cb-fc288bbbc56b",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3937000,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 222,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "3888e3ae-0a2a-55af-8b73-850fb7182c74",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1647500,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 221,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "a2bf1f11-d3fa-5d2c-9465-8089b55b6a5f",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1900000,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 220,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "a0b8e811-38b1-506d-8e8d-45d89c1abb93",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2135100,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 219,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "65a5c4f2-c078-5a45-9e16-52ef63cdf27d",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2246500,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 218,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "1d2ce853-7173-5732-8cdc-3a084089e96c",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1870000,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 217,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "57faa2f0-7d9b-50b1-b3e1-73a67a626b45",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1887300,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 216,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "7b7c826a-90be-5f77-b4c1-5fca4c7babea",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2621400,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 215,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "91cb9995-47a1-51a6-a427-f75f501c479b",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2869500,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 214,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "a5758fe3-2cf7-5f21-8654-ff66a574ab4e",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3183100,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 213,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "72cbd482-71e8-5249-8483-3b7f86e51120",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3272600,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 212,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "434de849-87c3-5671-877a-91c08a3ddfd1",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3328000,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 211,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "31776b92-1add-5042-8ffc-e404caca471b",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1964600,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 210,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "9e591185-eb4b-5cb6-9ada-f95e0b9c8371",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1938800,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 209,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "63559feb-2135-5a4e-abb4-a11e7ff35765",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2466900,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 208,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "1aeb13e7-1914-5167-bc48-3d6dc8d5a0dc",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 1756400,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 207,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "e9a6d9b1-2a59-58da-aead-fb3fbb63f4be",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.28569419328913004,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 2157800,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 206,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "db7d0f97-d952-57aa-93ec-0038a41f3bc8",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "experimental_prediction",
+          "score": 0.23809523809523808,
+          "threshold": 0.9927836258473732,
+          "decision": false,
+          "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+          "schema_sha256": "783c8d054763198a8724c4d949192085163267465dc092486052126614377979",
+          "processing_ns": 3029200,
+          "production_alerts": 0,
+          "training_label": false,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 205,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "0ebdeb20-9c4f-52da-a988-5f3dbe66e20e",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 204,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "3078a981-c946-5111-9ab8-a01fa6e668b7",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 203,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "66f34b3f-1c72-5f84-94c5-cb4adc40a6dc",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 202,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "2ebef2bb-e4f8-585e-a30b-7ac98bc89e12",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 201,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "c3fc0065-33e1-5f14-8e02-41fd43cbd809",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 200,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "ddcf4c43-5153-5668-8ecb-91a0beb949ca",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 199,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "6c60fc00-91a9-5322-973a-7d1fb4f15164",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 198,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "dcb6e63a-a87c-5132-9863-8b6cf176ab55",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 197,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "81b3aebf-c4e4-502b-bbd2-0a5ec022f0df",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 196,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "8e1e7aa1-aa16-5bca-a2e4-28ffd4446603",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 195,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "12ab3fed-3c58-5215-ad49-1e0793e31d34",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 194,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "d27ea563-24f9-57e0-9cf0-8f8438adb9c0",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 193,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "d4e00d3b-cc94-5165-9820-9de1b435d908",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 192,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "a5feb7b2-e98d-5539-89a1-d3e17b59c193",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 191,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "e9c68c15-59a1-5f2b-b2be-fe18975a9faa",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 190,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "e3eb8fe2-cd18-5169-9a33-f7369f390cf0",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 189,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "3b167074-924c-5454-b26f-a49b93b3bdde",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 188,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "ec082d3a-95ad-50d4-bfb2-99c662eb17be",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 187,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "5b9cfbe2-986c-5525-9229-38ecdbe3214d",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 186,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "bf98cd7a-8cc4-59f2-a0cc-3bba2340228b",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 185,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "266fbad0-882c-5422-812f-cabeb9986b97",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 184,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "a2efe5f3-438a-5a0c-bcf3-b90a4bc60f11",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 183,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "035c6939-b387-54d4-9e3f-c460b65aff4a",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 182,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "74bd3aa2-c3a1-5fe1-966d-e10bbae06969",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 181,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "73a1b4c8-1723-5e37-a718-202eeea37588",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 180,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "3cb4f08c-d8aa-5e85-8bcc-7b1d1bf398ef",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 179,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "f8668429-f759-5939-92f3-1e15fd82e8ff",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 178,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "1d08c5bf-6a4b-57f3-ae09-cc6c9fab3965",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 177,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "1a134d25-9fef-51a7-bd47-cb71350e1bc0",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 176,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "3b0122a2-0a52-5044-8310-db16c5cdc35d",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 175,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "eb8ad54b-4e9e-57f5-a5d6-ec1f84c8ea8b",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 174,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "480cb808-3ceb-51cc-b053-6da748f3bbac",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 173,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "e67ef243-d5e8-57c0-b5c2-8eb224307f99",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 172,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "833b53c1-4d78-5702-9893-1e41af068063",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 171,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "f6225ffe-1a1e-5a68-8fdc-2feedb64a792",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 170,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "be02a192-dd6a-54da-ae83-76e5567b6633",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 169,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "6df74038-cc5c-5f62-a426-db5f36549b55",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 168,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "8256cfdb-f2d3-52f1-ab81-c09059e1dde1",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 167,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "6d748e7f-85ba-5fc6-b670-2e6dd41262b7",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 166,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "65e1bdbb-a593-5361-a993-a4195146cda2",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 165,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "390c6431-bfbf-5533-a3b3-10d5cc8b467f",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 164,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "accf0db1-19b9-548c-9e07-dc62ed448a8f",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 163,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "11bd68c9-210c-5b3d-a769-232029ff6ba2",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 162,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "f49c8d0f-9ce7-52b7-b0c8-c2767f557467",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 161,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "88cd1a32-00c5-58fd-92ec-eb0998ce4b1a",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 160,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "d663fb8e-d150-5f77-b70e-311fa622d381",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 159,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "f35ad0d4-77bd-5ccd-85c2-693ceca6bc76",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 158,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "fa66ee25-81ef-51bc-9886-c51b608b7676",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 157,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "37e82e4c-0275-5209-8597-7879d3098637",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 156,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "f385402c-8e6e-5e10-b172-7535f29ca46e",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 155,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "b633bb60-2004-5b92-a5e6-f23da19b9e1d",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 154,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "28dc0e18-7c25-53e9-b6aa-40e92483df27",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 153,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "2638d5a2-6ffd-5f9b-a5b7-a56dafea8a82",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 152,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "27fa1b1f-501a-5e93-8258-f4aef7af7494",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 151,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "aff41d0e-12d7-574b-af27-0b5c30d0137b",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 150,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "0510c578-1438-520f-84b2-0c269a597e5b",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 149,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "2a07a8c8-b1bb-5fe8-b243-f45a4793614e",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 148,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "0a797e48-cc2c-5fd9-af09-120ce61d74fc",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 147,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "064acba8-54f4-54bb-8948-47d065d93844",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 146,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "3913e884-ce7a-5568-93de-195501781247",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 145,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "748693a4-da00-50f9-8ad4-a80ce8f7e7a2",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 144,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "a96a5ae5-f24e-508b-b221-04e622940d08",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 143,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "f58e4241-58ee-559f-9f38-b423593e8713",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 142,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "2be0a958-5ba9-5522-879d-b55b9fadef70",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 141,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "f53ecc13-8014-5046-9148-42f1bab732fb",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 140,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "83de1902-fb40-57d2-b129-c58772503a8a",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 139,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "03451b9f-4346-52e8-9152-662d9a6f1311",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      },
+      {
+        "id": 138,
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "observation_id": "0ef25c43-bda8-59fb-8bc6-c8ccc35a9564",
+        "model_id": "native_compliant_v4@32eaaccd0a4f5468",
+        "evidence": {
+          "status": "excluded",
+          "reason": "Native16 v1 requires completed segments",
+          "production_alerts": 0,
+          "mode": "live"
+        }
+      }
+    ],
+    "bounds": {
+      "per_batch_inference_slots": 8,
+      "retained_records": 1000,
+      "queue": "Synchronous; no additional queue"
+    },
+    "restart": "Disabled unless explicitly configured; counters reset, retained evidence persists",
+    "qualification": "Experimental only; no production alerts, labels, escalation or promotion"
+  },
+  "benign_control_summary": {
+    "mode": "live",
+    "retained_observation_counts": {
+      "packet_metadata": 72
+    },
+    "protocol_observation_counts": {
+      "TCP": 47,
+      "UDP": 25
+    },
+    "receipts_per_second_last_60s": 1.2,
+    "rate_unit": "Server receipts per second over the last 60 seconds, not packet capture rate; includes aggregate flow records.",
+    "assets_retained": 1,
+    "detections_retained": 0,
+    "incidents_retained": 0,
+    "network_safety_verdict": null,
+    "kernel_packet_drops": null
+  },
+  "intentional_benign_fanout_peers": 0,
+  "detections": [
+    {
+      "id": "3d56fc54-a879-539b-ae4d-4bdbe2e598bc",
+      "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+      "interface": "\\Device\\NPF_Loopback",
+      "mode": "live",
+      "provider": "window_flow_state_pressure",
+      "source_kind": "window_summary",
+      "category": "operational_flow_state_pressure",
+      "source": "unknown",
+      "first_ns": 1797757369000000000,
+      "last_ns": 1797757381000000000,
+      "evidence": {
+        "detector_id": "window_flow_state_pressure",
+        "detector_version": "1",
+        "evidence_source": "window_summary",
+        "category": "operational_flow_state_pressure",
+        "severity": "operational_warning",
+        "severity_semantics": "Monitoring degradation, not a security classification",
+        "supporting_observations": [
+          "51fad7f2-b980-5cb7-8bcc-c7a2c3325870",
+          "14405676-ebe0-5620-ac29-39c00a564d0a",
+          "9134e976-3f97-547f-8524-1be9afdb47af",
+          "9a0affb4-a066-5c9e-9ddd-64f4df5e1e76",
+          "56111ff8-c981-5975-a9fe-f7a1d2daac66",
+          "70afb040-e2da-5f9c-8f60-84292383ca4f",
+          "30b6ce63-3333-599e-ab99-0d1edb48129c",
+          "795e2345-963f-5a9e-8a21-453e75dc9d0c",
+          "c572f500-138b-5163-aa5f-6a4be01fda14",
+          "aacec284-3b6e-57c6-8183-e63f49f53f2f",
+          "663d44a5-f453-5b7e-879e-aa503a25c17c",
+          "0c3b9440-1f1c-5ca2-8a3e-ad55bfef9cb8",
+          "7cc4ee55-8fc7-5db4-9f59-a830ba14cf17",
+          "7d7c40f4-335e-538c-9073-78470cf91c57",
+          "0e4e8d3e-e7f9-5bec-b295-698cd337ed90",
+          "a2f3d309-a892-5f67-97e1-824bef303fad",
+          "0b6e9bf9-9a3f-5225-99ab-cada6ff12cd0",
+          "1cc44167-421d-5f6d-9107-71d0cd7cd9f7",
+          "cb827619-25cb-5875-9dce-79bbcacafcf6",
+          "9b6e8753-440c-588f-b275-31f4523becdf",
+          "18ae5920-d3d4-513e-ba1a-8165823072f6",
+          "d80f432d-30e7-59a4-9841-3a41b7883b01",
+          "0d877992-ece4-521b-9ca0-45d10d25b372",
+          "58e9f9bb-850f-547d-aa91-ddce067aa0a7",
+          "a5b0383a-3ad9-509e-be1c-4ee23708b98c",
+          "9cd4c391-fa0e-51f0-841f-bd27b732893b",
+          "f4ef2058-9e0f-591b-9a57-3dc3d103db74",
+          "1a553696-470a-50a1-b2b5-a0f665dfda62",
+          "1ce38317-05f6-56b7-8b42-265191f79a61",
+          "dea723b8-2581-5b41-9c40-961afbff780e",
+          "27780cc2-b649-529a-a6fd-5e084a49e1d4",
+          "c24d4dbd-f171-59a0-8a79-dfe36cd87a72"
+        ],
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "timestamp_ns": 1797757381000000000,
+        "qualification": "operational_condition",
+        "verification_status": "observed_counter_not_attack_label",
+        "scope": "sensor_interface_global",
+        "explanation": "Flow state capacity caused 3 evictions in this observed window; 3 new flow segments. Completed-flow coverage is degraded; this does not imply malicious traffic.",
+        "window_partial": false,
+        "ground_truth_label": null,
+        "policy_id": "autoshield_detection_policy_v1",
+        "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+        "finding_class": "operational_resource_warning",
+        "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+        "first_decision_time_ns": 1797757371143720400,
+        "first_event_time_reference": "window_end",
+        "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time",
+        "repeated_supporting_events": 13
+      }
+    },
+    {
+      "id": "b7624bd3-f221-59e0-9b89-8eea9fee07d0",
+      "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+      "interface": "\\Device\\NPF_Loopback",
+      "mode": "live",
+      "provider": "window_connection_attempt_burst",
+      "source_kind": "window_summary",
+      "category": "observed_connection_attempt_burst",
+      "source": "unknown",
+      "first_ns": 1797757369000000000,
+      "last_ns": 1797757369000000000,
+      "evidence": {
+        "detector_id": "window_connection_attempt_burst",
+        "detector_version": "1",
+        "evidence_source": "window_summary",
+        "category": "observed_connection_attempt_burst",
+        "severity": "informational",
+        "severity_semantics": "Unverified rate heuristic, not maliciousness or calibrated probability",
+        "supporting_observations": [
+          "aeab258a-f0c2-527c-bd56-cde79c4a2430",
+          "090d6e77-4bb2-59f4-890b-924628c65c6f",
+          "0d5a2d1f-b37b-590e-a7ab-f2feaf14ff15",
+          "88c092bb-80a4-5f17-a987-141a2d9ca872",
+          "f9995262-7770-55c3-a5e6-569be56c2845",
+          "90885e30-8e26-5b68-b00a-d310e1c2bfca",
+          "8cd12eb6-760e-55d1-a5be-3308df57276b",
+          "4a2a9adc-1c65-5087-8113-be7fec92d0ba",
+          "404fa37e-1461-57e1-9e4e-ce3de3c82d93",
+          "9b3aaca3-2752-52de-8414-d1f3b2409e65",
+          "223581f1-9d8f-53ff-a139-fa35d5e1a1ee",
+          "abf1cf22-2eb0-5f2b-9bf7-cb1849523674",
+          "65d0c222-1020-506b-9f9e-c845fdf26f85",
+          "eedd887e-c3bc-5922-821c-0e0933d021a7",
+          "b36558df-d9cc-5e11-ac4a-61b13519037b",
+          "49f62592-98dc-5e1f-84a1-78528707a564",
+          "e30f35e5-9723-5e12-914c-97b74edbfb64"
+        ],
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "timestamp_ns": 1797757369000000000,
+        "qualification": "experimental_heuristic",
+        "verification_status": "unverified",
+        "scope": "sensor_interface_global",
+        "threshold_syn_without_ack_per_s": 50,
+        "observed_syn_without_ack_per_s": 74.0,
+        "explanation": "Observed 74 TCP SYN-without-ACK packets in 1s, threshold 50/s. These are attempt indicators, not unique connections. Legitimate parallel activity can trigger this.",
+        "quality_packets": 0,
+        "unknown_tcp_flags": 0,
+        "ground_truth_label": null,
+        "policy_id": "autoshield_detection_policy_v1",
+        "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+        "finding_class": "informational_network_observation",
+        "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+        "first_decision_time_ns": 1797757371135719500,
+        "first_event_time_reference": "window_end",
+        "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time"
+      }
+    }
+  ],
+  "coverage": {
+    "mode": "live",
+    "retained_observations_by_resolution": {
+      "active_flow": 227,
+      "completed_flow": 32,
+      "packet_metadata": 1696,
+      "window_summary": 15
+    },
+    "feature_computability": {
+      "native16": {
+        "numerator": 32,
+        "denominator": 259,
+        "unit": "retained exported flow segments"
+      },
+      "window12": {
+        "numerator": 14,
+        "denominator": 15,
+        "unit": "retained window summaries"
+      }
+    },
+    "exclusion_reasons": {
+      "native16: Native16 v1 requires completed segments": 227,
+      "window12: Incomplete window or unavailable observed TCP flags": 1
+    },
+    "windows_reporting_flow_evictions": 13,
+    "actual_ml_inference_attempts": 0,
+    "inference_count_scope": "Audited native offline API attempts may repeat and need not link to retained telemetry; not a security coverage ratio. Automatic qualified live inference remains unavailable.",
+    "qualified_live_models": 0,
+    "model_unavailability_reason": "No qualified model for packet, native completed-flow or window representation",
+    "sensors": [
+      {
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "name": "Actual authorized benign loopback packet test",
+        "provider": "tshark_fields_v1",
+        "interface": "\\Device\\NPF_Loopback",
+        "mode": "live",
+        "state": "degraded",
+        "degradation_reasons": [
+          "agent_delivery_queue_loss",
+          "flow_state_pressure"
+        ],
+        "agent_declared_flow": {
+          "packets": 1834,
+          "unsupported": 0,
+          "late_packets": 0,
+          "out_of_order": 0,
+          "duplicates": 0,
+          "capacity_evictions": 227,
+          "exports": 259
+        },
+        "agent_declared_window": {
+          "input_packets": 1834,
+          "accepted_ip_packets": 1834,
+          "rejected_ip_metadata": 0,
+          "late_packets": 0,
+          "capacity_rejected_packets": 0,
+          "capacity_partial_windows": 0,
+          "exported_windows": 15,
+          "peak_open_windows": 3
+        },
+        "collector": {
+          "parsed_packets": 1834,
+          "parse_errors": 0,
+          "queue_dropped": 0,
+          "stdout_rows": 1834,
+          "stdout_bytes": 174782,
+          "parse_ns_total": 151084200,
+          "parse_ns_max": 3463400,
+          "queue_high_water": 204,
+          "polled_packets": 1834,
+          "queue_residence_ns_total": 75633892300,
+          "queue_residence_ns_max": 63995400,
+          "queue_depth": 0,
+          "queue_capacity": 256,
+          "process_exit_code": 1
+        },
+        "outbound_queue_high_water": 286,
+        "packet_processing_ns_total": 122653300,
+        "packet_processing_ns_max": 2275400,
+        "queue_dropped": 138,
+        "packet_queue_dropped": 138,
+        "summary_queue_dropped": 0,
+        "window_queue_dropped": 0,
+        "delivery_policy": "resolution_priority",
+        "delivery_errors": 0,
+        "kernel_capture_drops": null,
+        "flow_state_capacity": 32,
+        "peak_flow_occupancy": 32,
+        "heartbeat_age_s": 1.17627,
+        "collecting": false
+      }
+    ],
+    "network_safe_verdict": null,
+    "scope": "Retained evidence and latest agent-declared counters; different units never pooled. Computable features are not security coverage, training readiness or inference. Kernel/transport losses may be unknown; stale counters are not current capture rates."
+  },
+  "window_delivery": {
+    "retained_windows": 15,
+    "expected_exported_windows": 15,
+    "complete_delivery_of_exported_windows": true,
+    "summarized_ip_packets": 1834,
+    "partial_windows": 1,
+    "complete_window_end_to_receipt_p95_ms": 2283.5477,
+    "negative_clock_differences": 0,
+    "scope": "All retained windows of a dedicated sensor. Full-window boundary to server receipt includes lateness policy, collector and delivery. Not first-packet/attack/decision/browser latency. Same-host or synchronized clocks required; equality does not establish physical capture completeness."
+  },
+  "notification_probe": {
+    "first_observed_detections": [
+      {
+        "detection_id": "b7624bd3-f221-59e0-9b89-8eea9fee07d0",
+        "category": "observed_connection_attempt_burst",
+        "source_kind": "window_summary",
+        "decision_to_ws_hint_and_http_client_observation_ms": 653.381
+      },
+      {
+        "detection_id": "3d56fc54-a879-539b-ae4d-4bdbe2e598bc",
+        "category": "operational_flow_state_pressure",
+        "source_kind": "window_summary",
+        "decision_to_ws_hint_and_http_client_observation_ms": 645.3801
+      }
+    ],
+    "all_final_detection_ids_seen": true,
+    "hint_frame_delays_ms": [
+      0.0,
+      0.0,
+      0.9982,
+      0.0,
+      0.0,
+      1.0066,
+      0.0,
+      0.0,
+      1.001,
+      0.9997,
+      0.0,
+      0.0,
+      6.9807,
+      1.003,
+      0.0,
+      0.9855,
+      1.5235,
+      0.0,
+      0.0
+    ],
+    "errors": [],
+    "scope": "Same-host authenticated WebSocket coalesced hint followed by HTTP evidence fetch; client timestamps include polling and request overhead. Not durable alert transport, pure WebSocket latency or browser rendering."
+  },
+  "decision_latency_by_resolution": [
+    {
+      "category": "operational_flow_state_pressure",
+      "source_kind": "window_summary",
+      "reference": "window_end",
+      "event_boundary_to_first_decision_ms": 2143.7204
+    },
+    {
+      "category": "observed_connection_attempt_burst",
+      "source_kind": "window_summary",
+      "reference": "window_end",
+      "event_boundary_to_first_decision_ms": 2135.7195
+    }
+  ],
+  "configuration": {
+    "flow_state_cap": 32,
+    "delivery_policy": "resolution_priority",
+    "workload_seconds": 12,
+    "window_attempt_threshold_per_s": 50,
+    "total_queue_record_budget": 320,
+    "workload_revision": "v5_explicit_readiness_probe_boundaries"
+  },
+  "packet_accounting": {
+    "reference_packets": 1835,
+    "live_parsed_packets": 1834,
+    "live_vs_reference_count_matches": false,
+    "collector_queue_drops": 0,
+    "processed_flow_input_packets": 1834,
+    "processed_window_input_packets": 1834,
+    "retained_packet_details": 1696,
+    "scope": "Distinct capture sessions can disagree; do not infer zero kernel loss. Raw-detail delivery loss is separate from collector loss and aggregation coverage."
+  },
+  "scenario_events": [
+    {
+      "scenario": "ordinary_owned_echo",
+      "start_ns": 1797757367072772300,
+      "end_ns": 1797757367943796800,
+      "intent": "benign",
+      "expected_tcp_echoes": 10,
+      "expected_udp_echoes": 10,
+      "label_mapping": "Not assigned to exported units automatically"
+    },
+    {
+      "scenario": "intentional_benign_connection_burst",
+      "start_ns": 1797757368107309200,
+      "end_ns": 1797757368178337900,
+      "requested_connections": 60,
+      "successful_connect_calls": 60,
+      "intent": "benign positive control for a rate heuristic; not an attack"
+    },
+    {
+      "scenario": "sustained_benign_connections",
+      "start_ns": 1797757368178337900,
+      "end_ns": 1797757380200909200,
+      "target_connections_per_s": 20,
+      "successful_connect_calls": 192,
+      "intent": "benign resource-pressure control"
+    }
+  ],
+  "workload_errors": [],
+  "incident_evidence": [
+    {
+      "incident": {
+        "id": "3cd30057-b08e-587a-a699-5b8856e33ada",
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "mode": "live",
+        "category": "operational_flow_state_pressure",
+        "source": "unknown",
+        "first_ns": 1797757369000000000,
+        "last_ns": 1797757381000000000,
+        "detection_ids": [
+          "3d56fc54-a879-539b-ae4d-4bdbe2e598bc"
+        ],
+        "review": {}
+      },
+      "detections": [
+        {
+          "id": "3d56fc54-a879-539b-ae4d-4bdbe2e598bc",
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "provider": "window_flow_state_pressure",
+          "source_kind": "window_summary",
+          "category": "operational_flow_state_pressure",
+          "source": "unknown",
+          "first_ns": 1797757369000000000,
+          "last_ns": 1797757381000000000,
+          "evidence": {
+            "detector_id": "window_flow_state_pressure",
+            "detector_version": "1",
+            "evidence_source": "window_summary",
+            "category": "operational_flow_state_pressure",
+            "severity": "operational_warning",
+            "severity_semantics": "Monitoring degradation, not a security classification",
+            "supporting_observations": [
+              "51fad7f2-b980-5cb7-8bcc-c7a2c3325870",
+              "14405676-ebe0-5620-ac29-39c00a564d0a",
+              "9134e976-3f97-547f-8524-1be9afdb47af",
+              "9a0affb4-a066-5c9e-9ddd-64f4df5e1e76",
+              "56111ff8-c981-5975-a9fe-f7a1d2daac66",
+              "70afb040-e2da-5f9c-8f60-84292383ca4f",
+              "30b6ce63-3333-599e-ab99-0d1edb48129c",
+              "795e2345-963f-5a9e-8a21-453e75dc9d0c",
+              "c572f500-138b-5163-aa5f-6a4be01fda14",
+              "aacec284-3b6e-57c6-8183-e63f49f53f2f",
+              "663d44a5-f453-5b7e-879e-aa503a25c17c",
+              "0c3b9440-1f1c-5ca2-8a3e-ad55bfef9cb8",
+              "7cc4ee55-8fc7-5db4-9f59-a830ba14cf17",
+              "7d7c40f4-335e-538c-9073-78470cf91c57",
+              "0e4e8d3e-e7f9-5bec-b295-698cd337ed90",
+              "a2f3d309-a892-5f67-97e1-824bef303fad",
+              "0b6e9bf9-9a3f-5225-99ab-cada6ff12cd0",
+              "1cc44167-421d-5f6d-9107-71d0cd7cd9f7",
+              "cb827619-25cb-5875-9dce-79bbcacafcf6",
+              "9b6e8753-440c-588f-b275-31f4523becdf",
+              "18ae5920-d3d4-513e-ba1a-8165823072f6",
+              "d80f432d-30e7-59a4-9841-3a41b7883b01",
+              "0d877992-ece4-521b-9ca0-45d10d25b372",
+              "58e9f9bb-850f-547d-aa91-ddce067aa0a7",
+              "a5b0383a-3ad9-509e-be1c-4ee23708b98c",
+              "9cd4c391-fa0e-51f0-841f-bd27b732893b",
+              "f4ef2058-9e0f-591b-9a57-3dc3d103db74",
+              "1a553696-470a-50a1-b2b5-a0f665dfda62",
+              "1ce38317-05f6-56b7-8b42-265191f79a61",
+              "dea723b8-2581-5b41-9c40-961afbff780e",
+              "27780cc2-b649-529a-a6fd-5e084a49e1d4",
+              "c24d4dbd-f171-59a0-8a79-dfe36cd87a72"
+            ],
+            "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+            "timestamp_ns": 1797757381000000000,
+            "qualification": "operational_condition",
+            "verification_status": "observed_counter_not_attack_label",
+            "scope": "sensor_interface_global",
+            "explanation": "Flow state capacity caused 3 evictions in this observed window; 3 new flow segments. Completed-flow coverage is degraded; this does not imply malicious traffic.",
+            "window_partial": false,
+            "ground_truth_label": null,
+            "policy_id": "autoshield_detection_policy_v1",
+            "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+            "finding_class": "operational_resource_warning",
+            "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+            "first_decision_time_ns": 1797757371143720400,
+            "first_event_time_reference": "window_end",
+            "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time",
+            "repeated_supporting_events": 13
+          }
+        }
+      ],
+      "supporting_observations": [
+        {
+          "id": 1915,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "0b6e9bf9-9a3f-5225-99ab-cada6ff12cd0",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380004119700,
+          "received_at": "2026-12-20T09:03:00.676267+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "0b6e9bf9-9a3f-5225-99ab-cada6ff12cd0",
+            "event_time_ns": 1797757380004119700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "0b6e9bf9-9a3f-5225-99ab-cada6ff12cd0",
+              "time_ns": 1797757380004119700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64818,
+              "destination_port": 60708,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1799,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "0c3b9440-1f1c-5ca2-8a3e-ad55bfef9cb8",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379088890300,
+          "received_at": "2026-12-20T09:02:59.804945+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "0c3b9440-1f1c-5ca2-8a3e-ad55bfef9cb8",
+            "event_time_ns": 1797757379088890300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "0c3b9440-1f1c-5ca2-8a3e-ad55bfef9cb8",
+              "time_ns": 1797757379088890300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64795,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1921,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "0d877992-ece4-521b-9ca0-45d10d25b372",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380019793300,
+          "received_at": "2026-12-20T09:03:00.695389+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64818,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "0d877992-ece4-521b-9ca0-45d10d25b372",
+            "event_time_ns": 1797757380019793300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "0d877992-ece4-521b-9ca0-45d10d25b372",
+              "time_ns": 1797757380019793300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64818,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1802,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "0e4e8d3e-e7f9-5bec-b295-698cd337ed90",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379138955800,
+          "received_at": "2026-12-20T09:02:59.816953+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64797,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "0e4e8d3e-e7f9-5bec-b295-698cd337ed90",
+            "event_time_ns": 1797757379138955800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "0e4e8d3e-e7f9-5bec-b295-698cd337ed90",
+              "time_ns": 1797757379138955800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64797,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1789,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "14405676-ebe0-5620-ac29-39c00a564d0a",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379012139400,
+          "received_at": "2026-12-20T09:02:59.786431+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "14405676-ebe0-5620-ac29-39c00a564d0a",
+            "event_time_ns": 1797757379012139400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "14405676-ebe0-5620-ac29-39c00a564d0a",
+              "time_ns": 1797757379012139400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64794,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1919,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "18ae5920-d3d4-513e-ba1a-8165823072f6",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380004592600,
+          "received_at": "2026-12-20T09:03:00.693401+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "18ae5920-d3d4-513e-ba1a-8165823072f6",
+            "event_time_ns": 1797757380004592600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "18ae5920-d3d4-513e-ba1a-8165823072f6",
+              "time_ns": 1797757380004592600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64818,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1926,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "1a553696-470a-50a1-b2b5-a0f665dfda62",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380068349800,
+          "received_at": "2026-12-20T09:03:00.712036+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64819,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "1a553696-470a-50a1-b2b5-a0f665dfda62",
+            "event_time_ns": 1797757380068349800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "1a553696-470a-50a1-b2b5-a0f665dfda62",
+              "time_ns": 1797757380068349800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64819,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1916,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "1cc44167-421d-5f6d-9107-71d0cd7cd9f7",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380004275200,
+          "received_at": "2026-12-20T09:03:00.688399+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64818,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "1cc44167-421d-5f6d-9107-71d0cd7cd9f7",
+            "event_time_ns": 1797757380004275200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "1cc44167-421d-5f6d-9107-71d0cd7cd9f7",
+              "time_ns": 1797757380004275200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64818,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1927,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "1ce38317-05f6-56b7-8b42-265191f79a61",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380068599700,
+          "received_at": "2026-12-20T09:03:00.713134+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64819,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "1ce38317-05f6-56b7-8b42-265191f79a61",
+            "event_time_ns": 1797757380068599700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "1ce38317-05f6-56b7-8b42-265191f79a61",
+              "time_ns": 1797757380068599700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64819,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1929,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "27780cc2-b649-529a-a6fd-5e084a49e1d4",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380129614100,
+          "received_at": "2026-12-20T09:03:00.715133+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "27780cc2-b649-529a-a6fd-5e084a49e1d4",
+            "event_time_ns": 1797757380129614100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "27780cc2-b649-529a-a6fd-5e084a49e1d4",
+              "time_ns": 1797757380129614100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64821,
+              "destination_port": 60708,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1794,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "30b6ce63-3333-599e-ab99-0d1edb48129c",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379088344700,
+          "received_at": "2026-12-20T09:02:59.790397+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "30b6ce63-3333-599e-ab99-0d1edb48129c",
+            "event_time_ns": 1797757379088344700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "30b6ce63-3333-599e-ab99-0d1edb48129c",
+              "time_ns": 1797757379088344700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64795,
+              "destination_port": 60708,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1788,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "51fad7f2-b980-5cb7-8bcc-c7a2c3325870",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379012098700,
+          "received_at": "2026-12-20T09:02:59.784434+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64794,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "51fad7f2-b980-5cb7-8bcc-c7a2c3325870",
+            "event_time_ns": 1797757379012098700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "51fad7f2-b980-5cb7-8bcc-c7a2c3325870",
+              "time_ns": 1797757379012098700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64794,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1792,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "56111ff8-c981-5975-a9fe-f7a1d2daac66",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379012417000,
+          "received_at": "2026-12-20T09:02:59.788435+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64794,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "56111ff8-c981-5975-a9fe-f7a1d2daac66",
+            "event_time_ns": 1797757379012417000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "56111ff8-c981-5975-a9fe-f7a1d2daac66",
+              "time_ns": 1797757379012417000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64794,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1922,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "58e9f9bb-850f-547d-aa91-ddce067aa0a7",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380068022000,
+          "received_at": "2026-12-20T09:03:00.696393+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "58e9f9bb-850f-547d-aa91-ddce067aa0a7",
+            "event_time_ns": 1797757380068022000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "58e9f9bb-850f-547d-aa91-ddce067aa0a7",
+              "time_ns": 1797757380068022000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64819,
+              "destination_port": 60708,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1798,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "663d44a5-f453-5b7e-879e-aa503a25c17c",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379088781000,
+          "received_at": "2026-12-20T09:02:59.803956+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "663d44a5-f453-5b7e-879e-aa503a25c17c",
+            "event_time_ns": 1797757379088781000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "663d44a5-f453-5b7e-879e-aa503a25c17c",
+              "time_ns": 1797757379088781000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64795,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1793,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "70afb040-e2da-5f9c-8f60-84292383ca4f",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379012456200,
+          "received_at": "2026-12-20T09:02:59.789430+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "70afb040-e2da-5f9c-8f60-84292383ca4f",
+            "event_time_ns": 1797757379012456200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "70afb040-e2da-5f9c-8f60-84292383ca4f",
+              "time_ns": 1797757379012456200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64794,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1795,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "795e2345-963f-5a9e-8a21-453e75dc9d0c",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379088506300,
+          "received_at": "2026-12-20T09:02:59.800948+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64795,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "795e2345-963f-5a9e-8a21-453e75dc9d0c",
+            "event_time_ns": 1797757379088506300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "795e2345-963f-5a9e-8a21-453e75dc9d0c",
+              "time_ns": 1797757379088506300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64795,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1800,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "7cc4ee55-8fc7-5db4-9f59-a830ba14cf17",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379088932500,
+          "received_at": "2026-12-20T09:02:59.805946+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64795,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "7cc4ee55-8fc7-5db4-9f59-a830ba14cf17",
+            "event_time_ns": 1797757379088932500,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "7cc4ee55-8fc7-5db4-9f59-a830ba14cf17",
+              "time_ns": 1797757379088932500,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64795,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1801,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "7d7c40f4-335e-538c-9073-78470cf91c57",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379138825600,
+          "received_at": "2026-12-20T09:02:59.806947+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "7d7c40f4-335e-538c-9073-78470cf91c57",
+            "event_time_ns": 1797757379138825600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "7d7c40f4-335e-538c-9073-78470cf91c57",
+              "time_ns": 1797757379138825600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64797,
+              "destination_port": 60708,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1790,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "9134e976-3f97-547f-8524-1be9afdb47af",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379012363700,
+          "received_at": "2026-12-20T09:02:59.787429+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "9134e976-3f97-547f-8524-1be9afdb47af",
+            "event_time_ns": 1797757379012363700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "9134e976-3f97-547f-8524-1be9afdb47af",
+              "time_ns": 1797757379012363700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64794,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1791,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "9a0affb4-a066-5c9e-9ddd-64f4df5e1e76",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379012390300,
+          "received_at": "2026-12-20T09:02:59.787429+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64794,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "9a0affb4-a066-5c9e-9ddd-64f4df5e1e76",
+            "event_time_ns": 1797757379012390300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "9a0affb4-a066-5c9e-9ddd-64f4df5e1e76",
+              "time_ns": 1797757379012390300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64794,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1918,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "9b6e8753-440c-588f-b275-31f4523becdf",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380004558600,
+          "received_at": "2026-12-20T09:03:00.692370+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64818,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "9b6e8753-440c-588f-b275-31f4523becdf",
+            "event_time_ns": 1797757380004558600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "9b6e8753-440c-588f-b275-31f4523becdf",
+              "time_ns": 1797757380004558600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64818,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1924,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "9cd4c391-fa0e-51f0-841f-bd27b732893b",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380068176400,
+          "received_at": "2026-12-20T09:03:00.710131+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "9cd4c391-fa0e-51f0-841f-bd27b732893b",
+            "event_time_ns": 1797757380068176400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "9cd4c391-fa0e-51f0-841f-bd27b732893b",
+              "time_ns": 1797757380068176400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64819,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1950,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "a2f3d309-a892-5f67-97e1-824bef303fad",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "window_summary",
+          "event_ns": 1797757381000000000,
+          "received_at": "2026-12-20T09:03:03.253748+00:00",
+          "source": null,
+          "destination": null,
+          "protocol": null,
+          "destination_port": null,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "a2f3d309-a892-5f67-97e1-824bef303fad",
+            "event_time_ns": 1797757381000000000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "autoshield_window_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP metadata only; aggregate scope, capped diversity, packet loss may be unknown."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "window_summary",
+            "data": {
+              "window_id": "a2f3d309-a892-5f67-97e1-824bef303fad",
+              "start_ns": 1797757380000000000,
+              "end_ns": 1797757381000000000,
+              "first_packet_ns": 1797757380004119700,
+              "last_packet_ns": 1797757380129975800,
+              "event_time_ns": 1797757381000000000,
+              "span_ns": 1000000000,
+              "lateness_ns": 2000000000,
+              "diversity_cap": 128,
+              "max_open_windows": 8,
+              "partial": false,
+              "termination": "watermark",
+              "left_censored": false,
+              "packet_count": 21,
+              "ip_bytes": 912,
+              "tcp_packets": 21,
+              "udp_packets": 0,
+              "syn_without_ack": 3,
+              "ack_packets": 18,
+              "fin_packets": 6,
+              "rst_packets": 0,
+              "unknown_tcp_flags": 0,
+              "quality_packets": 0,
+              "distinct_sources_lower_bound": 1,
+              "distinct_destinations_lower_bound": 1,
+              "distinct_destination_ports_lower_bound": 4,
+              "diversity_overflow_observations": 0,
+              "new_flow_segments": 3,
+              "flow_evictions": 3,
+              "supporting_packet_ids": [
+                "0b6e9bf9-9a3f-5225-99ab-cada6ff12cd0",
+                "1cc44167-421d-5f6d-9107-71d0cd7cd9f7",
+                "cb827619-25cb-5875-9dce-79bbcacafcf6",
+                "9b6e8753-440c-588f-b275-31f4523becdf",
+                "18ae5920-d3d4-513e-ba1a-8165823072f6",
+                "d80f432d-30e7-59a4-9841-3a41b7883b01",
+                "0d877992-ece4-521b-9ca0-45d10d25b372",
+                "58e9f9bb-850f-547d-aa91-ddce067aa0a7",
+                "a5b0383a-3ad9-509e-be1c-4ee23708b98c",
+                "9cd4c391-fa0e-51f0-841f-bd27b732893b",
+                "f4ef2058-9e0f-591b-9a57-3dc3d103db74",
+                "1a553696-470a-50a1-b2b5-a0f665dfda62",
+                "1ce38317-05f6-56b7-8b42-265191f79a61",
+                "dea723b8-2581-5b41-9c40-961afbff780e",
+                "27780cc2-b649-529a-a6fd-5e084a49e1d4",
+                "c24d4dbd-f171-59a0-8a79-dfe36cd87a72"
+              ],
+              "late_packets_before_export": 0,
+              "extractor": "autoshield_window_v1",
+              "feature_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+              "scope": "sensor_interface_global"
+            }
+          }
+        },
+        {
+          "id": 1923,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "a5b0383a-3ad9-509e-be1c-4ee23708b98c",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380068145000,
+          "received_at": "2026-12-20T09:03:00.708142+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64819,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "a5b0383a-3ad9-509e-be1c-4ee23708b98c",
+            "event_time_ns": 1797757380068145000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "a5b0383a-3ad9-509e-be1c-4ee23708b98c",
+              "time_ns": 1797757380068145000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64819,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1797,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "aacec284-3b6e-57c6-8183-e63f49f53f2f",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379088762000,
+          "received_at": "2026-12-20T09:02:59.802932+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64795,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "aacec284-3b6e-57c6-8183-e63f49f53f2f",
+            "event_time_ns": 1797757379088762000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "aacec284-3b6e-57c6-8183-e63f49f53f2f",
+              "time_ns": 1797757379088762000,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64795,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1930,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "c24d4dbd-f171-59a0-8a79-dfe36cd87a72",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380129721900,
+          "received_at": "2026-12-20T09:03:00.727137+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 64821,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "c24d4dbd-f171-59a0-8a79-dfe36cd87a72",
+            "event_time_ns": 1797757380129721900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "c24d4dbd-f171-59a0-8a79-dfe36cd87a72",
+              "time_ns": 1797757380129721900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 64821,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1796,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "c572f500-138b-5163-aa5f-6a4be01fda14",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757379088566800,
+          "received_at": "2026-12-20T09:02:59.802932+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "c572f500-138b-5163-aa5f-6a4be01fda14",
+            "event_time_ns": 1797757379088566800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "c572f500-138b-5163-aa5f-6a4be01fda14",
+              "time_ns": 1797757379088566800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64795,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1917,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "cb827619-25cb-5875-9dce-79bbcacafcf6",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380004318100,
+          "received_at": "2026-12-20T09:03:00.690390+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "cb827619-25cb-5875-9dce-79bbcacafcf6",
+            "event_time_ns": 1797757380004318100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "cb827619-25cb-5875-9dce-79bbcacafcf6",
+              "time_ns": 1797757380004318100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64818,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1920,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "d80f432d-30e7-59a4-9841-3a41b7883b01",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380019616600,
+          "received_at": "2026-12-20T09:03:00.694395+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "d80f432d-30e7-59a4-9841-3a41b7883b01",
+            "event_time_ns": 1797757380019616600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "d80f432d-30e7-59a4-9841-3a41b7883b01",
+              "time_ns": 1797757380019616600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64818,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1928,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "dea723b8-2581-5b41-9c40-961afbff780e",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380068699900,
+          "received_at": "2026-12-20T09:03:00.714137+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "dea723b8-2581-5b41-9c40-961afbff780e",
+            "event_time_ns": 1797757380068699900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "dea723b8-2581-5b41-9c40-961afbff780e",
+              "time_ns": 1797757380068699900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64819,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 1925,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "f4ef2058-9e0f-591b-9a57-3dc3d103db74",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757380068333400,
+          "received_at": "2026-12-20T09:03:00.711135+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "f4ef2058-9e0f-591b-9a57-3dc3d103db74",
+            "event_time_ns": 1797757380068333400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "f4ef2058-9e0f-591b-9a57-3dc3d103db74",
+              "time_ns": 1797757380068333400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 64819,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        }
+      ],
+      "missing_retained_observation_ids": []
+    },
+    {
+      "incident": {
+        "id": "af8e68b8-609b-59a9-8c9f-b83e1b8fcbd6",
+        "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+        "mode": "live",
+        "category": "observed_connection_attempt_burst",
+        "source": "unknown",
+        "first_ns": 1797757369000000000,
+        "last_ns": 1797757369000000000,
+        "detection_ids": [
+          "b7624bd3-f221-59e0-9b89-8eea9fee07d0"
+        ],
+        "review": {}
+      },
+      "detections": [
+        {
+          "id": "b7624bd3-f221-59e0-9b89-8eea9fee07d0",
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "provider": "window_connection_attempt_burst",
+          "source_kind": "window_summary",
+          "category": "observed_connection_attempt_burst",
+          "source": "unknown",
+          "first_ns": 1797757369000000000,
+          "last_ns": 1797757369000000000,
+          "evidence": {
+            "detector_id": "window_connection_attempt_burst",
+            "detector_version": "1",
+            "evidence_source": "window_summary",
+            "category": "observed_connection_attempt_burst",
+            "severity": "informational",
+            "severity_semantics": "Unverified rate heuristic, not maliciousness or calibrated probability",
+            "supporting_observations": [
+              "aeab258a-f0c2-527c-bd56-cde79c4a2430",
+              "090d6e77-4bb2-59f4-890b-924628c65c6f",
+              "0d5a2d1f-b37b-590e-a7ab-f2feaf14ff15",
+              "88c092bb-80a4-5f17-a987-141a2d9ca872",
+              "f9995262-7770-55c3-a5e6-569be56c2845",
+              "90885e30-8e26-5b68-b00a-d310e1c2bfca",
+              "8cd12eb6-760e-55d1-a5be-3308df57276b",
+              "4a2a9adc-1c65-5087-8113-be7fec92d0ba",
+              "404fa37e-1461-57e1-9e4e-ce3de3c82d93",
+              "9b3aaca3-2752-52de-8414-d1f3b2409e65",
+              "223581f1-9d8f-53ff-a139-fa35d5e1a1ee",
+              "abf1cf22-2eb0-5f2b-9bf7-cb1849523674",
+              "65d0c222-1020-506b-9f9e-c845fdf26f85",
+              "eedd887e-c3bc-5922-821c-0e0933d021a7",
+              "b36558df-d9cc-5e11-ac4a-61b13519037b",
+              "49f62592-98dc-5e1f-84a1-78528707a564",
+              "e30f35e5-9723-5e12-914c-97b74edbfb64"
+            ],
+            "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+            "timestamp_ns": 1797757369000000000,
+            "qualification": "experimental_heuristic",
+            "verification_status": "unverified",
+            "scope": "sensor_interface_global",
+            "threshold_syn_without_ack_per_s": 50,
+            "observed_syn_without_ack_per_s": 74.0,
+            "explanation": "Observed 74 TCP SYN-without-ACK packets in 1s, threshold 50/s. These are attempt indicators, not unique connections. Legitimate parallel activity can trigger this.",
+            "quality_packets": 0,
+            "unknown_tcp_flags": 0,
+            "ground_truth_label": null,
+            "policy_id": "autoshield_detection_policy_v1",
+            "policy_sha256": "8821d04ffac25b6e9a20384c18b5d0171c3c44e9bce72a25312b6fba01a5faed",
+            "finding_class": "informational_network_observation",
+            "incident_semantics": "Evidence grouping only; requires analyst evidence for confirmation",
+            "first_decision_time_ns": 1797757371135719500,
+            "first_event_time_reference": "window_end",
+            "decision_time_scope": "Server wall clock after provider decision, before transaction commit; not alert delivery time"
+          }
+        }
+      ],
+      "supporting_observations": [
+        {
+          "id": 73,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "090d6e77-4bb2-59f4-890b-924628c65c6f",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368107820800,
+          "received_at": "2026-12-20T09:02:48.226041+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "090d6e77-4bb2-59f4-890b-924628c65c6f",
+            "event_time_ns": 1797757368107820800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "090d6e77-4bb2-59f4-890b-924628c65c6f",
+              "time_ns": 1797757368107820800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58145,
+              "destination_port": 60708,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 77,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "0d5a2d1f-b37b-590e-a7ab-f2feaf14ff15",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368107883400,
+          "received_at": "2026-12-20T09:02:48.578388+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 58145,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "0d5a2d1f-b37b-590e-a7ab-f2feaf14ff15",
+            "event_time_ns": 1797757368107883400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "0d5a2d1f-b37b-590e-a7ab-f2feaf14ff15",
+              "time_ns": 1797757368107883400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 58145,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 85,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "223581f1-9d8f-53ff-a139-fa35d5e1a1ee",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368125250100,
+          "received_at": "2026-12-20T09:02:48.604377+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "223581f1-9d8f-53ff-a139-fa35d5e1a1ee",
+            "event_time_ns": 1797757368125250100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "223581f1-9d8f-53ff-a139-fa35d5e1a1ee",
+              "time_ns": 1797757368125250100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58146,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 83,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "404fa37e-1461-57e1-9e4e-ce3de3c82d93",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368124771600,
+          "received_at": "2026-12-20T09:02:48.595373+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "404fa37e-1461-57e1-9e4e-ce3de3c82d93",
+            "event_time_ns": 1797757368124771600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "404fa37e-1461-57e1-9e4e-ce3de3c82d93",
+              "time_ns": 1797757368124771600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58146,
+              "destination_port": 60708,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 90,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "49f62592-98dc-5e1f-84a1-78528707a564",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368141835100,
+          "received_at": "2026-12-20T09:02:48.616384+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": true,
+          "data": {
+            "observation_id": "49f62592-98dc-5e1f-84a1-78528707a564",
+            "event_time_ns": 1797757368141835100,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "49f62592-98dc-5e1f-84a1-78528707a564",
+              "time_ns": 1797757368141835100,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58147,
+              "destination_port": 60708,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 2,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 82,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "4a2a9adc-1c65-5087-8113-be7fec92d0ba",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368123369300,
+          "received_at": "2026-12-20T09:02:48.593382+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 58145,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "4a2a9adc-1c65-5087-8113-be7fec92d0ba",
+            "event_time_ns": 1797757368123369300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "4a2a9adc-1c65-5087-8113-be7fec92d0ba",
+              "time_ns": 1797757368123369300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 58145,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 87,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "65d0c222-1020-506b-9f9e-c845fdf26f85",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368141205200,
+          "received_at": "2026-12-20T09:02:48.610379+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "65d0c222-1020-506b-9f9e-c845fdf26f85",
+            "event_time_ns": 1797757368141205200,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "65d0c222-1020-506b-9f9e-c845fdf26f85",
+              "time_ns": 1797757368141205200,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58146,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 78,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "88c092bb-80a4-5f17-a987-141a2d9ca872",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368107900800,
+          "received_at": "2026-12-20T09:02:48.584280+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "88c092bb-80a4-5f17-a987-141a2d9ca872",
+            "event_time_ns": 1797757368107900800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "88c092bb-80a4-5f17-a987-141a2d9ca872",
+              "time_ns": 1797757368107900800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58145,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 81,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "8cd12eb6-760e-55d1-a5be-3308df57276b",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368123220900,
+          "received_at": "2026-12-20T09:02:48.592386+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "8cd12eb6-760e-55d1-a5be-3308df57276b",
+            "event_time_ns": 1797757368123220900,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "8cd12eb6-760e-55d1-a5be-3308df57276b",
+              "time_ns": 1797757368123220900,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58145,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 80,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "90885e30-8e26-5b68-b00a-d310e1c2bfca",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368108310600,
+          "received_at": "2026-12-20T09:02:48.590379+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "90885e30-8e26-5b68-b00a-d310e1c2bfca",
+            "event_time_ns": 1797757368108310600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "90885e30-8e26-5b68-b00a-d310e1c2bfca",
+              "time_ns": 1797757368108310600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58145,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 84,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "9b3aaca3-2752-52de-8414-d1f3b2409e65",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368125152700,
+          "received_at": "2026-12-20T09:02:48.599382+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 58146,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "9b3aaca3-2752-52de-8414-d1f3b2409e65",
+            "event_time_ns": 1797757368125152700,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "9b3aaca3-2752-52de-8414-d1f3b2409e65",
+              "time_ns": 1797757368125152700,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 58146,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 86,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "abf1cf22-2eb0-5f2b-9bf7-cb1849523674",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368141164800,
+          "received_at": "2026-12-20T09:02:48.606381+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 58146,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "abf1cf22-2eb0-5f2b-9bf7-cb1849523674",
+            "event_time_ns": 1797757368141164800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "abf1cf22-2eb0-5f2b-9bf7-cb1849523674",
+              "time_ns": 1797757368141164800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 58146,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 690,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "aeab258a-f0c2-527c-bd56-cde79c4a2430",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "window_summary",
+          "event_ns": 1797757369000000000,
+          "received_at": "2026-12-20T09:02:51.134725+00:00",
+          "source": null,
+          "destination": null,
+          "protocol": null,
+          "destination_port": null,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "aeab258a-f0c2-527c-bd56-cde79c4a2430",
+            "event_time_ns": 1797757369000000000,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "autoshield_window_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP metadata only; aggregate scope, capped diversity, packet loss may be unknown."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "window_summary",
+            "data": {
+              "window_id": "aeab258a-f0c2-527c-bd56-cde79c4a2430",
+              "start_ns": 1797757368000000000,
+              "end_ns": 1797757369000000000,
+              "first_packet_ns": 1797757368107820800,
+              "last_packet_ns": 1797757368970442900,
+              "event_time_ns": 1797757369000000000,
+              "span_ns": 1000000000,
+              "lateness_ns": 2000000000,
+              "diversity_cap": 128,
+              "max_open_windows": 8,
+              "partial": false,
+              "termination": "watermark",
+              "left_censored": false,
+              "packet_count": 518,
+              "ip_bytes": 22496,
+              "tcp_packets": 518,
+              "udp_packets": 0,
+              "syn_without_ack": 74,
+              "ack_packets": 444,
+              "fin_packets": 148,
+              "rst_packets": 0,
+              "unknown_tcp_flags": 0,
+              "quality_packets": 0,
+              "distinct_sources_lower_bound": 1,
+              "distinct_destinations_lower_bound": 1,
+              "distinct_destination_ports_lower_bound": 75,
+              "diversity_overflow_observations": 0,
+              "new_flow_segments": 74,
+              "flow_evictions": 49,
+              "supporting_packet_ids": [
+                "090d6e77-4bb2-59f4-890b-924628c65c6f",
+                "0d5a2d1f-b37b-590e-a7ab-f2feaf14ff15",
+                "88c092bb-80a4-5f17-a987-141a2d9ca872",
+                "f9995262-7770-55c3-a5e6-569be56c2845",
+                "90885e30-8e26-5b68-b00a-d310e1c2bfca",
+                "8cd12eb6-760e-55d1-a5be-3308df57276b",
+                "4a2a9adc-1c65-5087-8113-be7fec92d0ba",
+                "404fa37e-1461-57e1-9e4e-ce3de3c82d93",
+                "9b3aaca3-2752-52de-8414-d1f3b2409e65",
+                "223581f1-9d8f-53ff-a139-fa35d5e1a1ee",
+                "abf1cf22-2eb0-5f2b-9bf7-cb1849523674",
+                "65d0c222-1020-506b-9f9e-c845fdf26f85",
+                "eedd887e-c3bc-5922-821c-0e0933d021a7",
+                "b36558df-d9cc-5e11-ac4a-61b13519037b",
+                "49f62592-98dc-5e1f-84a1-78528707a564",
+                "e30f35e5-9723-5e12-914c-97b74edbfb64"
+              ],
+              "late_packets_before_export": 0,
+              "extractor": "autoshield_window_v1",
+              "feature_schema_sha256": "1c83e7e4cc40da097505c1427f02b55ae601a133f40467c87f0e26080d5df919",
+              "scope": "sensor_interface_global"
+            }
+          }
+        },
+        {
+          "id": 89,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "b36558df-d9cc-5e11-ac4a-61b13519037b",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368141349600,
+          "received_at": "2026-12-20T09:02:48.614374+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 58146,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "b36558df-d9cc-5e11-ac4a-61b13519037b",
+            "event_time_ns": 1797757368141349600,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "b36558df-d9cc-5e11-ac4a-61b13519037b",
+              "time_ns": 1797757368141349600,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 58146,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 16,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 91,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "e30f35e5-9723-5e12-914c-97b74edbfb64",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368142021800,
+          "received_at": "2026-12-20T09:02:48.619369+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 58147,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "e30f35e5-9723-5e12-914c-97b74edbfb64",
+            "event_time_ns": 1797757368142021800,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "e30f35e5-9723-5e12-914c-97b74edbfb64",
+              "time_ns": 1797757368142021800,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 58147,
+              "wire_bytes": 56,
+              "captured_bytes": 56,
+              "l3_bytes": 52,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 18,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 88,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "eedd887e-c3bc-5922-821c-0e0933d021a7",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368141292400,
+          "received_at": "2026-12-20T09:02:48.612379+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 60708,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "eedd887e-c3bc-5922-821c-0e0933d021a7",
+            "event_time_ns": 1797757368141292400,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "eedd887e-c3bc-5922-821c-0e0933d021a7",
+              "time_ns": 1797757368141292400,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 58146,
+              "destination_port": 60708,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        },
+        {
+          "id": 79,
+          "sensor_id": "26ac5af6-6eac-4a6c-a706-2a1ea927a6ea",
+          "observation_id": "f9995262-7770-55c3-a5e6-569be56c2845",
+          "interface": "\\Device\\NPF_Loopback",
+          "mode": "live",
+          "telemetry_type": "packet_metadata",
+          "event_ns": 1797757368108270300,
+          "received_at": "2026-12-20T09:02:48.588377+00:00",
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "protocol": "TCP",
+          "destination_port": 58145,
+          "behavior_candidate": false,
+          "data": {
+            "observation_id": "f9995262-7770-55c3-a5e6-569be56c2845",
+            "event_time_ns": 1797757368108270300,
+            "interface": "\\Device\\NPF_Loopback",
+            "schema_version": "1.0",
+            "provenance": {
+              "provider": "tshark_fields_v1",
+              "provider_version": "1",
+              "source_id": "6f932e35-52ee-4c7f-bb77-626dbab43654",
+              "mode": "live",
+              "visibility": [
+                "Observed IP headers only; capture completeness and checksums unverified."
+              ]
+            },
+            "quality": [],
+            "telemetry_type": "packet_metadata",
+            "data": {
+              "event_id": "f9995262-7770-55c3-a5e6-569be56c2845",
+              "time_ns": 1797757368108270300,
+              "source": "127.0.0.1",
+              "destination": "127.0.0.1",
+              "protocol": 6,
+              "source_port": 60708,
+              "destination_port": 58145,
+              "wire_bytes": 44,
+              "captured_bytes": 44,
+              "l3_bytes": 40,
+              "transport_payload_bytes": 0,
+              "tcp_flags": 17,
+              "quality": []
+            }
+          }
+        }
+      ],
+      "missing_retained_observation_ids": []
+    }
+  ],
+  "label_status": "All workloads intentionally benign; no automatic packet/flow/window ML labels or attack-diversity claim",
+  "trigger_packet_to_first_decision_ms": [],
+  "decision_latency_scope": "Same-host packet capture timestamp that first met the rule to server decision timestamp; excludes transaction commit, WebSocket and browser. Not time from first suspicious packet or confirmed attack."
+}

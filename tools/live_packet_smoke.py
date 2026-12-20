@@ -18,6 +18,7 @@ INTERFACE = r"\Device\NPF_Loopback"
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--authorize-loopback", action="store_true", required=True)
+    p.add_argument("--authorize-shadow", action="store_true")
     p.add_argument(
         "--workload-seconds",
         type=int,
@@ -116,6 +117,8 @@ def main():
         AUTOSHIELD_DATABASE_URL="sqlite:///" + str(private / "state.db"),
         AUTOSHIELD_ARTIFACT_DIRECTORY=str(private / "artifacts"),
     )
+    if args.authorize_shadow:
+        env["AUTOSHIELD_SHADOW_AUTHORIZED"] = "1"
     api_log = (private / "api.log").open("wb")
     capture_log = (private / "capture.log").open("wb")
     server = subprocess.Popen(
@@ -489,6 +492,7 @@ def main():
             "attack_detection_accuracy": None,
             "historical_compatibility": "Still blocked; native/TShark parity does not establish CSE/NF parity",
         }
+        report["shadow"] = api("native/shadow")
         report["benign_control_summary"] = benign_summary
         report["intentional_benign_fanout_peers"] = len(listeners)
         report["detections"] = api("network/detections")

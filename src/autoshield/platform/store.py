@@ -271,3 +271,12 @@ def connect(url):
 
 def asdict(obj):
     return {c.name: getattr(obj, c.name) for c in obj.__table__.columns}
+
+
+class ShadowPrediction(Base):
+    __tablename__ = "native_shadow_predictions"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    sensor_id: Mapped[str] = mapped_column(String(36), index=True)
+    observation_id: Mapped[str] = mapped_column(String(100))
+    model_id: Mapped[str] = mapped_column(String(100))
+    evidence: Mapped[dict] = mapped_column(JSON)

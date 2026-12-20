@@ -505,6 +505,7 @@ def install_network_api(app, S, authorized):
                 NetworkEvent.sensor_id == sid,
                 NetworkEvent.observation_id.in_([str(e.observation_id) for e in body.events])
             ))) if batch_dedup and body.events else set()
+            shadow_slots = 0
             for item in body.events:
                 data = item.model_dump(mode="json")
                 allowed = {spec.provider, "sensor_health_v1"}
@@ -556,6 +557,9 @@ def install_network_api(app, S, authorized):
                 ok, ms = store_event(s, sid, data, identity_checked=batch_dedup)
                 if ok:
                     known.add(data["observation_id"])
+                if ok and data["telemetry_type"] in ("completed_flow", "active_flow"):
+                    app.state.shadow_process(s, sid, data, shadow_slots)
+                    shadow_slots += 1
                 accepted += int(ok)
                 duplicate += int(not ok)
                 detection_ms += ms

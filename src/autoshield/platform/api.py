@@ -208,6 +208,8 @@ def create_app(
     from .network_api import install_network_api
 
     install_network_api(app, S, authorized)
+    from .shadow import install_shadow
+    install_shadow(app, S, authorized)
 
     def overview():
         with S() as s:
