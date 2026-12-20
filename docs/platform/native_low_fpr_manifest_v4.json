@@ -1,0 +1,72 @@
+{
+  "profile": "autoshield_native16_v1",
+  "protocol_sha256": "f1dfde72306105131070517e1c61b0bc4136d292c4aec01d1cdb2af41e397dc9",
+  "partitions": {
+    "fit": {
+      "file": "fit.jsonl",
+      "sha256": "f3d32c5f0b416ddd72c69662a4dfefd5f11141732890a57d7fe3216382ec175a",
+      "rows": 10504,
+      "sources": [
+        {
+          "day": "2023-02-20",
+          "source_sha256": "6676fc609895818a8e72eaabe26f8199fbfedcfb17ccaeffa9c30ffba8c41c1a",
+          "mapping_audit_sha256": "6da57a7858f4ca442d397f234a8efd8a8feb14bd1a5389fec6090bad0eff2cef"
+        },
+        {
+          "day": "2023-02-21",
+          "source_sha256": "862cb917497811c161e9821cd2df3b31b6dd3d059cf880901b0419c796d11ca6",
+          "mapping_audit_sha256": "ed5892b79729934ebf657a36d46e54441defa7e610c49e6975cc09a3ed9a79bc"
+        },
+        {
+          "day": "2023-02-22",
+          "source_sha256": "bddf65de2a349d05717cda50e10865fa172edd8fa225c2febe0c9631407f8bae",
+          "mapping_audit_sha256": "e7915311321ec2b24e6f9e005a9df1f1e43c581ea710863931a22846f6f8125c"
+        }
+      ],
+      "first_ns": 1676851251022263000,
+      "last_ns": 1677110295519993000
+    },
+    "selection": {
+      "file": "selection.jsonl",
+      "sha256": "72d659e516ab222471096896520b354e7986760dfb81168074ca828521ca3e3c",
+      "rows": 4396,
+      "sources": [
+        {
+          "day": "2023-02-23",
+          "source_sha256": "947cf8ff9f97e3ede218c0aeab88215a28bcf1f4470c9e37ff2ef83e0e5b0014",
+          "mapping_audit_sha256": "c15162ce96b0591c26caacdb548bf28d6a5274273b9bcdf8629c6618b3328cb2"
+        }
+      ],
+      "first_ns": 1677110416900999000,
+      "last_ns": 1677196772337426000
+    },
+    "calibration": {
+      "file": "calibration.jsonl",
+      "sha256": "2e3dad58a68e53527b3f190d7689c2ea7e9f8da22b15c3a1023b71b074510f66",
+      "rows": 3515,
+      "sources": [
+        {
+          "day": "2023-02-24",
+          "source_sha256": "0c646eb2a61c63250bb0d4ccc097ddbd43ba4024bf17afec77bd6e7efb1c7c7e",
+          "mapping_audit_sha256": "8f4c8d255085fd445de51d1fe55d163e76425ef09da3af61c98ac55999bb5609"
+        }
+      ],
+      "first_ns": 1677196818480421000,
+      "last_ns": 1677283134248858000
+    },
+    "evaluation": {
+      "file": "evaluation.jsonl",
+      "sha256": "eadb9e285161cc66f4e45e513ff22be081f50fcaa05ef67dd9710c2e3f5455c0",
+      "rows": 4305,
+      "sources": [
+        {
+          "day": "2023-02-25",
+          "source_sha256": "ce771a6f914616abd40dc03f1001bd0c523a0ad8ca874c5666b105b825cf6b25",
+          "mapping_audit_sha256": "41e8e9dc2a8ed93b13f5a79b98605af77f1737017bd9ea1acfaa81041c9ef4e7"
+        }
+      ],
+      "first_ns": 1677283239614218000,
+      "last_ns": 1677369562753102000
+    }
+  }
+}

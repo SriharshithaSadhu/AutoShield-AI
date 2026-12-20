@@ -1,0 +1,85 @@
+{
+  "fit": {
+    "rows": 10504,
+    "labels": {
+      "1": 3740,
+      "0": 6764
+    },
+    "benign_services": {
+      "DHCP": 859,
+      "DNS": 4874,
+      "NTP": 860,
+      "publisher:From_benign": 80,
+      "SSDP": 76,
+      "publisher:Amazon": 5,
+      "HTTP": 4,
+      "TLS (not verified HTTPS)": 6
+    },
+    "attack_families": {
+      "From_malicious-To_benign-Discovery": 3740
+    },
+    "scope": "Admission/support metadata only. Final score/feature distributions not inspected for model selection."
+  },
+  "selection": {
+    "rows": 4396,
+    "labels": {
+      "1": 1282,
+      "0": 3114
+    },
+    "benign_services": {
+      "DNS": 2107,
+      "DHCP": 285,
+      "NTP": 288,
+      "publisher:From_benign": 25,
+      "SSDP": 24,
+      "publisher:Amazon": 380,
+      "publisher:Akamai": 5
+    },
+    "attack_families": {
+      "From_malicious-To_benign-Discovery": 1282
+    },
+    "scope": "Admission/support metadata only. Final score/feature distributions not inspected for model selection."
+  },
+  "calibration": {
+    "rows": 3515,
+    "labels": {
+      "0": 2298,
+      "1": 1217
+    },
+    "benign_services": {
+      "DNS": 1666,
+      "DHCP": 287,
+      "NTP": 287,
+      "SSDP": 24,
+      "publisher:From_benign": 25,
+      "HTTP": 3,
+      "TLS (not verified HTTPS)": 2,
+      "publisher:Uptimerobot": 1,
+      "publisher:Amazon": 2,
+      "publisher:Cloudflare": 1
+    },
+    "attack_families": {
+      "From_malicious-To_benign-Discovery": 1217
+    },
+    "scope": "Admission/support metadata only. Final score/feature distributions not inspected for model selection."
+  },
+  "evaluation": {
+    "rows": 4305,
+    "labels": {
+      "1": 1706,
+      "0": 2599
+    },
+    "benign_services": {
+      "DHCP": 288,
+      "DNS": 1971,
+      "NTP": 288,
+      "publisher:From_benign": 28,
+      "SSDP": 23,
+      "HTTP": 1
+    },
+    "attack_families": {
+      "From_malicious-To_benign-Discovery": 1706
+    },
+    "scope": "Admission/support metadata only. Final score/feature distributions not inspected for model selection."
+  }
+}

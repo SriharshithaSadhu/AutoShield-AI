@@ -1,0 +1,76 @@
+{
+  "id": "native_low_fpr_coverage_v4",
+  "created_utc": "2026-12-18T05:14:18.210488+00:00",
+  "authorization": "Owner explicitly revised artificial compute restrictions in detection qualification breakthrough directive",
+  "representation": "autoshield_native16_v1",
+  "prediction_target": "Publisher benign/malicious label of whole uniquely counter-verified completed connection segments; admitted-subset metrics separate from source coverage",
+  "sessions": {
+    "fit": [
+      "2023-02-20",
+      "2023-02-21",
+      "2023-02-22"
+    ],
+    "selection": [
+      "2023-02-23"
+    ],
+    "calibration": [
+      "2023-02-24"
+    ],
+    "evaluation": [
+      "2023-02-25"
+    ]
+  },
+  "device": "CTU-SME-11 Amazon Echo1stGen-1",
+  "evaluation_history": "Source metadata and prior admission/label-distribution summaries may have been inspected; no prior Native16 model scoring of Feb25. Same-device chronological held-out, not completely blind and not independent network. Feb26 scored source excluded from final evaluation.",
+  "source_manifest_sha256": "b779971e9b2bde06d0d19ce87aacde7f3be788ac38b844dbf25a15df4817d76a",
+  "mapping_contract_sha256": "439aefa341108d96609350ef8b29ffec6046640de4b35bca3508ca098fbf80a9",
+  "extraction": "Frozen Native16/FlowEngine/mapping rules, original repeated frames retained. Only computational PCAP limit increased; per-session resumable admission checkpoints and verified hashes.",
+  "resource_budget": {
+    "max_source_mib": 1024,
+    "packet_budget": 5000000,
+    "per_session_wall_s": 3600,
+    "process_tree_rss_mib": 3072,
+    "minimum_disk_free_gib": 2,
+    "downloads": 0
+  },
+  "candidate_plan": {
+    "seeds": [
+      43,
+      44
+    ],
+    "stage1_fit_limit": 24,
+    "stage2_additional_fit_limit": 16,
+    "baselines": [
+      "standardized logistic",
+      "ExtraTrees32 depth5 all16 balanced"
+    ],
+    "development_interventions": [
+      "pooled three-day fitting",
+      "training-only service/session balancing with capped weights",
+      "hard-negative upweighting from internal held-back fitting evidence, never final labels"
+    ],
+    "optimizers": "Matched unique-budget random and existing MOPSO, same space; no superiority assumption",
+    "selection_rules": [
+      "Existing feasibility/violation/pAUC rule",
+      "Versioned low-FPR recall and supported block/service robustness selection on same bank"
+    ]
+  },
+  "operating_point": "Use internal fitting-tail benign threshold to assess selection. Lock model/config by development evidence; calibrate only afterward on separate Feb24 benign evidence. No evaluation label/score tuning. Compare benign maximum and conservative risk assumptions transparently; choose policy on development only.",
+  "heldout_rule": "Freeze artifact/hash, feature/preprocessing/extraction identity, manifest, threshold, selection evidence and protocol hash before any Feb25 model scoring. Evaluate locked candidates once; no tuning afterward.",
+  "constraints": {
+    "min_recall": 0.5,
+    "max_fpr": 0.001,
+    "max_model_mib": 1.5,
+    "max_batch_p95_ms_per_row": 5
+  },
+  "support": "Report source/admitted/excluded counts and per-service/per-family support without inventing missing groups. No NTP whitelist or endpoint/port/service identity as model input. No unsupported broad attack claims.",
+  "statistics": "Confusion counts, per-service/family, supported chronological blocks, calibration sample counts, conditional IID intervals only with dependence caveats; no automatic population/live assurance.",
+  "qualification_levels": [
+    "A development feasibility",
+    "B held-out observed compliance",
+    "C statistical assurance (separate assumptions/evidence)",
+    "D independent live deployment qualification (not automatic)"
+  ],
+  "protected_unsw_rows_scored": 0,
+  "stop": "If no feasible development candidate, document score/feature overlap and specific next intervention; do not relax deployment targets."
+}

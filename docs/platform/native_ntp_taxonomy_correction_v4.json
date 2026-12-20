@@ -1,0 +1,78 @@
+{
+  "days": {
+    "2023-02-20": [
+      {
+        "publisher_label": "From_benign-To_benign-Amazon",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 287
+      },
+      {
+        "publisher_label": "From_benign-To_benign-NTP",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 1
+      }
+    ],
+    "2023-02-21": [
+      {
+        "publisher_label": "From_benign-To_benign-Amazon",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 287
+      },
+      {
+        "publisher_label": "From_benign",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 2
+      }
+    ],
+    "2023-02-22": [
+      {
+        "publisher_label": "From_benign-To_benign-Amazon",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 288
+      }
+    ],
+    "2023-02-23": [
+      {
+        "publisher_label": "From_benign-To_benign-Amazon",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 288
+      },
+      {
+        "publisher_label": "From_benign",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 1
+      }
+    ],
+    "2023-02-24": [
+      {
+        "publisher_label": "From_benign-To_benign-Amazon",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 287
+      },
+      {
+        "publisher_label": "From_benign",
+        "zeek_service": "ntp",
+        "protocol": "udp",
+        "responder_port": "123",
+        "source_connections": 1
+      }
+    ]
+  },
+  "scope": "Development/calibration source metadata only, no held-out features/scores. Protocol/service labels and publisher detailedlabel have different taxonomies. Counts here are source connections, not admitted model rows."
+}

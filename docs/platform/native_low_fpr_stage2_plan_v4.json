@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-18T06:07:12.112484+00:00",
+  "trigger": "Stage1 has feasible development candidates at fixed original targets; no calibration/final scoring performed.",
+  "stage1_report_sha256": "a73c665b2e3d6bb9516fd91d0aef0bc4618070f8a588ce015ad997f1116b29f5",
+  "stage1_selection_lock_sha256": "8cf47965a39e124112331e3a8cbfdf48c7e6273cbfe6e58dd391b394be4eaef9",
+  "stage2_executable_sha256": "6ef1bbaaa48e442a719cdca75924b4c7f5c1441c97f37d2743acb3bd9284e44c",
+  "additional_unique_fits_limit": 16,
+  "matched_budget_per_optimizer_per_seed": 7,
+  "seeds": [
+    43,
+    44
+  ],
+  "scope": "Stage1 three-proposal MOPSO budget only exercises initial particles. Seven allows subsequent proposals. Shared configurations and random/MOPSO ties reported honestly; two seeds do not establish superiority. Stage1 artifacts/lock are preserved separately.",
+  "calibration_and_final_evaluation_loaded": false
+}

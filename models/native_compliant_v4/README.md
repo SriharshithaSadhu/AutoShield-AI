@@ -1,0 +1,1 @@
+Locked CTU-SME-11 Echo Native16 candidate. Held-out observed compliance B only; C/D false. Discovery-only admitted-subset evaluation. No automatic promotion. See docs/platform/DETECTION_QUALIFICATION_V4.md. Source: Bendl, Valeros and Garcia (2023), CTU-SME-11, DOI10.5281/zenodo.7958259, CC BY4.0. Load only trusted checksum-verified artifacts.

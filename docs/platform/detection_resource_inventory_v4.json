@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-12-18T05:14:18.242173+00:00",
+  "ram": {
+    "total": 16806252544,
+    "available": 6936735744,
+    "percent": 58.7,
+    "used": 9869516800,
+    "free": 6936735744
+  },
+  "disk_D": {
+    "total": 104856547328,
+    "used": 97866481664,
+    "free": 6990065664,
+    "percent": 93.3
+  },
+  "logical_cpus": 12,
+  "protocol_sha256": "f1dfde72306105131070517e1c61b0bc4136d292c4aec01d1cdb2af41e397dc9"
+}

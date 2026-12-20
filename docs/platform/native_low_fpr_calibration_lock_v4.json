@@ -1,0 +1,199 @@
+{
+  "created_utc": "2026-12-20T07:19:08.080897+00:00",
+  "protocol_sha256": "f1dfde72306105131070517e1c61b0bc4136d292c4aec01d1cdb2af41e397dc9",
+  "dataset_manifest_sha256": "02027b4e13be6526f1c21cd6aa1c4dd9307b7f2021aa7bb838eed17a54e17315",
+  "comparison_lock_sha256": "96cd7737e93e9329c9afebc89f7e37d0000c7db59125ef96f97dcef2f8eee178",
+  "calibration_source_sha256": "2e3dad58a68e53527b3f190d7689c2ea7e9f8da22b15c3a1023b71b074510f66",
+  "models": [
+    {
+      "id": "mopso_43_66992054f4_maximum",
+      "candidate_id": "mopso_43_66992054f4",
+      "artifact": "mopso_43_66992054f4_maximum.joblib",
+      "artifact_sha256": "a882f5996ad3a08fdff5d09636e0d723631f65859b7865e03d290916e50ade4d",
+      "threshold": 0.9413735208306169,
+      "calibration": {
+        "threshold": 0.9413735208306169,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 17935,
+      "config": {
+        "trees": 47,
+        "depth": 3,
+        "features": 8,
+        "balanced": 1
+      },
+      "seed": 43,
+      "name": "mopso"
+    },
+    {
+      "id": "mopso_44_00339fd122_maximum",
+      "candidate_id": "mopso_44_00339fd122",
+      "artifact": "mopso_44_00339fd122_maximum.joblib",
+      "artifact_sha256": "b066562f279ff10088c9a67ab0461764a2cb9e4bf90a0a823386174943c140ac",
+      "threshold": 0.9980311879519267,
+      "calibration": {
+        "threshold": 0.9980311879519267,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 24175,
+      "config": {
+        "trees": 24,
+        "depth": 7,
+        "features": 9,
+        "balanced": 0
+      },
+      "seed": 44,
+      "name": "mopso"
+    },
+    {
+      "id": "mopso_44_e350fa1a71_maximum",
+      "candidate_id": "mopso_44_e350fa1a71",
+      "artifact": "mopso_44_e350fa1a71_maximum.joblib",
+      "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+      "threshold": 0.9927836258473732,
+      "calibration": {
+        "threshold": 0.9927836258473732,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 22216,
+      "config": {
+        "trees": 21,
+        "depth": 7,
+        "features": 8,
+        "balanced": 0
+      },
+      "seed": 44,
+      "name": "mopso"
+    },
+    {
+      "id": "logistic_43_17368c2fa7_maximum",
+      "candidate_id": "logistic_43_17368c2fa7",
+      "artifact": "logistic_43_17368c2fa7_maximum.joblib",
+      "artifact_sha256": "16cc9c0ef961f0144d9e5a93bd87a8624fff63bfa0fb2f1973e45803970eeff0",
+      "threshold": 0.9999322352422508,
+      "calibration": {
+        "threshold": 0.9999322352422508,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 1392,
+      "config": {
+        "trees": 32,
+        "depth": 5,
+        "features": 16,
+        "balanced": 1
+      },
+      "seed": 43,
+      "name": "logistic"
+    },
+    {
+      "id": "fixed_tree_43_17368c2fa7_maximum",
+      "candidate_id": "fixed_tree_43_17368c2fa7",
+      "artifact": "fixed_tree_43_17368c2fa7_maximum.joblib",
+      "artifact_sha256": "009c8ac318e04a3b20bd38873ba1e037a46570d2f206cddb4a5629ff8813ccc8",
+      "threshold": 1.0,
+      "calibration": {
+        "threshold": 1.0,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 22715,
+      "config": {
+        "trees": 32,
+        "depth": 5,
+        "features": 16,
+        "balanced": 1
+      },
+      "seed": 43,
+      "name": "fixed_tree"
+    },
+    {
+      "id": "logistic_44_17368c2fa7_maximum",
+      "candidate_id": "logistic_44_17368c2fa7",
+      "artifact": "logistic_44_17368c2fa7_maximum.joblib",
+      "artifact_sha256": "81bb93256b1b462eb29fd0f725657bac67b4e81dc92a7d15a8e2e08095b612a3",
+      "threshold": 0.9999322352422517,
+      "calibration": {
+        "threshold": 0.9999322352422517,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 1395,
+      "config": {
+        "trees": 32,
+        "depth": 5,
+        "features": 16,
+        "balanced": 1
+      },
+      "seed": 44,
+      "name": "logistic"
+    },
+    {
+      "id": "fixed_tree_44_17368c2fa7_maximum",
+      "candidate_id": "fixed_tree_44_17368c2fa7",
+      "artifact": "fixed_tree_44_17368c2fa7_maximum.joblib",
+      "artifact_sha256": "67623ff6ae5e1adca051d8116a9e5891cf1e7660e69972d8f49287c8c01e3ada",
+      "threshold": 0.9925438413933811,
+      "calibration": {
+        "threshold": 0.9925438413933811,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 22823,
+      "config": {
+        "trees": 32,
+        "depth": 5,
+        "features": 16,
+        "balanced": 1
+      },
+      "seed": 44,
+      "name": "fixed_tree"
+    }
+  ],
+  "final_scoring_started": false
+}

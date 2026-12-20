@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-18T06:05:30.273246+00:00",
+  "executable_plan_sha256": "3bfe593047b36793f2add145a07ca5761b6ae0ca72826a38d6c73efd6107ec46",
+  "executable_written_utc": "2026-12-18T06:04:51.590141+00:00",
+  "timing_disclosure": "Executable plan was written before launch. This descriptive expansion is saved during the run before reviewing its results. No final calibration or evaluation rows are loaded by the development executable.",
+  "unique_fit_budget": 24,
+  "breakdown": "Per seed: logistic, fixed ExtraTrees, LightGBM, group-weighted ExtraTrees, hard-negative ExtraTrees; one extra pilot fit; three unique random and three unique MOPSO candidates. Two seeds.",
+  "fit_rows": "First80% of pooled fitting rows by completion time; final20% is internal operating calibration only.",
+  "group_weights": "Inverse (class, fitting day, service for benign / family for attack) counts, normalized within class, clipped0.1..20. Metadata only affects training weights, never features.",
+  "hard_negative": "Pilot trains on first60% of all fitting rows; identifies top-decile benign scores in60..80% range for5x upweighting. Refit uses first80%; internal20% tail untouched. Pilot counted as a fit.",
+  "original_rule": "Original fit-tail calibrated operating point, feasibility, normalized violations, selection partial AUC and model size.",
+  "revised_rule": "First chronological half of selection sets an operating cutoff; second half measures recall/FPR, worst supported block FPR and worst supported attack-block recall. Compare maximum and NP95 order policies. Candidate choice is feasible-first then violation, worst-block FPR, minimum block recall, pooled recall, partial AUC, size.",
+  "comparison_limits": "Same fitted bank, seeds and resource budgets; revised rule uses selection-half operating calibration while old rule keeps fitting-tail cutoff. Thus this is a composite policy comparison, not an isolated causal estimate of objective weighting. Existing MOPSO search objectives are retained; revised selection is versioned separately, not mislabeled as a new optimizer.",
+  "resources": "Trees16..64 depth3..8 features8..16; one-thread fits. Max1.5MiB, p95batch5ms/row, recall0.5,FPR0.001 unchanged.",
+  "calibration": "After selection lock only, use separate Feb24 benign scores and chosen policy. NP sample sufficiency and violated independence assumptions reported; no automatic C/D assurance.",
+  "evaluation": "After artifact+threshold lock, score Feb25 once. Deduplicate selected candidate/policy identities. Report all locked comparisons; no post-result tuning."
+}

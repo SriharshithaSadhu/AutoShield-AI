@@ -1,0 +1,36 @@
+{
+  "identity": {
+    "manifest_sha256": "02027b4e13be6526f1c21cd6aa1c4dd9307b7f2021aa7bb838eed17a54e17315",
+    "protocol_sha256": "f1dfde72306105131070517e1c61b0bc4136d292c4aec01d1cdb2af41e397dc9"
+  },
+  "development_report_sha256": "a73c665b2e3d6bb9516fd91d0aef0bc4618070f8a588ce015ad997f1116b29f5",
+  "choices": [
+    {
+      "rule": "original",
+      "seed": 43,
+      "candidate_id": "mopso_43_66992054f4",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "low_fpr_v4",
+      "seed": 43,
+      "candidate_id": "mopso_43_66992054f4",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "original",
+      "seed": 44,
+      "candidate_id": "mopso_44_00339fd122",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "low_fpr_v4",
+      "seed": 44,
+      "candidate_id": "mopso_44_00339fd122",
+      "calibration_policy": "maximum"
+    }
+  ],
+  "calibration_loaded": false,
+  "evaluation_loaded": false,
+  "scope": "Candidate/policy choices frozen on development only. No population or independent live qualification."
+}

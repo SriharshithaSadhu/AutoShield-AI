@@ -1,0 +1,11 @@
+{
+  "state": "verified",
+  "day": "2023-02-23",
+  "return_code": 0,
+  "wall_s": 2638.2660000000005,
+  "peak_rss_bytes": 172769280,
+  "stop_reason": null,
+  "source_bytes": 515861398,
+  "source_sha256": "947cf8ff9f97e3ede218c0aeab88215a28bcf1f4470c9e37ff2ef83e0e5b0014",
+  "native_rows_sha256": "1d68bbb27c7f7c30be0840d6ddac63032091cebf7f61ddb096af9678b4706d7d"
+}

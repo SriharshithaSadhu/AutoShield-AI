@@ -1,0 +1,1148 @@
+{
+  "choices": [
+    {
+      "rule": "original",
+      "seed": 43,
+      "candidate_id": "mopso_43_66992054f4",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "low_fpr_v4",
+      "seed": 43,
+      "candidate_id": "mopso_43_66992054f4",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "original",
+      "seed": 44,
+      "candidate_id": "mopso_44_00339fd122",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "low_fpr_v4",
+      "seed": 44,
+      "candidate_id": "mopso_44_e350fa1a71",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "fixed_baseline",
+      "seed": 43,
+      "candidate_id": "logistic_43_17368c2fa7",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "fixed_baseline",
+      "seed": 43,
+      "candidate_id": "fixed_tree_43_17368c2fa7",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "fixed_baseline",
+      "seed": 44,
+      "candidate_id": "logistic_44_17368c2fa7",
+      "calibration_policy": "maximum"
+    },
+    {
+      "rule": "fixed_baseline",
+      "seed": 44,
+      "candidate_id": "fixed_tree_44_17368c2fa7",
+      "calibration_policy": "maximum"
+    }
+  ],
+  "protocol_sha256": "f1dfde72306105131070517e1c61b0bc4136d292c4aec01d1cdb2af41e397dc9",
+  "manifest_sha256": "02027b4e13be6526f1c21cd6aa1c4dd9307b7f2021aa7bb838eed17a54e17315",
+  "calibration_lock_sha256": "4eab536c215e0bbc2b15508f20e92edd30d91b0fe5102eccf2a10cd3ae50a592",
+  "results": [
+    {
+      "id": "mopso_43_66992054f4_maximum",
+      "candidate_id": "mopso_43_66992054f4",
+      "artifact": "mopso_43_66992054f4_maximum.joblib",
+      "artifact_sha256": "a882f5996ad3a08fdff5d09636e0d723631f65859b7865e03d290916e50ade4d",
+      "threshold": 0.9413735208306169,
+      "calibration": {
+        "threshold": 0.9413735208306169,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 17935,
+      "config": {
+        "trees": 47,
+        "depth": 3,
+        "features": 8,
+        "balanced": 1
+      },
+      "seed": 43,
+      "name": "mopso",
+      "heldout": {
+        "rows": 4305,
+        "tp": 455,
+        "tn": 2599,
+        "fp": 0,
+        "fn": 1251,
+        "recall": 0.26670574443141853,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.4211013419713096,
+        "partial_auc_standardized": 0.7234842509179561,
+        "per_service": {
+          "DHCP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "DNS": {
+            "benign": 1971,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "HTTP": {
+            "benign": 1,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "NTP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "SSDP": {
+            "benign": 23,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "publisher:From_benign": {
+            "benign": 28,
+            "fp": 0,
+            "fpr": 0.0
+          }
+        },
+        "per_family": {
+          "From_malicious-To_benign-Discovery": {
+            "attacks": 1706,
+            "recall": 0.26670574443141853
+          }
+        },
+        "blocks": [
+          {
+            "benign": 289,
+            "attacks": 142,
+            "fpr": 0.0,
+            "recall": 0.323943661971831
+          },
+          {
+            "benign": 357,
+            "attacks": 74,
+            "fpr": 0.0,
+            "recall": 0.33783783783783783
+          },
+          {
+            "benign": 323,
+            "attacks": 108,
+            "fpr": 0.0,
+            "recall": 0.42592592592592593
+          },
+          {
+            "benign": 310,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.5289256198347108
+          },
+          {
+            "benign": 307,
+            "attacks": 124,
+            "fpr": 0.0,
+            "recall": 0.3951612903225806
+          },
+          {
+            "benign": 309,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.4214876033057851
+          },
+          {
+            "benign": 257,
+            "attacks": 173,
+            "fpr": 0.0,
+            "recall": 0.3872832369942196
+          },
+          {
+            "benign": 143,
+            "attacks": 287,
+            "fpr": 0.0,
+            "recall": 0.11846689895470383
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.1079136690647482
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.15467625899280577
+          }
+        ],
+        "worst_supported_block_fpr": 0.0,
+        "worst_supported_attack_block_recall": 0.1079136690647482,
+        "retrospective_discrimination": {
+          "recall": 0.44724501758499413,
+          "fpr": 0.0,
+          "threshold": 0.8527344652524004,
+          "scope": "Retrospective development score discrimination diagnostic; never a deployed threshold or universal feasibility bound"
+        }
+      },
+      "batch32_p95_ms_per_row": 0.3861270312499999,
+      "qualification": {
+        "B_heldout_observed_compliance": false,
+        "C_statistical_assurance": false,
+        "D_independent_live_qualified": false,
+        "iid_fpr_upper_95pct_illustration": 0.001151984003170353,
+        "limits": "Same device/source chronological subset; repeated dependent flows; calibration may lack IID sample sufficiency. No population/live guarantee."
+      }
+    },
+    {
+      "id": "mopso_44_00339fd122_maximum",
+      "candidate_id": "mopso_44_00339fd122",
+      "artifact": "mopso_44_00339fd122_maximum.joblib",
+      "artifact_sha256": "b066562f279ff10088c9a67ab0461764a2cb9e4bf90a0a823386174943c140ac",
+      "threshold": 0.9980311879519267,
+      "calibration": {
+        "threshold": 0.9980311879519267,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 24175,
+      "config": {
+        "trees": 24,
+        "depth": 7,
+        "features": 9,
+        "balanced": 0
+      },
+      "seed": 44,
+      "name": "mopso",
+      "heldout": {
+        "rows": 4305,
+        "tp": 818,
+        "tn": 2599,
+        "fp": 0,
+        "fn": 888,
+        "recall": 0.4794841735052755,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.6481774960380349,
+        "partial_auc_standardized": 0.9757497447434151,
+        "per_service": {
+          "DHCP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "DNS": {
+            "benign": 1971,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "HTTP": {
+            "benign": 1,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "NTP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "SSDP": {
+            "benign": 23,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "publisher:From_benign": {
+            "benign": 28,
+            "fp": 0,
+            "fpr": 0.0
+          }
+        },
+        "per_family": {
+          "From_malicious-To_benign-Discovery": {
+            "attacks": 1706,
+            "recall": 0.4794841735052755
+          }
+        },
+        "blocks": [
+          {
+            "benign": 289,
+            "attacks": 142,
+            "fpr": 0.0,
+            "recall": 0.2676056338028169
+          },
+          {
+            "benign": 357,
+            "attacks": 74,
+            "fpr": 0.0,
+            "recall": 0.2702702702702703
+          },
+          {
+            "benign": 323,
+            "attacks": 108,
+            "fpr": 0.0,
+            "recall": 0.1574074074074074
+          },
+          {
+            "benign": 310,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.08264462809917356
+          },
+          {
+            "benign": 307,
+            "attacks": 124,
+            "fpr": 0.0,
+            "recall": 0.06451612903225806
+          },
+          {
+            "benign": 309,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.10743801652892562
+          },
+          {
+            "benign": 257,
+            "attacks": 173,
+            "fpr": 0.0,
+            "recall": 0.28901734104046245
+          },
+          {
+            "benign": 143,
+            "attacks": 287,
+            "fpr": 0.0,
+            "recall": 0.7770034843205574
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.7985611510791367
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.7805755395683454
+          }
+        ],
+        "worst_supported_block_fpr": 0.0,
+        "worst_supported_attack_block_recall": 0.06451612903225806,
+        "retrospective_discrimination": {
+          "recall": 0.9507620164126612,
+          "fpr": 0.0,
+          "threshold": 0.9411738192169058,
+          "scope": "Retrospective development score discrimination diagnostic; never a deployed threshold or universal feasibility bound"
+        }
+      },
+      "batch32_p95_ms_per_row": 0.23607734374999997,
+      "qualification": {
+        "B_heldout_observed_compliance": false,
+        "C_statistical_assurance": false,
+        "D_independent_live_qualified": false,
+        "iid_fpr_upper_95pct_illustration": 0.001151984003170353,
+        "limits": "Same device/source chronological subset; repeated dependent flows; calibration may lack IID sample sufficiency. No population/live guarantee."
+      }
+    },
+    {
+      "id": "mopso_44_e350fa1a71_maximum",
+      "candidate_id": "mopso_44_e350fa1a71",
+      "artifact": "mopso_44_e350fa1a71_maximum.joblib",
+      "artifact_sha256": "32eaaccd0a4f5468bf11933cf97442bebef1424a011dcfc0f839e08d92bbf7c8",
+      "threshold": 0.9927836258473732,
+      "calibration": {
+        "threshold": 0.9927836258473732,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 22216,
+      "config": {
+        "trees": 21,
+        "depth": 7,
+        "features": 8,
+        "balanced": 0
+      },
+      "seed": 44,
+      "name": "mopso",
+      "heldout": {
+        "rows": 4305,
+        "tp": 1479,
+        "tn": 2599,
+        "fp": 0,
+        "fn": 227,
+        "recall": 0.8669402110199297,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.9287284144427002,
+        "partial_auc_standardized": 0.9890359790618977,
+        "per_service": {
+          "DHCP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "DNS": {
+            "benign": 1971,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "HTTP": {
+            "benign": 1,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "NTP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "SSDP": {
+            "benign": 23,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "publisher:From_benign": {
+            "benign": 28,
+            "fp": 0,
+            "fpr": 0.0
+          }
+        },
+        "per_family": {
+          "From_malicious-To_benign-Discovery": {
+            "attacks": 1706,
+            "recall": 0.8669402110199297
+          }
+        },
+        "blocks": [
+          {
+            "benign": 289,
+            "attacks": 142,
+            "fpr": 0.0,
+            "recall": 0.7535211267605634
+          },
+          {
+            "benign": 357,
+            "attacks": 74,
+            "fpr": 0.0,
+            "recall": 0.7972972972972973
+          },
+          {
+            "benign": 323,
+            "attacks": 108,
+            "fpr": 0.0,
+            "recall": 0.7962962962962963
+          },
+          {
+            "benign": 310,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.743801652892562
+          },
+          {
+            "benign": 307,
+            "attacks": 124,
+            "fpr": 0.0,
+            "recall": 0.7096774193548387
+          },
+          {
+            "benign": 309,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.7355371900826446
+          },
+          {
+            "benign": 257,
+            "attacks": 173,
+            "fpr": 0.0,
+            "recall": 0.8670520231213873
+          },
+          {
+            "benign": 143,
+            "attacks": 287,
+            "fpr": 0.0,
+            "recall": 0.9512195121951219
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.9532374100719424
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.9784172661870504
+          }
+        ],
+        "worst_supported_block_fpr": 0.0,
+        "worst_supported_attack_block_recall": 0.7096774193548387,
+        "retrospective_discrimination": {
+          "recall": 0.9871043376318874,
+          "fpr": 0.0007695267410542517,
+          "threshold": 0.8802971921047558,
+          "scope": "Retrospective development score discrimination diagnostic; never a deployed threshold or universal feasibility bound"
+        }
+      },
+      "batch32_p95_ms_per_row": 0.20144296874999995,
+      "qualification": {
+        "B_heldout_observed_compliance": true,
+        "C_statistical_assurance": false,
+        "D_independent_live_qualified": false,
+        "iid_fpr_upper_95pct_illustration": 0.001151984003170353,
+        "limits": "Same device/source chronological subset; repeated dependent flows; calibration may lack IID sample sufficiency. No population/live guarantee."
+      }
+    },
+    {
+      "id": "logistic_43_17368c2fa7_maximum",
+      "candidate_id": "logistic_43_17368c2fa7",
+      "artifact": "logistic_43_17368c2fa7_maximum.joblib",
+      "artifact_sha256": "16cc9c0ef961f0144d9e5a93bd87a8624fff63bfa0fb2f1973e45803970eeff0",
+      "threshold": 0.9999322352422508,
+      "calibration": {
+        "threshold": 0.9999322352422508,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 1392,
+      "config": {
+        "trees": 32,
+        "depth": 5,
+        "features": 16,
+        "balanced": 1
+      },
+      "seed": 43,
+      "name": "logistic",
+      "heldout": {
+        "rows": 4305,
+        "tp": 68,
+        "tn": 2599,
+        "fp": 0,
+        "fn": 1638,
+        "recall": 0.03985932004689332,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.07666290868094701,
+        "partial_auc_standardized": 0.970970244794144,
+        "per_service": {
+          "DHCP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "DNS": {
+            "benign": 1971,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "HTTP": {
+            "benign": 1,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "NTP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "SSDP": {
+            "benign": 23,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "publisher:From_benign": {
+            "benign": 28,
+            "fp": 0,
+            "fpr": 0.0
+          }
+        },
+        "per_family": {
+          "From_malicious-To_benign-Discovery": {
+            "attacks": 1706,
+            "recall": 0.03985932004689332
+          }
+        },
+        "blocks": [
+          {
+            "benign": 289,
+            "attacks": 142,
+            "fpr": 0.0,
+            "recall": 0.07042253521126761
+          },
+          {
+            "benign": 357,
+            "attacks": 74,
+            "fpr": 0.0,
+            "recall": 0.04054054054054054
+          },
+          {
+            "benign": 323,
+            "attacks": 108,
+            "fpr": 0.0,
+            "recall": 0.05555555555555555
+          },
+          {
+            "benign": 310,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.06611570247933884
+          },
+          {
+            "benign": 307,
+            "attacks": 124,
+            "fpr": 0.0,
+            "recall": 0.10483870967741936
+          },
+          {
+            "benign": 309,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.049586776859504134
+          },
+          {
+            "benign": 257,
+            "attacks": 173,
+            "fpr": 0.0,
+            "recall": 0.07514450867052024
+          },
+          {
+            "benign": 143,
+            "attacks": 287,
+            "fpr": 0.0,
+            "recall": 0.010452961672473868
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.01079136690647482
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.01079136690647482
+          }
+        ],
+        "worst_supported_block_fpr": 0.0,
+        "worst_supported_attack_block_recall": 0.010452961672473868,
+        "retrospective_discrimination": {
+          "recall": 0.9419695193434936,
+          "fpr": 0.0007695267410542517,
+          "threshold": 0.9892409558645388,
+          "scope": "Retrospective development score discrimination diagnostic; never a deployed threshold or universal feasibility bound"
+        }
+      },
+      "batch32_p95_ms_per_row": 0.042364843749999985,
+      "qualification": {
+        "B_heldout_observed_compliance": false,
+        "C_statistical_assurance": false,
+        "D_independent_live_qualified": false,
+        "iid_fpr_upper_95pct_illustration": 0.001151984003170353,
+        "limits": "Same device/source chronological subset; repeated dependent flows; calibration may lack IID sample sufficiency. No population/live guarantee."
+      }
+    },
+    {
+      "id": "fixed_tree_43_17368c2fa7_maximum",
+      "candidate_id": "fixed_tree_43_17368c2fa7",
+      "artifact": "fixed_tree_43_17368c2fa7_maximum.joblib",
+      "artifact_sha256": "009c8ac318e04a3b20bd38873ba1e037a46570d2f206cddb4a5629ff8813ccc8",
+      "threshold": 1.0,
+      "calibration": {
+        "threshold": 1.0,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 22715,
+      "config": {
+        "trees": 32,
+        "depth": 5,
+        "features": 16,
+        "balanced": 1
+      },
+      "seed": 43,
+      "name": "fixed_tree",
+      "heldout": {
+        "rows": 4305,
+        "tp": 0,
+        "tn": 2599,
+        "fp": 0,
+        "fn": 1706,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0,
+        "f1": 0.0,
+        "partial_auc_standardized": 0.9920827940347665,
+        "per_service": {
+          "DHCP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "DNS": {
+            "benign": 1971,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "HTTP": {
+            "benign": 1,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "NTP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "SSDP": {
+            "benign": 23,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "publisher:From_benign": {
+            "benign": 28,
+            "fp": 0,
+            "fpr": 0.0
+          }
+        },
+        "per_family": {
+          "From_malicious-To_benign-Discovery": {
+            "attacks": 1706,
+            "recall": 0.0
+          }
+        },
+        "blocks": [
+          {
+            "benign": 289,
+            "attacks": 142,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 357,
+            "attacks": 74,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 323,
+            "attacks": 108,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 310,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 307,
+            "attacks": 124,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 309,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 257,
+            "attacks": 173,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 143,
+            "attacks": 287,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.0
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.0
+          }
+        ],
+        "worst_supported_block_fpr": 0.0,
+        "worst_supported_attack_block_recall": 0.0,
+        "retrospective_discrimination": {
+          "recall": 0.9841735052754983,
+          "fpr": 0.0,
+          "threshold": 0.7629617112825055,
+          "scope": "Retrospective development score discrimination diagnostic; never a deployed threshold or universal feasibility bound"
+        }
+      },
+      "batch32_p95_ms_per_row": 0.34876671875,
+      "qualification": {
+        "B_heldout_observed_compliance": false,
+        "C_statistical_assurance": false,
+        "D_independent_live_qualified": false,
+        "iid_fpr_upper_95pct_illustration": 0.001151984003170353,
+        "limits": "Same device/source chronological subset; repeated dependent flows; calibration may lack IID sample sufficiency. No population/live guarantee."
+      }
+    },
+    {
+      "id": "logistic_44_17368c2fa7_maximum",
+      "candidate_id": "logistic_44_17368c2fa7",
+      "artifact": "logistic_44_17368c2fa7_maximum.joblib",
+      "artifact_sha256": "81bb93256b1b462eb29fd0f725657bac67b4e81dc92a7d15a8e2e08095b612a3",
+      "threshold": 0.9999322352422517,
+      "calibration": {
+        "threshold": 0.9999322352422517,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 1395,
+      "config": {
+        "trees": 32,
+        "depth": 5,
+        "features": 16,
+        "balanced": 1
+      },
+      "seed": 44,
+      "name": "logistic",
+      "heldout": {
+        "rows": 4305,
+        "tp": 68,
+        "tn": 2599,
+        "fp": 0,
+        "fn": 1638,
+        "recall": 0.03985932004689332,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.07666290868094701,
+        "partial_auc_standardized": 0.970970244794144,
+        "per_service": {
+          "DHCP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "DNS": {
+            "benign": 1971,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "HTTP": {
+            "benign": 1,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "NTP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "SSDP": {
+            "benign": 23,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "publisher:From_benign": {
+            "benign": 28,
+            "fp": 0,
+            "fpr": 0.0
+          }
+        },
+        "per_family": {
+          "From_malicious-To_benign-Discovery": {
+            "attacks": 1706,
+            "recall": 0.03985932004689332
+          }
+        },
+        "blocks": [
+          {
+            "benign": 289,
+            "attacks": 142,
+            "fpr": 0.0,
+            "recall": 0.07042253521126761
+          },
+          {
+            "benign": 357,
+            "attacks": 74,
+            "fpr": 0.0,
+            "recall": 0.04054054054054054
+          },
+          {
+            "benign": 323,
+            "attacks": 108,
+            "fpr": 0.0,
+            "recall": 0.05555555555555555
+          },
+          {
+            "benign": 310,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.06611570247933884
+          },
+          {
+            "benign": 307,
+            "attacks": 124,
+            "fpr": 0.0,
+            "recall": 0.10483870967741936
+          },
+          {
+            "benign": 309,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.049586776859504134
+          },
+          {
+            "benign": 257,
+            "attacks": 173,
+            "fpr": 0.0,
+            "recall": 0.07514450867052024
+          },
+          {
+            "benign": 143,
+            "attacks": 287,
+            "fpr": 0.0,
+            "recall": 0.010452961672473868
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.01079136690647482
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.01079136690647482
+          }
+        ],
+        "worst_supported_block_fpr": 0.0,
+        "worst_supported_attack_block_recall": 0.010452961672473868,
+        "retrospective_discrimination": {
+          "recall": 0.9419695193434936,
+          "fpr": 0.0007695267410542517,
+          "threshold": 0.9892409558645865,
+          "scope": "Retrospective development score discrimination diagnostic; never a deployed threshold or universal feasibility bound"
+        }
+      },
+      "batch32_p95_ms_per_row": 0.06579656249999999,
+      "qualification": {
+        "B_heldout_observed_compliance": false,
+        "C_statistical_assurance": false,
+        "D_independent_live_qualified": false,
+        "iid_fpr_upper_95pct_illustration": 0.001151984003170353,
+        "limits": "Same device/source chronological subset; repeated dependent flows; calibration may lack IID sample sufficiency. No population/live guarantee."
+      }
+    },
+    {
+      "id": "fixed_tree_44_17368c2fa7_maximum",
+      "candidate_id": "fixed_tree_44_17368c2fa7",
+      "artifact": "fixed_tree_44_17368c2fa7_maximum.joblib",
+      "artifact_sha256": "67623ff6ae5e1adca051d8116a9e5891cf1e7660e69972d8f49287c8c01e3ada",
+      "threshold": 0.9925438413933811,
+      "calibration": {
+        "threshold": 0.9925438413933811,
+        "policy": "maximum",
+        "benign_rows": 2298,
+        "order_1based": 2298,
+        "minimum_iid_n": 2995,
+        "iid_nominal_violation_bound": 0.10034412339156758,
+        "sample_count_sufficient_under_iid": false,
+        "assumptions_verified": false,
+        "assurance": "No population or shift guarantee established"
+      },
+      "model_bytes": 22823,
+      "config": {
+        "trees": 32,
+        "depth": 5,
+        "features": 16,
+        "balanced": 1
+      },
+      "seed": 44,
+      "name": "fixed_tree",
+      "heldout": {
+        "rows": 4305,
+        "tp": 764,
+        "tn": 2599,
+        "fp": 0,
+        "fn": 942,
+        "recall": 0.447831184056272,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.6186234817813765,
+        "partial_auc_standardized": 0.9924160403504023,
+        "per_service": {
+          "DHCP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "DNS": {
+            "benign": 1971,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "HTTP": {
+            "benign": 1,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "NTP": {
+            "benign": 288,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "SSDP": {
+            "benign": 23,
+            "fp": 0,
+            "fpr": 0.0
+          },
+          "publisher:From_benign": {
+            "benign": 28,
+            "fp": 0,
+            "fpr": 0.0
+          }
+        },
+        "per_family": {
+          "From_malicious-To_benign-Discovery": {
+            "attacks": 1706,
+            "recall": 0.447831184056272
+          }
+        },
+        "blocks": [
+          {
+            "benign": 289,
+            "attacks": 142,
+            "fpr": 0.0,
+            "recall": 0.6056338028169014
+          },
+          {
+            "benign": 357,
+            "attacks": 74,
+            "fpr": 0.0,
+            "recall": 0.6081081081081081
+          },
+          {
+            "benign": 323,
+            "attacks": 108,
+            "fpr": 0.0,
+            "recall": 0.7592592592592593
+          },
+          {
+            "benign": 310,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.7851239669421488
+          },
+          {
+            "benign": 307,
+            "attacks": 124,
+            "fpr": 0.0,
+            "recall": 0.7661290322580645
+          },
+          {
+            "benign": 309,
+            "attacks": 121,
+            "fpr": 0.0,
+            "recall": 0.7107438016528925
+          },
+          {
+            "benign": 257,
+            "attacks": 173,
+            "fpr": 0.0,
+            "recall": 0.653179190751445
+          },
+          {
+            "benign": 143,
+            "attacks": 287,
+            "fpr": 0.0,
+            "recall": 0.1916376306620209
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.17266187050359713
+          },
+          {
+            "benign": 152,
+            "attacks": 278,
+            "fpr": 0.0,
+            "recall": 0.21223021582733814
+          }
+        ],
+        "worst_supported_block_fpr": 0.0,
+        "worst_supported_attack_block_recall": 0.17266187050359713,
+        "retrospective_discrimination": {
+          "recall": 0.9853458382180539,
+          "fpr": 0.00038476337052712584,
+          "threshold": 0.7822043634410027,
+          "scope": "Retrospective development score discrimination diagnostic; never a deployed threshold or universal feasibility bound"
+        }
+      },
+      "batch32_p95_ms_per_row": 0.5218918749999999,
+      "qualification": {
+        "B_heldout_observed_compliance": false,
+        "C_statistical_assurance": false,
+        "D_independent_live_qualified": false,
+        "iid_fpr_upper_95pct_illustration": 0.001151984003170353,
+        "limits": "Same device/source chronological subset; repeated dependent flows; calibration may lack IID sample sufficiency. No population/live guarantee."
+      }
+    }
+  ],
+  "trained_models_stage1_plus_stage2": 40,
+  "heldout_models": 7,
+  "heldout_compliant_models": 1,
+  "live_qualified_models": 0,
+  "process_rss_bytes": 122179584,
+  "scope": "Once-scored Feb25 Native16 admitted subset. Metadata admission previously disclosed; no prior Native16 model scoring of this session. Calibration/artifacts locked first. Discovery-only attack coverage; no independent network/live assurance. Cached native feature batch32 timing, not packet-to-alert latency."
+}
